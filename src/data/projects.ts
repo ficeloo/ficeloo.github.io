@@ -13,13 +13,24 @@ import ftWin from '../assets/ft-transcendence/win.png'
 // TODO (Théophile) : remplacer le cover.png provisoire d'Endgame par la vraie image
 // (même nom, ou changer l'extension ici si c'est un .gif / .jpg).
 import egCover from '../assets/endgame/cover.png'
-// Scop : images du README ; les animations en vidéo (tools/clip.sh : .mp4 + poster .png)
+// Scop et HumanGL : images des README ; les animations en vidéo (tools/clip.sh : .mp4 + poster .png)
 import scopTransition from '../assets/scop/transition.mp4'
 import scopTransitionPoster from '../assets/scop/transition.png'
 import scopTeapot from '../assets/scop/teapot.png'
 import scopPlanar from '../assets/scop/planar.png'
 import scopBoxMapping from '../assets/scop/box-mapping.png'
 import scopEarClipping from '../assets/scop/ear-clipping.png'
+import hglCat from '../assets/humangl/cat.mp4'
+import hglCatPoster from '../assets/humangl/cat.png'
+import hglMan from '../assets/humangl/man.mp4'
+import hglManPoster from '../assets/humangl/man.png'
+import hglJump from '../assets/humangl/jump.mp4'
+import hglJumpPoster from '../assets/humangl/jump.png'
+import hglDance from '../assets/humangl/dance.mp4'
+import hglDancePoster from '../assets/humangl/dance.png'
+import hglTree from '../assets/humangl/tree.mp4'
+import hglTreePoster from '../assets/humangl/tree.png'
+import hglInterface from '../assets/humangl/interface.png'
 import pfCover from '../assets/portfolio/cover.png'
 // TODO (Théophile) : photos de La Balise et de GetNextLan à venir (cover.png provisoires)
 import lbCover from '../assets/la-balise/cover.png'
@@ -136,6 +147,47 @@ export const projects: ProjectData[] = [
 		alt: "Scop: the 42 logo in shades of grey, blending into its texture",
 		screenshots: [scopTeapot, scopPlanar, scopBoxMapping, scopEarClipping],
 		links: { github: "https://github.com/ficeloo/scop" },
+	},
+	{
+		slug: "humangl",
+		title: "HumanGL",
+		description: "A skeletal animation on our own matrix stack: a human that walks, jumps and dances, in Rust with Vulkan.",
+		longDescription: `
+			<p>
+				<em>This project was created as part of the 42 curriculum by tcros and <a href="https://github.com/4kesan">nbacconn</a>.</em><br>
+				<br>
+				HumanGL explores the basics of an <span class="accent">animated model</span>, from a hierarchy of matrices to the position of every body part. Each part of the body is the same cube, with its own size, colour and matrix.<br>
+				<br>
+				It starts from my Scop, and we stayed on <strong class="accent">Vulkan</strong> for the simple reason that we take pleasure in <s>suffering</s> understanding the inner workings of low-level 3D modelling, hence our choice of Rust.<br>
+			</p>
+			<p>
+				I built the bones, the skeletons, the animations and the camera; nbacconn built the interface (Dear ImGui on our own Vulkan pipeline) and the Podman container, and we wrote the matrix stack together.
+			</p>`,
+		category: "Graphics",
+		tag: "Graphics  ·  Rust  ·  Vulkan",
+		year: "December 2026",
+		pitch: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.",
+		context: "42 · team of 2",
+		duration: "6 weeks",
+		stack: ["Rust", "Vulkan", "Dear ImGui", "Podman"],
+		highlights: [
+			{ label: "Hierarchy", title: "Our own matrix stack", text: "The skeleton is a tree visited from the torso: push and pop keep each parent's transform, so when an upper arm turns, only its forearm follows." },
+			{ label: "Animation", title: "Keyframes and interpolation", text: "Each move is a list of keyframes, interpolated so it stays smooth at any frame rate: 10 moves for the human, from walk and jump to orange_justice." },
+			{ label: "Rendering", title: "One cube, one draw call per bone", text: "The GPU stores a single 1×1×1 cube, and each bone draws it with its own matrix: resizing a limb never re-uploads a vertex." },
+			{ label: "Data", title: "Bodies from files", text: "Skeletons and moves are .ron files: a woman, a man, a cat and a 312-bone apple tree in a storm, with no new code." },
+			{ label: "Tools", title: "Live editing", text: "Resize or recolour any bone at runtime from the interface, and its children stay attached." },
+		],
+		planet: { seed: 13, signature: "figure" },
+		image: { video: hglCat, poster: hglCatPoster },
+		alt: "HumanGL: the cat, sitting, licking its paw then washing its face",
+		screenshots: [
+			{ video: hglMan, poster: hglManPoster },
+			{ video: hglJump, poster: hglJumpPoster },
+			{ video: hglDance, poster: hglDancePoster },
+			{ video: hglTree, poster: hglTreePoster },
+			hglInterface,
+		],
+		links: { github: "https://github.com/La-Pastateam/humangl" },
 	},
 	{
 		slug: "ft_transcendence",
