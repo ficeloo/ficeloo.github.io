@@ -6,7 +6,7 @@ import type { Localized } from './language';
 // la couleur vient de tokens.css (--planet-<slug>), le reste est l'« ADN » du projet.
 export interface Planet {
 	seed: number; // place les cratères, plaques ou facettes : deux projets d'un même système ne se ressemblent pas
-	signature: 'ship' | 'teapot' | 'station' | 'beacon' | 'moon' | 'mic' | 'joystick'; // objet emblématique du projet, en orbite
+	signature: 'ship' | 'teapot' | 'station' | 'beacon' | 'moon' | 'mic' | 'joystick' | 'figure'; // objet emblématique du projet, en orbite
 	retrograde?: boolean; // la signature tourne à contre-sens
 	belt?: boolean; // ceinture d'astéroïdes
 	rings?: number; // Web : 1 anneau par couche du projet (front, back, BDD…), 3 max

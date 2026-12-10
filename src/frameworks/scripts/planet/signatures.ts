@@ -53,6 +53,21 @@ export const SIGNATURES: Record<string, (c: CanvasRenderingContext2D, sz: number
 		for (let k = 0; k < 4; k++) { const y = -0.78 * sz + k * 0.17 * sz; c.beginPath(); c.moveTo(-0.3 * sz, y); c.lineTo(0.3 * sz, y); c.stroke(); }
 		c.fillStyle = rgba(C.accent, reduce || Math.sin(t * 3) > -0.3 ? 1 : 0.3); c.beginPath(); c.arc(0, -0.05 * sz, 0.09 * sz, 0, TAU); c.fill();
 	},
+	figure(c, sz, t, color) { // bonhomme en cubes de HumanGL qui marche, de profil : chaque membre = 2 os, l'enfant suit son parent (pile de matrices)
+		const p = reduce ? 0.6 : t * 4; // phase du pas
+		const limb = (y: number, a1: number, a2: number, len: number, w: number, fill: RGB) => {
+			c.save(); c.translate(0, y); c.rotate(a1); c.fillStyle = rgba(fill); c.fillRect(-w / 2, 0, w, len); // os parent
+			c.translate(0, len); c.rotate(a2); c.fillRect(-w / 2, 0, w, len); c.restore(); // os enfant, au bout du parent
+		};
+		// s = ±1 : les deux côtés en opposition ; back : membre du fond, plus sombre
+		const leg = (s: number, back: boolean) => limb(0.1 * sz, -Math.sin(p) * 0.5 * s, Math.max(0, Math.sin(p + 1.2) * s) * 0.8, 0.44 * sz, 0.22 * sz, mix(mix(C.muted, C.text, 0.25), C.deep, back ? 0.45 : 0));
+		const arm = (s: number, back: boolean) => limb(-0.55 * sz, Math.sin(p) * 0.45 * s, -0.35, 0.34 * sz, 0.16 * sz, mix(mix(color, WHITE, 0.45), C.deep, back ? 0.45 : 0));
+		c.translate(0, -Math.abs(Math.cos(p)) * 0.06 * sz); // petit rebond à chaque pas
+		arm(-1, true); leg(-1, true); // côté du fond
+		c.fillStyle = rgba(color); c.fillRect(-0.2 * sz, -0.62 * sz, 0.4 * sz, 0.74 * sz); // torse : la racine
+		c.fillStyle = rgba(C.text); c.fillRect(-0.17 * sz, -1 * sz, 0.34 * sz, 0.34 * sz); // tête
+		leg(1, false); arm(1, false);
+	},
 	joystick(c, sz, t, color) { // joystick d'arcade (logo GetNextLan) : socle blanc, boule et bouton de la couleur du projet
 		c.fillStyle = rgba(C.text); c.beginPath(); c.roundRect(-0.85 * sz, 0.25 * sz, 1.7 * sz, 0.55 * sz, 0.12 * sz); c.fill();
 		c.fillStyle = rgba(mix(C.text, C.deep, 0.35)); c.fillRect(-0.8 * sz, 0.62 * sz, 1.6 * sz, 0.14 * sz); // flanc du socle
