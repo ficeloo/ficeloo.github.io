@@ -83,7 +83,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 
 			<div class={chromeStyles.hud} data-hud>
 				<div class={chromeStyles['hud-label']} data-hud-cat>{t('map.selected')}</div>
-				<div class={chromeStyles['hud-img']}><img data-hud-img src="" alt="" draggable="false" /></div>
+				<div class={chromeStyles['hud-img']}><img data-hud-img src={data[0].img} alt={data[0].alt} loading="lazy" draggable="false" /></div>
 				<h3 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h3>
 				<div class={chromeStyles['hud-meta']}>
 					<span data-hud-tag></span>
@@ -153,7 +153,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 					))}
 				</div>
 				<div class={listStyles['overlay-preview']}>
-					<div class={listStyles['preview-img']}><img data-preview-img src="" alt="" /></div>
+					<div class={listStyles['preview-img']}><img data-preview-img src={data[0].img} alt={data[0].alt} loading="lazy" /></div>
 					<p class={listStyles['preview-desc']} data-preview-desc></p>
 				</div>
 			</div>

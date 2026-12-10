@@ -44,7 +44,7 @@ export function createHud(st: MapState, els: MapEls, heroWrap: HTMLElement | nul
 		if (hudEl) css(hudEl, 'opacity', hudOp.toFixed(3));
 		const cur = P[ord[kN]];
 		txt(hud.cat, text.selected + ' · ' + cur.num + ' · ' + cur.cat);
-		if (hud.img && hud.img.getAttribute('src') !== cur.img) hud.img.src = cur.img;
+		if (hud.img && hud.img.getAttribute('src') !== cur.img) { hud.img.src = cur.img; hud.img.alt = cur.alt; }
 		txt(hud.title, cur.title);
 		txt(hud.tag, cur.tag);
 		txt(hud.year, cur.year);
