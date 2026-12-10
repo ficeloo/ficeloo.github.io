@@ -37,6 +37,9 @@ const alternates = langs.filter((l) => languages[l].live).map((l) => ({ lang: l,
 		<!-- ?v= : à incrémenter quand le favicon change (les navigateurs le gardent longtemps en cache). -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 		<link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+		<!-- Icônes d'écran d'accueil : iOS (carré plein, iOS arrondit lui-même) et Android (public/site.webmanifest) -->
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<!-- Polices visibles dès l'arrivée : chargées tout de suite, pour que le texte ne bouge pas quand elles remplacent la police de secours -->
 		<link rel="preload" href="/fonts/SyneMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/Syne-Regular.woff2" as="font" type="font/woff2" crossorigin />
