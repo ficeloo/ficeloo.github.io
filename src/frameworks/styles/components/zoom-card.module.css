@@ -71,7 +71,7 @@
 .corner:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
 .corner:nth-child(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
 
-/* Mini diaporama : images empilées, celle qui porte data-on est visible (fondu enchaîné). */
+/* Mini diaporama : images (ou vidéos) empilées, celle qui porte data-on est visible (fondu enchaîné). */
 .screen {
 	position: relative;
 	aspect-ratio: 16 / 9;
@@ -80,7 +80,8 @@
 	overflow: hidden;
 }
 
-.screen img {
+.screen img,
+.screen video {
 	position: absolute;
 	inset: 0;
 	display: block;
@@ -91,7 +92,8 @@
 	transition: opacity 0.6s ease;
 }
 
-.screen img[data-on] {
+.screen img[data-on],
+.screen video[data-on] {
 	opacity: 1;
 }
 

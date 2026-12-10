@@ -1,7 +1,7 @@
 ---
 import { pad } from '../../../domain/format';
 import { isAnimated, webSrc } from '../../../adapters/images';
-import type { Project } from '../../../domain/project';
+import { isClip, stillOf, type Project } from '../../../domain/project';
 import styles from '../../styles/components/project/project-media.module.css';
 import { getLang, useTranslations } from '../../../adapters/i18n';
 
@@ -11,17 +11,24 @@ interface Props {
 
 // Média principal dans un cadre HUD + vignettes. Le défilement (façon Steam) est géré
 // par src/frameworks/scripts/project-gallery.ts ; flèches et compteur restent masqués sans JS.
+// Un média vidéo (Clip) se joue dans le <video> de l'écran (muet, en boucle) ; sa vignette est son poster.
 const { project } = Astro.props;
-const animated = isAnimated(project.image);
+const animated = isClip(project.image) || isAnimated(project.image);
 const t = useTranslations(getLang(Astro.currentLocale));
 
 const shots = [project.image, ...(project.screenshots ?? [])];
-const slides = await Promise.all(shots.map(async (img, i) => ({
-	src: await webSrc(img, 1280),
-	thumb: await webSrc(img, 360),
-	animated: isAnimated(img),
-	alt: i === 0 ? project.alt : t('media.screenshot', { title: project.title, n: i }),
-})));
+const slides = await Promise.all(shots.map(async (m, i) => {
+	const still = stillOf(m);
+	return {
+		video: isClip(m) ? m.video : undefined,
+		src: await webSrc(still, 1280), // image de l'écran (poster d'une vidéo)
+		thumb: await webSrc(still, 360),
+		animated: isClip(m) || isAnimated(still),
+		alt: i === 0 ? project.alt : t('media.screenshot', { title: project.title, n: i }),
+	};
+}));
+const first = slides[0];
+const { width, height } = stillOf(project.image);
 ---
 
 <div class={styles.media} data-gallery>
@@ -29,7 +36,8 @@ const slides = await Promise.all(shots.map(async (img, i) => ({
 		<span class={styles.corner}></span><span class={styles.corner}></span>
 		<span class={styles.corner}></span><span class={styles.corner}></span>
 		<div class={styles.screen}>
-			<img data-main src={slides[0].src} alt={slides[0].alt} width={project.image.width} height={project.image.height} loading="eager" />
+			<img data-main src={first.src} alt={first.alt} width={width} height={height} loading="eager" hidden={!!first.video} />
+			<video data-main-video src={first.video} poster={first.src} width={width} height={height} muted loop playsinline preload={first.video ? 'auto' : 'none'} aria-label={first.alt} hidden={!first.video}></video>
 			<span class={styles.rec}>{animated ? t(project.category === 'Game' ? 'media.rec' : 'media.recRender') : t('media.preview')}</span>
 			{slides.length > 1 && (
 				<>
@@ -43,7 +51,7 @@ const slides = await Promise.all(shots.map(async (img, i) => ({
 	{slides.length > 1 && (
 		<div class={styles.thumbs}>
 			{slides.map((s, i) => (
-				<button type="button" class={styles.thumb} data-slide={s.src} data-alt={s.alt} data-animated={s.animated ? '' : undefined} aria-label={t('media.show', { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined}>
+				<button type="button" class={styles.thumb} data-slide={s.src} data-video={s.video} data-alt={s.alt} data-animated={s.animated ? '' : undefined} aria-label={t('media.show', { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined}>
 					<img src={s.thumb} alt="" loading="lazy" />
 				</button>
 			))}

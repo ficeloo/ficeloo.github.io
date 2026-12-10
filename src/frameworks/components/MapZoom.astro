@@ -1,7 +1,7 @@
 ---
 import { pad } from '../../domain/format';
 import { isAnimated, webSrc } from '../../adapters/images';
-import type { Project } from '../../domain/project';
+import { isClip, stillOf, type Project } from '../../domain/project';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
 import InProgressBadge from './InProgressBadge.astro';
 import PlanetScene from './project/PlanetScene.astro';
@@ -21,13 +21,15 @@ const { projects } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// Mini diaporama : image principale (une image animée le reste) puis captures, jamais affichées à plus de 640px.
+// Mini diaporama : image principale (une image animée le reste, une vidéo se joue) puis captures,
+// jamais affichées à plus de 640px.
 const cards = await Promise.all(projects.map(async (p) => ({
 	p,
-	shots: await Promise.all([p.image, ...(p.screenshots ?? [])].map(async (img, k) => ({
-		src: await webSrc(img, 720),
+	shots: await Promise.all([p.image, ...(p.screenshots ?? [])].map(async (m, k) => ({
+		src: await webSrc(stillOf(m), 720), // image, ou poster de la vidéo
+		video: isClip(m) ? m.video : undefined,
 		alt: k === 0 ? p.alt : t('media.screenshot', { title: p.title, n: k }),
-		animated: isAnimated(img),
+		animated: isClip(m) || isAnimated(m),
 	}))),
 })));
 ---
@@ -51,7 +53,9 @@ const cards = await Promise.all(projects.map(async (p) => ({
 					<span class={cardStyles.corner}></span><span class={cardStyles.corner}></span>
 					<span class={cardStyles.corner}></span><span class={cardStyles.corner}></span>
 					<div class={cardStyles.screen}>
-						{shots.map((s) => <img data-src={s.src} data-animated={s.animated ? '' : undefined} alt={s.alt} draggable="false" />)}
+						{shots.map((s) => s.video
+							? <video data-src={s.video} data-poster={s.src} data-animated aria-label={s.alt} muted loop playsinline preload="none"></video>
+							: <img data-src={s.src} data-animated={s.animated ? '' : undefined} alt={s.alt} draggable="false" />)}
 					</div>
 				</div>
 				<div class={cardStyles.meta}>{pad(i + 1)} / {pad(projects.length)} · {t('map.system', { name: p.category })}</div>

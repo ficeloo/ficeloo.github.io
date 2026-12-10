@@ -30,7 +30,8 @@
 	overflow: hidden;
 }
 
-.screen img {
+.screen img,
+.screen video {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -38,8 +39,15 @@
 	transition: opacity 0.25s;
 }
 
+/* L'écran montre soit l'image, soit la vidéo : l'autre est masquée par le script */
+.screen img[hidden],
+.screen video[hidden] {
+	display: none;
+}
+
 /* Fondu pendant le changement d'image (classe posée par le script) */
-.screen img:global(.swap) {
+.screen img:global(.swap),
+.screen video:global(.swap) {
 	opacity: 0;
 }
 

@@ -1,6 +1,6 @@
 ---
 import { webSrc } from '../../../adapters/images';
-import type { Project } from '../../../domain/project';
+import { stillOf, type Project } from '../../../domain/project';
 import styles from '../../styles/components/project/landing-zone.module.css';
 import { getLang, useTranslations } from '../../../adapters/i18n';
 
@@ -15,7 +15,7 @@ const { embedUrl, links } = project;
 const t = useTranslations(getLang(Astro.currentLocale));
 const title = project.title;
 const coverImg = project.screenshots?.[1] ?? project.screenshots?.[0] ?? project.image;
-const cover = await webSrc(coverImg, 960);
+const cover = await webSrc(stillOf(coverImg), 960);
 ---
 
 {(embedUrl || links.itch) && (

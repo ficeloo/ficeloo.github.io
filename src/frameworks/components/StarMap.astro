@@ -4,6 +4,7 @@ import { systemColor } from '../../adapters/system-colors';
 import { getMapOrder, systems as cats } from '../../adapters/catalog';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
 import { webSrc } from '../../adapters/images';
+import { stillOf } from '../../domain/project';
 import InProgressBadge from './InProgressBadge.astro';
 import MapZoom from './MapZoom.astro';
 import styles from '../styles/components/star-map.module.css';
@@ -26,7 +27,7 @@ const data = await Promise.all(projects.map(async (p) => ({
 	tag: p.tag,
 	year: p.year,
 	wip: !!p.inProgress,
-	img: await webSrc(p.image, 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px
+	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page d'accueil légère)
 	alt: p.alt,
 	link: localizePath(`/projects/${p.slug}`, lang),
 })));

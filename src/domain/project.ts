@@ -13,6 +13,22 @@ export interface Planet {
 	signs?: string[]; // IRL : enseignes au néon propres au projet (formes dans src/frameworks/scripts/planet/neon-signs.ts)
 }
 
+// Média animé en vidéo : une boucle muette, bien plus légère qu'un GIF ou un WebP animé (5 à 8 fois).
+// poster = sa première image, affichée avant la lecture et dans les vignettes (carte, galerie).
+export interface Clip {
+	video: string; // URL du .mp4 (import d'un fichier de src/assets)
+	poster: ImageMetadata;
+}
+
+/** Image d'un projet : une image (fixe, GIF ou WebP animé) ou une vidéo. */
+export type Media = ImageMetadata | Clip;
+
+/** Vrai si le média est une vidéo. */
+export const isClip = (m: Media): m is Clip => 'video' in m;
+
+/** Image fixe d'un média : l'image elle-même, ou le poster d'une vidéo. */
+export const stillOf = (m: Media): ImageMetadata => (isClip(m) ? m.poster : m);
+
 export interface Highlight<T = Localized> {
 	label: T; // catégorie courte (Physics, Flow…)
 	title: T;
@@ -37,9 +53,9 @@ export interface ProjectData<T = Localized> {
 	planet: Planet;
 	inProgress?: boolean; // Projet pas encore terminé : badge « In progress » partout où il apparaît
 	ongoing?: boolean; // Engagement toujours actif (association…) : statut « Active » au lieu de « Done » / « Shipped »
-	image: ImageMetadata; // Image principale (un GIF reste animé, il n'est pas converti)
+	image: Media; // Image principale : image fixe, GIF (reste animé) ou vidéo (Clip)
 	alt: T;
-	screenshots?: ImageMetadata[]; // Tableau de screenshots
+	screenshots?: Media[]; // Captures (images ou vidéos)
 	links: { itch?: string; github?: string; gdd?: string; replay?: string; site?: string }; // replay : vidéo d'un événement ; site : site du projet
 	embedUrl?: string; // Pour les projets jouables sur navigateur (WASM)
 }
