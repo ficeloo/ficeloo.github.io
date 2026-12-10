@@ -1,4 +1,5 @@
-import sdGif from '../assets/stellar-drift/gameplay.gif'
+import sdClip from '../assets/stellar-drift/gameplay-clip.mp4'
+import sdPoster from '../assets/stellar-drift/gameplay-clip.png'
 import sdMenu from '../assets/stellar-drift/menu.png'
 import sdPause from '../assets/stellar-drift/pause.png'
 import sdGameOver from '../assets/stellar-drift/game-over.png'
@@ -53,7 +54,7 @@ export const projects: ProjectData[] = [
 			{ label: "Feel", title: "Audio integration", text: "Sound effects and music hooked into the game." },
 		],
 		planet: { seed: 11, signature: "ship", retrograde: true, belt: true },
-		image: sdGif,
+		image: { video: sdClip, poster: sdPoster },
 		alt: "Stellar Drift gameplay: a spaceship shooting at asteroids",
 		screenshots: [sdMenu, sdPlaying, sdPause, sdGameOver],
 		links: { itch: "https://ficelo.itch.io/stellar-drift", github: "https://github.com/ficeloo/stellar_drift", gdd: "https://github.com/ficeloo/stellar_drift/blob/master/doc/GDD.md" },
