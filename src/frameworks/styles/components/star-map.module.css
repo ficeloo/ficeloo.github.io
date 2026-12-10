@@ -9,11 +9,14 @@
 	isolation: isolate;
 }
 
-/* Sans JS : la carte est masquée, on montre le repli sémantique. */
+/* Sans JS : la carte est masquée, on montre le repli sémantique. Avec JS et animations permises
+   (html[data-motion], posé dans <head> par Layout.astro), la carte prend sa place dès le premier
+   affichage, avant même que le moteur tourne : rien ne se décale quand il démarre. */
 .sticky {
 	display: none;
 }
-.stage[data-ready] .sticky {
+.stage[data-ready] .sticky,
+:global(html[data-motion]) .sticky {
 	display: block;
 	position: sticky;
 	top: 0;
@@ -320,7 +323,8 @@
 	display: flex;
 	flex-direction: column;
 }
-.stage[data-ready] .fallback {
+.stage[data-ready] .fallback,
+:global(html[data-motion]) .fallback {
 	display: none;
 }
 

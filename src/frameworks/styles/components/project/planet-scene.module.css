@@ -42,6 +42,12 @@
 	background: rgba(var(--rgb-bg-deep), 0.85);
 }
 
+/* Avec JS (html[data-motion], posé par Layout.astro) : les pastilles attendent d'être placées sur leur
+   orbite au lieu de s'afficher en ligne puis de sauter (décalage de mise en page) */
+:global(html[data-motion]) .scene:not([data-live]) .sats {
+	visibility: hidden;
+}
+
 /* Moteur lancé : chaque satellite est placé sur son orbite par le script */
 .scene[data-live] .sats {
 	inset: 0;
