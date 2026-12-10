@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { stillOf } from '../../domain/project';
 import { systemStyle } from '../../adapters/system-colors';
 import { getMapOrder, getProjectEvents } from '../../adapters/catalog';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
@@ -29,7 +30,7 @@ const events = getProjectEvents(project.slug, lang);
 const sysStyle = systemStyle(project.category);
 ---
 
-<Layout title={t('meta.project.title', { title: project.title })} description={project.description} crumb={t('crumb.project', { title: project.title })} back={localizePath(`/#project-${project.slug}`, lang)}>
+<Layout title={t('meta.project.title', { title: project.title })} description={project.description} image={stillOf(project.image)} crumb={t('crumb.project', { title: project.title })} back={localizePath(`/#project-${project.slug}`, lang)}>
 	<main class={styles.page} style={sysStyle}>
 		<div class={styles.topline}>
 			<span>{t('project.file')} · <span class={styles.system}>{t('map.system', { name: project.category })}</span></span>

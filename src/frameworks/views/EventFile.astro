@@ -30,7 +30,7 @@ const projectPath = localizePath(`/projects/${project.slug}`, lang);
 const sysStyle = systemStyle(project.category);
 ---
 
-<Layout title={t('meta.event.title', { title: event.title, project: project.title })} description={event.description} crumb={t('crumb.event', { project: project.title, title: event.title })} back={projectPath}>
+<Layout title={t('meta.event.title', { title: event.title, project: project.title })} description={event.description} image={event.cover.image} crumb={t('crumb.event', { project: project.title, title: event.title })} back={projectPath}>
 	<main class={page.page} style={sysStyle}>
 		<div class={page.topline}>
 			<span>{t('event.file')} · <span class={page.system}>{t('map.system', { name: project.category })}</span></span>

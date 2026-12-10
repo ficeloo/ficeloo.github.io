@@ -4,6 +4,8 @@ import Footer from '../components/Footer.astro'
 import Background from '../components/Background.astro'
 import styles from '../styles/layouts/layout.module.css'
 import { getLang, languages, langs, switchPath } from '../../adapters/i18n'
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 import '../styles/tokens.css'
 import '../styles/global.css'
 
@@ -15,11 +17,16 @@ interface Props {
 	crumb?: string;
 	/** Cible du lien « ← Back » des sous-pages (par défaut : début de la carte). */
 	back?: string;
+	/** Image de l'aperçu de partage (Open Graph) : celle du projet ; par défaut public/og.jpg (le Hero). */
+	image?: ImageMetadata;
 }
 
-const { title, description, crumb, back } = Astro.props;
+const { title, description, crumb, back, image } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 // Versions de la page dans les langues publiées (pour Google), et page exclue tant que sa langue ne l'est pas.
+// Adresse officielle de la page (évite les doublons pour Google) et aperçu quand on partage le lien.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image ? (await getImage({ src: image, width: 1200, format: 'jpg' })).src : '/og.jpg', Astro.site);
 const alternates = langs.filter((l) => languages[l].live).map((l) => ({ lang: l, href: new URL(switchPath(Astro.url.pathname, l), Astro.site) }));
 ---
 <!doctype html>
@@ -39,6 +46,15 @@ const alternates = langs.filter((l) => languages[l].live).map((l) => ({ lang: l,
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="ficelo" />
+		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
 		{!languages[lang].live && <meta name="robots" content="noindex" />}
 		{alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
 	</head>
