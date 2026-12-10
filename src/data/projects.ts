@@ -10,10 +10,16 @@ import ftChat from '../assets/ft-transcendence/chat.png'
 import ftPrivacy from '../assets/ft-transcendence/privacy-policy.png'
 import ftGame from '../assets/ft-transcendence/game.png'
 import ftWin from '../assets/ft-transcendence/win.png'
-// TODO (Théophile) : remplacer les cover.png provisoires d'Endgame et Scop par les vraies images
+// TODO (Théophile) : remplacer le cover.png provisoire d'Endgame par la vraie image
 // (même nom, ou changer l'extension ici si c'est un .gif / .jpg).
 import egCover from '../assets/endgame/cover.png'
-import scopCover from '../assets/scop/cover.png'
+// Scop : images du README ; les animations en vidéo (tools/clip.sh : .mp4 + poster .png)
+import scopTransition from '../assets/scop/transition.mp4'
+import scopTransitionPoster from '../assets/scop/transition.png'
+import scopTeapot from '../assets/scop/teapot.png'
+import scopPlanar from '../assets/scop/planar.png'
+import scopBoxMapping from '../assets/scop/box-mapping.png'
+import scopEarClipping from '../assets/scop/ear-clipping.png'
 import pfCover from '../assets/portfolio/cover.png'
 // TODO (Théophile) : photos de La Balise et de GetNextLan à venir (cover.png provisoires)
 import lbCover from '../assets/la-balise/cover.png'
@@ -99,26 +105,37 @@ export const projects: ProjectData[] = [
 	{
 		slug: "scop",
 		title: "Scop",
-		// TODO (Théophile) : texte à écrire.
-		description: "[PLACEHOLDER] A 42 project: loading and rendering a textured 3D object with Rust and Vulkan.",
+		description: "My first step into 3D: a home-made .obj viewer that textures and moves a model in real time, in Rust with Vulkan.",
 		longDescription: `
 			<p>
 				<em>This project is part of the 42 curriculum.</em><br>
 				<br>
-				[PLACEHOLDER] A graphics project from the 42 curriculum: loading a 3D object and rendering it with Vulkan, written in Rust. Full write-up coming soon.<br>
+				Scop is my <span class="accent">first foray into 3D development</span>: an application built from scratch that reads a 3D object from a .obj file, textures it, and lets you move and rotate it.<br>
+				<br>
+				I chose <strong class="accent">Vulkan</strong> over OpenGL: about 1,000 lines of setup just to draw a first triangle (versus ~100), but a much more comprehensive understanding of how the CPU and the GPU work together.<br>
+			</p>
+			<p>
+				The Vulkan setup follows Kyle Mayes' vulkanalia tutorial. The .obj parser, the texture loader, the math library and the triangulation are my own, and writing the README is how I came to understand the project in depth.
 			</p>`,
 		category: "Graphics",
 		tag: "Graphics  ·  Rust  ·  Vulkan",
-		year: "2026",
-		// TODO Théophile : pitch, contexte (solo ?), durée, highlights
-		pitch: "[PLACEHOLDER] Loading and rendering a textured 3D object from scratch, with Rust and Vulkan.",
-		context: "42 curriculum",
-		stack: ["Rust", "Vulkan"],
+		year: "November 2026",
+		pitch: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.",
+		context: "Solo · 42 curriculum",
+		duration: "5 months",
+		stack: ["Rust", "Vulkan", "GLSL"],
+		highlights: [
+			{ label: "Parsing", title: "Home-made .obj loader", text: "Positions, UVs, normals and faces read from the file, with the line number of any malformed line." },
+			{ label: "Geometry", title: "Ear clipping triangulation", text: "Concave faces are flattened with Newell's normal, then cut ear by ear into triangles the GPU can draw." },
+			{ label: "Texturing", title: "Box mapping", text: "Without UVs in the file, each triangle is textured along the axis its normal points to the most, so the texture never stretches." },
+			{ label: "Shaders", title: "Grey ↔ texture transition", text: "Each face gets one of 8 shades of grey, and M blends smoothly into the texture in about 0.2 second." },
+			{ label: "Math", title: "Home-made math library", text: "Vectors, 4×4 matrices, perspective, look-at and axis rotation, written without any math crate." },
+		],
 		planet: { seed: 7, signature: "teapot" },
-		inProgress: true,
-		image: scopCover,
-		alt: "Scop render",
-		links: {}, // TODO : lien GitHub quand le dépôt sera public
+		image: { video: scopTransition, poster: scopTransitionPoster },
+		alt: "Scop: the 42 logo in shades of grey, blending into its texture",
+		screenshots: [scopTeapot, scopPlanar, scopBoxMapping, scopEarClipping],
+		links: { github: "https://github.com/ficeloo/scop" },
 	},
 	{
 		slug: "ft_transcendence",
