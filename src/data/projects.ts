@@ -190,7 +190,7 @@ export const projects: ProjectData[] = [
 		links: { github: "https://github.com/La-Pastateam/humangl" },
 	},
 	{
-		slug: "ft_transcendence",
+		slug: "ft-transcendence", // tiret (pas de « _ » dans une URL) ; l'ancienne adresse redirige ici (astro.config.mjs)
 		title: "Ft_Transcendence",
 		description: "A multiplayer web platform built around our custom game, Pixel Fight. Full-stack project exploring real-time networking and authentication.",
 		longDescription: `
