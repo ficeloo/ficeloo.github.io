@@ -9,6 +9,7 @@
 	--color-text-dim: rgba(243, 246, 246, 0.62); /* texte secondaire (labels, métadonnées) */
 	--color-accent-light: #FFB199; /* reflet du shimmer sur « ficelo » */
 	--color-panel: #131240; /* fond des panneaux de la carte (HUD, popup, overlay) */
+	--color-screen: #000000; /* fond des écrans des médias : une image qui n'est pas en 16:9 s'y pose entière, sans être recadrée */
 
 	/* Les mêmes couleurs en canaux R, G, B, pour les variantes transparentes :
 	   rgba(var(--rgb-secondary), 0.4) */

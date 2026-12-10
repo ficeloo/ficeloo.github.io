@@ -164,12 +164,12 @@
 	border: 1px solid rgba(var(--rgb-secondary), 0.5);
 	border-radius: 5px;
 	overflow: hidden;
-	background: var(--color-panel);
+	background: var(--color-screen);
 }
 .preview-img img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain; /* image entière, même hors 16:9 */
 	display: block;
 }
 
