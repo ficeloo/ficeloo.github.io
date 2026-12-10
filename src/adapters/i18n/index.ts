@@ -25,10 +25,14 @@ export function useTranslations(lang: Lang) {
 		(dictionaries[lang][key] ?? en[key]).replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
-/** Chemin du site dans une langue : localizePath('/projects/scop', 'fr') → '/fr/projects/scop'. */
+/** Ajoute le « / » final d'une page (avant un éventuel #ancre) : c'est l'adresse que sert GitHub Pages,
+ *  sans lui chaque lien passe par une redirection 301. '/legal' → '/legal/', '/#work' reste '/#work'. */
+const withSlash = (path: string) => path.replace(/^([^#?]*?)\/?([#?].*)?$/, (_, page: string, rest = '') => `${page}/${rest}`);
+
+/** Chemin du site dans une langue : localizePath('/projects/scop', 'fr') → '/fr/projects/scop/'. */
 export function localizePath(path: string, lang: Lang) {
-	if (lang === defaultLang) return path;
-	return `/${lang}${path.startsWith('/') ? path : `/${path}`}`;
+	if (lang === defaultLang) return withSlash(path);
+	return withSlash(`/${lang}${path.startsWith('/') ? path : `/${path}`}`);
 }
 
 /** La même page dans une autre langue (pour le sélecteur de langue). */
