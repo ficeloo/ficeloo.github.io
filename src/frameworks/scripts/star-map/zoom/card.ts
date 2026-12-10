@@ -2,7 +2,7 @@
 // (image principale puis captures ; les images ne se chargent qu'à la première ouverture).
 
 const SHOT = 3500; // mini diaporama : une capture
-const SHOT_GIF = 6000; // un GIF (animé) reste plus longtemps
+const SHOT_ANIMATED = 6000; // une image animée (GIF, WebP) reste plus longtemps
 
 export function createCards(root: HTMLElement, count: number) {
 	const cards = [...root.querySelectorAll<HTMLElement>('[data-zoom-card]')];
@@ -25,7 +25,7 @@ export function createCards(root: HTMLElement, count: number) {
 		const next = () => {
 			imgs.forEach((img, n) => img.toggleAttribute('data-on', n === k));
 			if (imgs.length < 2) return;
-			shotT = window.setTimeout(() => { k = (k + 1) % imgs.length; next(); }, 'gif' in imgs[k].dataset ? SHOT_GIF : SHOT);
+			shotT = window.setTimeout(() => { k = (k + 1) % imgs.length; next(); }, 'animated' in imgs[k].dataset ? SHOT_ANIMATED : SHOT);
 		};
 		next();
 		if (prevBtn) prevBtn.disabled = i === 0;

@@ -100,6 +100,7 @@ export const en = {
 	'project.skillsOrbit': 'Skills in orbit',
 	'project.satellites': '{n} satellites',
 	'media.rec': 'REC · Gameplay',
+	'media.recRender': 'REC · Render', // image animée d'un projet qui n'est pas un jeu (rendu 3D…)
 	'media.preview': 'Preview',
 	'media.prev': 'Previous image',
 	'media.next': 'Next image',

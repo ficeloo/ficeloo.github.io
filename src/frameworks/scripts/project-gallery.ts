@@ -1,5 +1,5 @@
 // Carrousel du média de la page projet, façon Steam : le média principal puis les captures
-// défilent seuls (10 s pour un GIF, 6 s pour une image). La barre orange sous la vignette
+// défilent seuls (10 s pour une image animée, GIF ou WebP, 6 s pour une image fixe). La barre orange sous la vignette
 // active est une animation CSS : sa fin déclenche l'image suivante.
 // Clic sur une vignette ou une flèche : saut puis pause de 8 s. Survol du média : pause.
 // Hors écran : pause. Animations réduites : pas de défilement automatique.
@@ -16,7 +16,7 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 	if (!main || thumbs.length < 2) return;
 
 	gallery.querySelectorAll<HTMLElement>('[data-prev], [data-next], [data-count]').forEach((el) => { el.hidden = false; });
-	const isGif = (src: string) => /\.gif(\?|$)/i.test(src);
+	const duration = (thumb: HTMLElement) => ('animated' in thumb.dataset ? '10s' : '6s');
 	let current = 0;
 	let holdTimer = 0;
 	let swapTimer = 0;
@@ -33,7 +33,7 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 			main!.classList.remove('swap');
 		}, 200);
 		thumbs.forEach((t) => t.removeAttribute('aria-current'));
-		thumb.style.setProperty('--slide', isGif(thumb.dataset.slide ?? '') ? '10s' : '6s');
+		thumb.style.setProperty('--slide', duration(thumb));
 		void thumb.offsetWidth; // relance l'animation de la barre
 		thumb.setAttribute('aria-current', 'true');
 		if (count) count.textContent = `${pad(current + 1)} / ${pad(thumbs.length)}`;
@@ -58,6 +58,6 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 	screen?.addEventListener('mouseleave', () => gallery.classList.remove('paused'));
 	new IntersectionObserver(([entry]) => gallery.classList.toggle('away', !entry.isIntersecting)).observe(gallery);
 
-	thumbs[0].style.setProperty('--slide', isGif(thumbs[0].dataset.slide ?? '') ? '10s' : '6s');
+	thumbs[0].style.setProperty('--slide', duration(thumbs[0]));
 });
 
