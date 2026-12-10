@@ -38,6 +38,12 @@
 	--planet-stellar-drift: #8d88bd; /* lavande des astéroïdes du jeu */
 	--planet-endgame: #a5a99e; /* TODO Théophile : couleurs à valider */
 	--planet-scop: #4a6fc4;
+	--planet-humangl: #7cc97c; /* vert de la tête de woman (HumanGL) */
+	/* Bonhomme en orbite de HumanGL (signature figure) : les couleurs de woman, telles que Vulkan les affiche
+	   (resources/bodies/human/skeletons/woman.ron, en RVB linéaire, passé en sRGB à l'écran). La tête = couleur de la planète. */
+	--figure-torso: #7cfd7c;
+	--figure-arms: #a9a9ff;
+	--figure-legs: #fdc900;
 	--planet-ft_transcendence: #4f8c80;
 	--planet-portfolio: #c4643f;
 	--planet-portfolio-ring: #F3F6F6; /* anneaux Web : --planet-<slug>-ring (orange --color-accent si absent) */
