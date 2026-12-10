@@ -106,6 +106,16 @@
 	font-weight: 600;
 }
 
+/* Lien dans le texte (ex. profil d'un coéquipier) : orange = action */
+.overview :global(a) {
+	color: var(--color-accent);
+	text-underline-offset: 0.2em;
+}
+
+.overview :global(a:hover) {
+	color: var(--color-accent-light);
+}
+
 @media (max-width: 960px) {
 	.head,
 	.grid {
