@@ -26,6 +26,7 @@ export const en = {
 
 	// Footer
 	'footer.title': 'Let\'s <span class="accent">Talk</span> !',
+	'footer.cv': 'CV available on request',
 	'footer.made': 'Made with Astro',
 	'footer.legal': 'Legal Notices',
 
