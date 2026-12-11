@@ -3,7 +3,7 @@ import { pad } from '../../domain/format';
 import { statusOf, stillOf } from '../../domain/project';
 import { getMapOrder, systems } from '../../adapters/catalog';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
-import { webSrc } from '../../adapters/images';
+import { webSrcset } from '../../adapters/images';
 import { systemColor, systemKey } from '../../adapters/system-colors';
 import InProgressBadge from './InProgressBadge.astro';
 import styles from '../styles/components/work.module.css';
@@ -16,6 +16,12 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 
+// Largeur affichée des images (pour choisir dans srcset), d'après work.module.css : contenu = 88 % de
+// l'écran (marges de 6 % en plus des 80rem max, atteints vers 1455px) ; 2 colonnes (écart 2.5rem) pour
+// Featured, 3 pour les systèmes, 2 sous 1100px, 1 sous 700px.
+const SIZES_FEATURED = '(max-width: 700px) 88vw, (max-width: 1455px) calc(44vw - 20px), 620px';
+const SIZES_SYSTEM = '(max-width: 700px) 88vw, (max-width: 1100px) calc(44vw - 20px), (max-width: 1455px) calc(29.3vw - 27px), 400px';
+
 const cards = await Promise.all(projects.map(async (p, i) => {
 	const featured = p.category === systems[0];
 	return {
@@ -26,7 +32,8 @@ const cards = await Promise.all(projects.map(async (p, i) => {
 		stack: p.stack.join(' · '),
 		meta: [p.context, p.duration, p.year].filter(Boolean).join(' · '),
 		status: statusOf(p),
-		img: await webSrc(stillOf(p.image), featured ? 960 : 640),
+		img: await webSrcset(stillOf(p.image), featured ? [400, 640, 960, 1280] : [400, 640, 960]),
+		sizes: featured ? SIZES_FEATURED : SIZES_SYSTEM,
 		alt: p.alt,
 		link: localizePath(`/projects/${p.slug}`, lang),
 		cat: p.category,
@@ -66,7 +73,7 @@ const groups = systems.map((cat, g) => ({
 			{g.cards.map((c) => (
 				<a id={c.id} class={styles.card} href={c.link}>
 					<div class={styles.shot}>
-						<img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
+						<img src={c.img.src} srcset={c.img.srcset} sizes={c.sizes} alt={c.alt} loading="lazy" decoding="async" />
 						<span class={styles.status}>{c.status === 'inProgress' ? <InProgressBadge /> : t(`spec.${c.status}`)}</span>
 					</div>
 					<div class={styles.stack}>{c.num} · {c.stack}</div>
