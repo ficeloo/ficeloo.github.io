@@ -24,22 +24,20 @@
 	display: block;
 	width: 100%;
 	height: 100%;
+	overflow: visible; /* au survol, le disque agrandi dépasse du carré */
+	/* Grossit depuis le centre du disque (178 / 200 = 89 %) : disque, orbites et texte ensemble */
+	transform-origin: 89% 89%;
+	transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.bubble:hover svg,
+.bubble:focus-visible svg {
+	transform: scale(1.08);
 }
 
 .disc,
 .text {
 	pointer-events: auto;
-}
-
-/* Le disque grossit un peu au survol, depuis le coin */
-.body {
-	transform-origin: 178px 178px;
-	transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.bubble:hover .body,
-.bubble:focus-visible .body {
-	transform: scale(1.06);
 }
 
 /* Fond du disque : lueur de l'étoile au centre, panneau sombre vers le bord */
@@ -113,7 +111,7 @@
 	to { transform: rotate(360deg); }
 }
 
-/* Texte le long du bord : sa forme découpe un dégradé qui défile (le reflet de « ficelo ») */
+/* Texte le long du bord, rempli du dégradé qui défile (le reflet de « ficelo », SMIL dans le SVG) */
 .text {
 	font-family: var(--font-display);
 	font-size: 12px;
@@ -127,14 +125,6 @@
 
 .light {
 	stop-color: var(--color-accent-light);
-}
-
-.sheen {
-	animation: sheen 5s linear infinite;
-}
-
-@keyframes sheen {
-	to { transform: translateX(200px); }
 }
 
 /* Téléphone : plus petit, texte un peu plus gros dans le repère pour rester lisible */
@@ -159,8 +149,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.bubble,
 	.glow,
-	.spin,
-	.sheen {
+	.spin {
 		animation: none;
 	}
 }

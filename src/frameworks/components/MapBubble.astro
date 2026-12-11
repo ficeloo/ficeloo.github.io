@@ -6,8 +6,9 @@ import styles from '../styles/components/map-bubble.module.css';
 
 // Bulle de la star map (accueil) : un disque posé dans le coin bas-droit de l'écran, son centre un
 // peu en retrait du coin (on en voit un peu plus d'un quart). Au centre une étoile, autour une orbite
-// par système avec ses planètes qui tournent (CSS seul : en pause fenêtre inactive, figées avec
-// reduced-motion), et le texte qui suit le bord, traversé par le même reflet que « ficelo » du Hero.
+// par système avec ses planètes qui tournent (CSS : en pause fenêtre inactive, figées avec
+// reduced-motion), et le texte qui suit le bord, traversé par le même reflet que « ficelo » du Hero
+// (dégradé qui glisse, en SMIL : le seul moyen de déplacer un dégradé SVG partout, Safari compris).
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
@@ -33,7 +34,7 @@ const orbits = systems.map((cat, i) => ({
 ---
 
 <a class={styles.bubble} data-map-bubble href={localizePath('/starmap', lang)} aria-label={t('bubble.label')}>
-	<svg viewBox="0 0 200 200" aria-hidden="true">
+	<svg viewBox="0 0 200 200" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
 		<defs>
 			<radialGradient id="bubble-fill" gradientUnits="userSpaceOnUse" cx={C} cy={C} r={R}>
 				<stop offset="0" class={styles['fill-in']} />
@@ -41,34 +42,41 @@ const orbits = systems.map((cat, i) => ({
 				<stop offset="1" class={styles['fill-out']} />
 			</radialGradient>
 			<path id="bubble-arc" d={arc} />
-			<clipPath id="bubble-text">
-				<text class={styles.text}><textPath href="#bubble-arc" startOffset="50%" text-anchor="middle">{t('bubble.label')}</textPath></text>
-			</clipPath>
 			<!-- Reflet : bandes en diagonale, période de 200 en x = le trajet de l'animation (boucle sans à-coup) -->
 			<linearGradient id="bubble-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100" spreadMethod="repeat">
 				<stop offset="0" class={styles.base} />
 				<stop offset="0.5" class={styles.light} />
 				<stop offset="1" class={styles.base} />
+				<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="200 0" dur="5s" repeatCount="indefinite" />
 			</linearGradient>
 		</defs>
 
-		<g class={styles.body}>
-			<circle class={styles.disc} cx={C} cy={C} r={R} fill="url(#bubble-fill)" />
-			{orbits.map((o) => (
-				<>
-					<circle class={styles.orbit} cx={C} cy={C} r={o.r} />
-					<g class={styles.spin} style={`--period: ${o.period}s; --delay: ${-o.phase * o.period}s`}>
-						<circle class={styles.planet} cx={C + o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
-						<circle class={styles.planet} cx={C - o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
-					</g>
-				</>
-			))}
-			<circle class={styles.glow} cx={C} cy={C} r="34" />
-			<circle class={styles.star} cx={C} cy={C} r="18" />
-		</g>
+		<circle class={styles.disc} cx={C} cy={C} r={R} fill="url(#bubble-fill)" />
+		{orbits.map((o) => (
+			<>
+				<circle class={styles.orbit} cx={C} cy={C} r={o.r} />
+				<g class={styles.spin} style={`--period: ${o.period}s; --delay: ${-o.phase * o.period}s`}>
+					<circle class={styles.planet} cx={C + o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
+					<circle class={styles.planet} cx={C - o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
+				</g>
+			</>
+		))}
+		<circle class={styles.glow} cx={C} cy={C} r="34" />
+		<circle class={styles.star} cx={C} cy={C} r="18" />
 
-		<g clip-path="url(#bubble-text)">
-			<rect class={styles.sheen} x="-400" y="0" width="800" height="200" fill="url(#bubble-sheen)" />
-		</g>
+		<text class={styles.text} fill="url(#bubble-sheen)"><textPath href="#bubble-arc" xlink:href="#bubble-arc" startOffset="50%" text-anchor="middle">{t('bubble.label')}</textPath></text>
 	</svg>
 </a>
+
+<script>
+	// Le reflet (SMIL) n'obéit pas au CSS : figé avec reduced-motion, en pause quand la fenêtre est
+	// inactive (html[data-idle], frame-pace.ts), comme les animations CSS.
+	const svg = document.querySelector<SVGSVGElement>('[data-map-bubble] svg');
+	if (svg) {
+		const root = document.documentElement;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const sync = () => (reduce || root.hasAttribute('data-idle') ? svg.pauseAnimations() : svg.unpauseAnimations());
+		sync();
+		if (!reduce) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-idle'] });
+	}
+</script>
