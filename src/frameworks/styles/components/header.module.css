@@ -133,6 +133,15 @@
 }
 
 @media(max-width: 768px) {
+	/* Téléphone : l'en-tête reste en haut au scroll, Contact toujours à portée
+	   (les ancres s'arrêtent dessous : scroll-padding-top dans global.css). */
+	.pinned {
+		position: sticky;
+		top: 0;
+		z-index: 60;
+	}
+	/* « Star map » : la bulle en bas à droite y mène déjà, place gardée pour les autres liens. */
+	.wide { display: none; }
 	.indicator { display: none; }
 	.end { flex: 0; }
 	.header nav {

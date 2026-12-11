@@ -1,0 +1,42 @@
+---
+import { pad } from '../../domain/format';
+import { getMapOrder, systems } from '../../adapters/catalog';
+import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { systemColor } from '../../adapters/system-colors';
+import styles from '../styles/components/map-bubble.module.css';
+
+// Bulle de la star map (accueil) : fixée en bas à droite, une orbite par système, ses planètes
+// tournent (CSS seul : en pause fenêtre inactive, figées avec reduced-motion). Au survol, le texte
+// s'allonge du nombre de projets et de systèmes.
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const count = getMapOrder(lang).length;
+
+// Orbites de la plus proche à la plus lointaine : rayon, inclinaison, période (s), point de départ.
+const orbits = systems.map((cat, i) => ({
+	color: systemColor(cat),
+	r: 15 + i * 8,
+	tilt: [-18, 14, -30, 8][i % 4],
+	period: 7 + i * 5,
+	phase: i * 0.31,
+}));
+---
+
+<a class={styles.bubble} data-map-bubble href={localizePath('/starmap', lang)}>
+	<span class={styles.label}>
+		{t('bubble.label')}<span class={styles.more}>&nbsp;· {t('bubble.count', { n: pad(count), s: pad(systems.length) })}</span>
+	</span>
+	<svg class={styles.sky} viewBox="-50 -50 100 100" aria-hidden="true">
+		<circle class={styles.disc} r="48" />
+		{orbits.map((o) => (
+			<g transform={`rotate(${o.tilt}) scale(1 ${0.42})`}>
+				<circle class={styles.orbit} r={o.r} vector-effect="non-scaling-stroke" />
+				<g class={styles.spin} style={`--r: ${o.r}px; --period: ${o.period}s; --delay: ${-o.phase * o.period}s; --c: ${o.color}`}>
+					<circle class={styles.planet} r="3.2" />
+				</g>
+			</g>
+		))}
+		<circle class={styles.glow} r="9" />
+		<circle class={styles.star} r="4.5" />
+	</svg>
+</a>

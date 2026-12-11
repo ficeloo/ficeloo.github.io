@@ -6,6 +6,7 @@ import { langs, languages, localizePath } from '../adapters/i18n';
 
 const pages = [
 	'/',
+	'/starmap',
 	'/legal',
 	...slugs.map((slug) => `/projects/${slug}`),
 	...eventPaths.map(({ slug, event }) => `/projects/${slug}/${event}`),

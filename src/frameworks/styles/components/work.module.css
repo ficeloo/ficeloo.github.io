@@ -8,8 +8,6 @@
 	max-width: 80rem;
 	margin: 0 auto;
 	padding: 3rem 6% 6rem;
-	/* Une ancre (#work, #system-…, #project-…) arrive sous l'en-tête fixe du téléphone. */
-	scroll-margin-top: var(--band-height);
 }
 
 .head,
@@ -86,7 +84,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 1.5rem;
-	scroll-margin-top: calc(var(--band-height) + 1rem);
+	scroll-margin-top: 1rem; /* une ancre (#system-…, #project-…) laisse un peu d'air au-dessus */
 }
 
 .group-head {
@@ -130,7 +128,7 @@
 	gap: 0.85rem;
 	color: var(--color-text);
 	text-decoration: none;
-	scroll-margin-top: calc(var(--band-height) + 1rem);
+	scroll-margin-top: 1rem; /* une ancre (#system-…, #project-…) laisse un peu d'air au-dessus */
 }
 
 /* Écran du média, coins HUD (orange au survol, comme les cadres des pages projet) */

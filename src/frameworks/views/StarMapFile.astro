@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StarMap from '../components/StarMap.astro';
+import { getLang, useTranslations } from '../../adapters/i18n';
+
+// Page de la star map, partagée par toutes les langues : la carte remplit l'écran dès l'arrivée
+// (le moteur se cale sur son premier projet, ou celui de l'adresse : /starmap/#project-<slug>).
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<Layout title={t('meta.map.title')} description={t('meta.map.description')} crumb={t('crumb.map')} pinHeader={false}>
+	<StarMap />
+</Layout>

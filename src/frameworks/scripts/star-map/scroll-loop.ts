@@ -12,7 +12,7 @@ export function bindScrollLoop({ st, root, coarse, els, scroller, nav, zoom, lis
 	let lastY = window.scrollY;
 	let touchEndAt = -Infinity; // aucun geste encore (sinon le chargement de la page compterait)
 	let swipeY: number | null = null; // début d'un geste commencé dans la carte (tactile)
-	const mapRange = () => [st.stageTop + st.T, st.stageTop + st.T + st.Utot * st.STEP];
+	const mapRange = () => [st.stageTop, st.stageTop + st.Utot * st.STEP];
 
 	const onScroll = () => {
 		const y = window.scrollY;
@@ -31,7 +31,7 @@ export function bindScrollLoop({ st, root, coarse, els, scroller, nav, zoom, lis
 		lastY = y;
 		if (!raf) raf = requestAnimationFrame(() => {
 			raf = 0;
-			// Carte sortie de l'écran (About, footer…) : un dernier rendu puis plus rien,
+			// Carte sortie de l'écran (pied de page) : un dernier rendu puis plus rien,
 			// et on met le scintillement en pause.
 			const out = window.scrollY > st.stageEnd;
 			if (out !== wasOut) root.toggleAttribute('data-off', out);
@@ -62,7 +62,7 @@ export function bindScrollLoop({ st, root, coarse, els, scroller, nav, zoom, lis
 
 	// --- Tactile : dans la carte, navigation par boutons uniquement ---
 	// Le swipe ne fait pas défiler les projets ; il sert seulement à sortir de la carte
-	// (vers le Hero depuis le premier projet, vers About depuis le dernier).
+	// (vers l'en-tête depuis le premier projet, vers le pied de page depuis le dernier).
 	window.addEventListener('touchstart', (e) => {
 		st.touching = true;
 		onWheel();

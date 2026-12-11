@@ -6,6 +6,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <section class={styles.hero} data-hero>
+	<canvas class={styles['hero-sky']} data-hero-sky aria-hidden="true"></canvas>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
 	<div class={`${styles["status-pill"]} ${styles.reveal}`} style="--i:0">
@@ -21,7 +22,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 		<span class={styles.sep}>/</span>
 		<span><span class={styles.label}>{t('hero.school')}</span><strong>{t('hero.schoolValue')}</strong></span>
 		<span class={styles.sep}>/</span>
-		<span><span class={styles.label}>{t('hero.skilled')}</span><strong>C/C++ · Godot</strong></span>
+		<span><span class={styles.label}>{t('hero.skilled')}</span><strong>{t('hero.skilledValue')}</strong></span>
 		<span class={styles.sep}>/</span>
 		<span><span class={styles.label}>{t('hero.lookingFor')}</span><strong>{t('hero.lookingForValue')}</strong></span>
 	</div>
@@ -35,14 +36,42 @@ const t = useTranslations(getLang(Astro.currentLocale));
 <script>
 	import { frameGap } from '../scripts/frame-pace';
 
-	// Entrée en cascade au chargement. Les étoiles fixes viennent de la star map ;
-	// ici on n'ajoute QUE des étoiles filantes propres au Hero (elles s'estompent
-	// avec le Hero au scroll via l'opacité du slot).
+	// Entrée en cascade au chargement, ciel étoilé fixe (dessiné une fois par taille) et étoiles
+	// filantes (boucle en pause quand le Hero est hors de l'écran).
 	const hero = document.querySelector('[data-hero]') as HTMLElement | null;
 	hero?.setAttribute('data-ready', '');
 
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const sky = document.querySelector('[data-hero-sky]') as HTMLCanvasElement | null;
 	const canvas = document.querySelector('[data-hero-stars]') as HTMLCanvasElement | null;
+
+	// Taille du canvas = celle du Hero, en pixels de l'écran (2× au plus).
+	function fit(c: HTMLCanvasElement, rect: DOMRect, dpr: number) {
+		c.width = Math.floor(rect.width * dpr);
+		c.height = Math.floor(rect.height * dpr);
+	}
+
+	// Ciel fixe : même tirage à chaque taille (graine fixe), densité selon la surface.
+	if (hero && sky) {
+		const sctx = sky.getContext('2d')!;
+		const text = getComputedStyle(document.documentElement).getPropertyValue('--rgb-text').trim();
+		const draw = () => {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const rect = hero.getBoundingClientRect();
+			fit(sky, rect, dpr);
+			let seed = 7;
+			const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+			const n = Math.round((rect.width * rect.height) / 5200);
+			for (let i = 0; i < n; i++) {
+				const r = rand() < 0.08 ? 1.4 : 0.6 + rand() * 0.6;
+				sctx.fillStyle = `rgba(${text}, ${(0.25 + rand() * 0.55).toFixed(2)})`;
+				sctx.beginPath();
+				sctx.arc(rand() * sky.width, rand() * sky.height, r * dpr, 0, Math.PI * 2);
+				sctx.fill();
+			}
+		};
+		new ResizeObserver(draw).observe(hero);
+	}
 
 	if (hero && canvas && !reduce) {
 		const ctx = canvas.getContext('2d')!;
@@ -52,21 +81,14 @@ const t = useTranslations(getLang(Astro.currentLocale));
 		let shooting: Shot[] = [];
 		let W = 0, H = 0, dpr = 1, sinceShoot = 0;
 		let dirty = false; // quelque chose est dessiné sur le canvas
-		// Slot du Hero : la star map y pose data-hidden quand le Hero est invisible.
-		const slot = hero.closest('[data-hero-wrap]');
+		let visible = true;
 
-		function resize() {
+		new ResizeObserver(() => {
 			dpr = Math.min(window.devicePixelRatio || 1, 2);
-			const rect = hero!.getBoundingClientRect();
-			W = canvas!.width = Math.floor(rect.width * dpr);
-			H = canvas!.height = Math.floor(rect.height * dpr);
-			canvas!.style.width = rect.width + 'px';
-			canvas!.style.height = rect.height + 'px';
-		}
-		// ResizeObserver : redimensionne dès que le Hero a une taille réelle
-		// (la couche sticky est display:none tant que la carte n'est pas prête).
-		const ro = new ResizeObserver(() => resize());
-		ro.observe(hero);
+			fit(canvas, hero.getBoundingClientRect(), dpr);
+			W = canvas.width;
+			H = canvas.height;
+		}).observe(hero);
 
 		function spawn() {
 			shooting.push({
@@ -91,7 +113,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 		}
 
 		function loop(ms: number) {
-			if (slot?.hasAttribute('data-hidden')) {
+			if (!visible) {
 				if (dirty) ctx.clearRect(0, 0, W, H);
 				dirty = false;
 				shooting = [];
@@ -135,12 +157,9 @@ const t = useTranslations(getLang(Astro.currentLocale));
 				if (sh.life >= sh.max) shooting.splice(i, 1);
 			}
 		}
-		// La star map pose/retire data-hidden sur le slot du Hero.
-		if (slot) {
-			new MutationObserver(() => {
-				if (!slot.hasAttribute('data-hidden')) start();
-			}).observe(slot, { attributes: true, attributeFilter: ['data-hidden'] });
-		}
-		start();
+		new IntersectionObserver(([e]) => {
+			visible = e.isIntersecting;
+			if (visible) start();
+		}).observe(hero);
 	}
 </script>

@@ -1,19 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro'
-import StarMap from '../components/StarMap.astro'
+import MapBubble from '../components/MapBubble.astro'
 import Work from '../components/Work.astro'
 import About from '../components/About.astro'
 import { getLang, useTranslations } from '../../adapters/i18n';
 
-// Accueil, partagé par toutes les langues (src/pages/index.astro, src/pages/fr/index.astro…).
+// Accueil, partagé par toutes les langues (src/pages/index.astro, src/pages/fr/index.astro…) :
+// Hero, liste des projets, About ; la bulle mène à la star map (page à part).
 const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <Layout title={t('meta.home.title')} description={t('meta.home.description')}>
-	<StarMap>
-		<Hero />
-	</StarMap>
+	<Hero />
 	<Work />
 	<About />
+	<MapBubble />
 </Layout>
