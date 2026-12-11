@@ -14,8 +14,10 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
 <Layout title={t('meta.home.title')} description={t('meta.home.description')}>
 	<HomeSky />
-	<Hero />
-	<Work />
-	<About />
+	<main>
+		<Hero />
+		<Work />
+		<About />
+	</main>
 	<MapBubble />
 </Layout>

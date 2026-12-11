@@ -9,5 +9,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <Layout title={t('meta.map.title')} description={t('meta.map.description')} crumb={t('crumb.map')} pinHeader={false}>
-	<StarMap />
+	<main>
+		<StarMap />
+	</main>
 </Layout>
