@@ -38,81 +38,10 @@ import gnlCover from '../assets/getnextlan/cover.png'
 
 import type { ProjectData } from '../domain/project';
 
-// Ordre de la carte : les systèmes apparaissent dans l'ordre de leur premier projet
-// (Game → Graphics → Web → IRL). Les numéros 01, 02… suivent cet ordre de parcours.
+// Ordre d'affichage (liste de l'accueil et star map) : les systèmes apparaissent dans l'ordre de leur
+// premier projet (Graphics → Game → Web → IRL), le premier est mis en avant sur l'accueil ; dans un
+// système, du plus ancien au plus récent (progression). Les numéros 01, 02… suivent cet ordre.
 export const projects: ProjectData[] = [
-	{
-		slug: "stellar-drift",
-		title: "Stellar Drift",
-		description: "A minimalist project in Rust and Bevy that recreates Atari's Asteroids game.",
-		longDescription: `
-			<p>
-				This project is for educational purposes.<br>
-				<br>
-				In it, I explore <span class="accent">independent game design</span>. Stellar Drift is intentionally minimalist so that I can focus on practicing the technical stack.<br>
-				<br>
-				It also allows me to learn the <strong class="accent">ECS</strong> (Entity Component System) and familiarize myself with <strong class="accent">Bevy</strong>, a game engine developed in Rust.<br>
-			</p>
-			<p>
-				I’m incorporating key concepts to gain a deep understanding of the stages of game development.
-			</p>`,
-		category: "Game",
-		tag: "Game  ·  Rust  ·  Arcade",
-		year: "June 2026",
-		// TODO Théophile : pitch, durée et textes des highlights à réécrire (brouillons tirés de l'ancienne description)
-		pitch: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy to learn the ECS from the ground up.",
-		context: "Solo · personal project",
-		stack: ["Rust", "Bevy", "ECS", "Rapier2D"],
-		highlights: [
-			{ label: "Physics", title: "Rapier2D integration", text: "A physics system for the ship and the asteroids, using Rapier2D." },
-			{ label: "Flow", title: "Game states", text: "Game state management: Menu, Pause and Game." },
-			{ label: "Difficulty", title: "Wave progression", text: "Wave-based progression with increasing difficulty." },
-			{ label: "Gameplay", title: "Asteroid fragmentation", text: "Asteroids break apart: large → medium → small." },
-			{ label: "Feel", title: "Audio integration", text: "Sound effects and music hooked into the game." },
-		],
-		planet: { seed: 11, signature: "ship", retrograde: true, belt: true },
-		image: { video: sdClip, poster: sdPoster },
-		alt: "Stellar Drift gameplay: a spaceship shooting at asteroids",
-		screenshots: [sdMenu, sdPlaying, sdPause, sdGameOver],
-		links: { itch: "https://ficelo.itch.io/stellar-drift", github: "https://github.com/ficeloo/stellar_drift", gdd: "https://github.com/ficeloo/stellar_drift/blob/master/doc/GDD.md" },
-		embedUrl: "https://itch.io/embed-upload/17819152?color=191a1c",
-	},
-	{
-		slug: "endgame",
-		title: "Endgame",
-		// TODO (Théophile) : relire / réécrire ce brouillon (tiré de la page itch.io).
-		description: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
-		longDescription: `
-			<p>
-				<em>Made by Cyprien, Marion, Noé and Théophile during the GMTK Game Jam 2026.</em><br>
-				<br>
-				Endgame was created in <span class="accent">less than 96 hours</span>, and we were so involved that we finished it at the last moment after an all-nighter.<br>
-				<br>
-				It has platformer mechanics, but above all we hope its <strong class="accent">theme and story</strong> will speak to those who play it until the end. We discovered <strong class="accent">Godot</strong> for this jam.<br>
-			</p>
-			<div>
-				Credits:
-				<ul style="padding-left: 1.2rem;">
-					<li>Music by John, a friend of the team.</li>
-					<li>Playable character by toulhane (Red Guard).</li>
-					<li>Ground, creatures and nature by kenney.nl (Pico-8 Platformer).</li>
-					<li>Coins by thepeeps191, clock pixel art by bontt.</li>
-				</ul>
-			</div>`,
-		category: "Game",
-		tag: "Game  ·  Godot  ·  Game Jam",
-		year: "July 2026",
-		// TODO Théophile : pitch, rôles dans l'équipe, durée, highlights, et l'objet emblématique en orbite (lune provisoire)
-		pitch: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, our first game with Godot.",
-		context: "GMTK Game Jam 2026 · team of 4",
-		duration: "96 hours",
-		stack: ["Godot"],
-		planet: { seed: 23, signature: "moon" },
-		image: egCover,
-		alt: "Endgame cover",
-		links: { itch: "https://ficelo.itch.io/endgame", github: "https://github.com/GameJam-NACRE/GMTK-2026" },
-		// TODO : embedUrl (itch.io → Edit game → Embed) pour le rendre jouable ici.
-	},
 	{
 		slug: "scop",
 		title: "Scop",
@@ -188,6 +117,78 @@ export const projects: ProjectData[] = [
 			hglInterface,
 		],
 		links: { github: "https://github.com/La-Pastateam/humangl" },
+	},
+	{
+		slug: "stellar-drift",
+		title: "Stellar Drift",
+		description: "A minimalist project in Rust and Bevy that recreates Atari's Asteroids game.",
+		longDescription: `
+			<p>
+				This project is for educational purposes.<br>
+				<br>
+				In it, I explore <span class="accent">independent game design</span>. Stellar Drift is intentionally minimalist so that I can focus on practicing the technical stack.<br>
+				<br>
+				It also allows me to learn the <strong class="accent">ECS</strong> (Entity Component System) and familiarize myself with <strong class="accent">Bevy</strong>, a game engine developed in Rust.<br>
+			</p>
+			<p>
+				I’m incorporating key concepts to gain a deep understanding of the stages of game development.
+			</p>`,
+		category: "Game",
+		tag: "Game  ·  Rust  ·  Arcade",
+		year: "June 2026",
+		// TODO Théophile : pitch, durée et textes des highlights à réécrire (brouillons tirés de l'ancienne description)
+		pitch: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy to learn the ECS from the ground up.",
+		context: "Solo · personal project",
+		stack: ["Rust", "Bevy", "ECS", "Rapier2D"],
+		highlights: [
+			{ label: "Physics", title: "Rapier2D integration", text: "A physics system for the ship and the asteroids, using Rapier2D." },
+			{ label: "Flow", title: "Game states", text: "Game state management: Menu, Pause and Game." },
+			{ label: "Difficulty", title: "Wave progression", text: "Wave-based progression with increasing difficulty." },
+			{ label: "Gameplay", title: "Asteroid fragmentation", text: "Asteroids break apart: large → medium → small." },
+			{ label: "Feel", title: "Audio integration", text: "Sound effects and music hooked into the game." },
+		],
+		planet: { seed: 11, signature: "ship", retrograde: true, belt: true },
+		image: { video: sdClip, poster: sdPoster },
+		alt: "Stellar Drift gameplay: a spaceship shooting at asteroids",
+		screenshots: [sdMenu, sdPlaying, sdPause, sdGameOver],
+		links: { itch: "https://ficelo.itch.io/stellar-drift", github: "https://github.com/ficeloo/stellar_drift", gdd: "https://github.com/ficeloo/stellar_drift/blob/master/doc/GDD.md" },
+		embedUrl: "https://itch.io/embed-upload/17819152?color=191a1c",
+	},
+	{
+		slug: "endgame",
+		title: "Endgame",
+		// TODO (Théophile) : relire / réécrire ce brouillon (tiré de la page itch.io).
+		description: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
+		longDescription: `
+			<p>
+				<em>Made by Cyprien, Marion, Noé and Théophile during the GMTK Game Jam 2026.</em><br>
+				<br>
+				Endgame was created in <span class="accent">less than 96 hours</span>, and we were so involved that we finished it at the last moment after an all-nighter.<br>
+				<br>
+				It has platformer mechanics, but above all we hope its <strong class="accent">theme and story</strong> will speak to those who play it until the end. We discovered <strong class="accent">Godot</strong> for this jam.<br>
+			</p>
+			<div>
+				Credits:
+				<ul style="padding-left: 1.2rem;">
+					<li>Music by John, a friend of the team.</li>
+					<li>Playable character by toulhane (Red Guard).</li>
+					<li>Ground, creatures and nature by kenney.nl (Pico-8 Platformer).</li>
+					<li>Coins by thepeeps191, clock pixel art by bontt.</li>
+				</ul>
+			</div>`,
+		category: "Game",
+		tag: "Game  ·  Godot  ·  Game Jam",
+		year: "July 2026",
+		// TODO Théophile : pitch, rôles dans l'équipe, durée, highlights, et l'objet emblématique en orbite (lune provisoire)
+		pitch: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, our first game with Godot.",
+		context: "GMTK Game Jam 2026 · team of 4",
+		duration: "96 hours",
+		stack: ["Godot"],
+		planet: { seed: 23, signature: "moon" },
+		image: egCover,
+		alt: "Endgame cover",
+		links: { itch: "https://ficelo.itch.io/endgame", github: "https://github.com/GameJam-NACRE/GMTK-2026" },
+		// TODO : embedUrl (itch.io → Edit game → Embed) pour le rendre jouable ici.
 	},
 	{
 		slug: "ft-transcendence", // tiret (pas de « _ » dans une URL) ; l'ancienne adresse redirige ici (astro.config.mjs)
