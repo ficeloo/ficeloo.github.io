@@ -26,13 +26,17 @@ const others = langs.filter((l) => l !== lang && languages[l].live);
 	{crumb ? (
 		<nav aria-label={t('nav.aria')}>
 			<a href={back}><span class={styles.arrow}>←</span> {t('nav.back')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href="#contact">{t('nav.contact')}</a>
 		</nav>
 	) : (
 		<nav aria-label={t('nav.aria')}>
 			<a href={localizePath('/#work', lang)}>{t('nav.work')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a class={styles.wide} href={localizePath('/starmap', lang)}>{t('nav.map')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href={localizePath('/#about', lang)}>{t('nav.about')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href="#contact">{t('nav.contact')}</a>
 		</nav>
 	)}
