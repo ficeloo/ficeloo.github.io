@@ -14,8 +14,7 @@
 	box-sizing: border-box;
 }
 
-/* Ciel fixe et étoiles filantes (canvas étirés sur le Hero) */
-.hero-sky,
+/* Étoiles filantes (canvas étiré sur le Hero ; les étoiles fixes : HomeSky.astro) */
 .hero-stars {
 	width: 100%;
 	height: 100%;

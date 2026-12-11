@@ -1,0 +1,59 @@
+---
+import styles from '../styles/components/home-sky.module.css';
+
+// Ciel de l'accueil : étoiles fixées derrière toute la page (Hero, liste, About), sans coupure entre
+// les sections. Comme sur la star map, elles scintillent par groupes : un canvas par groupe, dont
+// seule l'opacité est animée (CSS). Sans carte graphique : un seul canvas, sans scintillement.
+const GROUPS = 6;
+---
+
+<div class={styles.sky} data-home-sky aria-hidden="true">
+	{Array.from({ length: GROUPS }, () => <canvas class={styles.group}></canvas>)}
+</div>
+
+<script>
+	import { softwareRendering } from '../scripts/render-mode';
+
+	const sky = document.querySelector<HTMLElement>('[data-home-sky]');
+	if (sky) {
+		const soft = softwareRendering();
+		if (soft) sky.setAttribute('data-soft', '');
+		const canvases = [...sky.querySelectorAll('canvas')];
+		const groups = soft ? canvases.slice(0, 1) : canvases;
+		// Rythme de chaque groupe (comme les groupes de la star map)
+		groups.forEach((c) => {
+			c.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + 's';
+			c.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
+		});
+		const rgb = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--rgb-${name}`).trim();
+		const tint = { text: rgb('text'), secondary: rgb('secondary'), accent: rgb('accent') };
+
+		let drawnW = 0;
+		const draw = () => {
+			const w = sky.clientWidth;
+			const h = sky.clientHeight;
+			if (w === drawnW) return; // téléphone : la barre d'adresse ne change que la hauteur, rien à refaire
+			drawnW = w;
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const ctxs = groups.map((c) => {
+				c.width = Math.round(w * dpr);
+				c.height = Math.round(h * dpr);
+				return c.getContext('2d')!;
+			});
+			// Même tirage à chaque fois (graine fixe), densité proche de celle de la star map.
+			let s = 7;
+			const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+			const n = Math.min(220, Math.max(90, Math.round((w * h) / 8000)));
+			for (let i = 0; i < n; i++) {
+				const q = r();
+				const size = (r() < 0.85 ? 1 : 2) * dpr;
+				const c = q < 0.05 ? tint.accent : q < 0.16 ? tint.secondary : tint.text;
+				const ctx = ctxs[i % ctxs.length];
+				ctx.fillStyle = `rgba(${c}, ${(0.2 + r() * 0.6).toFixed(2)})`;
+				// Calée sur un pixel entier : une étoile à cheval sur deux pixels paraît terne.
+				ctx.fillRect(Math.round(r() * w * dpr), Math.round(r() * h * dpr), size, size);
+			}
+		};
+		new ResizeObserver(draw).observe(sky);
+	}
+</script>

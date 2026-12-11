@@ -6,7 +6,6 @@ const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <section class={styles.hero} data-hero>
-	<canvas class={styles['hero-sky']} data-hero-sky aria-hidden="true"></canvas>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
 	<div class={`${styles["status-pill"]} ${styles.reveal}`} style="--i:0">
@@ -36,42 +35,13 @@ const t = useTranslations(getLang(Astro.currentLocale));
 <script>
 	import { frameGap } from '../scripts/frame-pace';
 
-	// Entrée en cascade au chargement, ciel étoilé fixe (dessiné une fois par taille) et étoiles
-	// filantes (boucle en pause quand le Hero est hors de l'écran).
+	// Entrée en cascade au chargement et étoiles filantes (boucle en pause quand le Hero est hors de
+	// l'écran). Les étoiles fixes sont celles du ciel de l'accueil (HomeSky.astro).
 	const hero = document.querySelector('[data-hero]') as HTMLElement | null;
 	hero?.setAttribute('data-ready', '');
 
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const sky = document.querySelector('[data-hero-sky]') as HTMLCanvasElement | null;
 	const canvas = document.querySelector('[data-hero-stars]') as HTMLCanvasElement | null;
-
-	// Taille du canvas = celle du Hero, en pixels de l'écran (2× au plus).
-	function fit(c: HTMLCanvasElement, rect: DOMRect, dpr: number) {
-		c.width = Math.floor(rect.width * dpr);
-		c.height = Math.floor(rect.height * dpr);
-	}
-
-	// Ciel fixe : même tirage à chaque taille (graine fixe), densité selon la surface.
-	if (hero && sky) {
-		const sctx = sky.getContext('2d')!;
-		const text = getComputedStyle(document.documentElement).getPropertyValue('--rgb-text').trim();
-		const draw = () => {
-			const dpr = Math.min(window.devicePixelRatio || 1, 2);
-			const rect = hero.getBoundingClientRect();
-			fit(sky, rect, dpr);
-			let seed = 7;
-			const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-			const n = Math.round((rect.width * rect.height) / 5200);
-			for (let i = 0; i < n; i++) {
-				const r = rand() < 0.08 ? 1.4 : 0.6 + rand() * 0.6;
-				sctx.fillStyle = `rgba(${text}, ${(0.25 + rand() * 0.55).toFixed(2)})`;
-				sctx.beginPath();
-				sctx.arc(rand() * sky.width, rand() * sky.height, r * dpr, 0, Math.PI * 2);
-				sctx.fill();
-			}
-		};
-		new ResizeObserver(draw).observe(hero);
-	}
 
 	if (hero && canvas && !reduce) {
 		const ctx = canvas.getContext('2d')!;
@@ -85,9 +55,9 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
 		new ResizeObserver(() => {
 			dpr = Math.min(window.devicePixelRatio || 1, 2);
-			fit(canvas, hero.getBoundingClientRect(), dpr);
-			W = canvas.width;
-			H = canvas.height;
+			const rect = hero.getBoundingClientRect();
+			W = canvas.width = Math.floor(rect.width * dpr);
+			H = canvas.height = Math.floor(rect.height * dpr);
 		}).observe(hero);
 
 		function spawn() {
