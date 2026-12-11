@@ -9,6 +9,15 @@ export async function webSrc(img: ImageMetadata, width: number) {
 	return img.format === 'gif' ? img.src : (await getImage({ src: img, width, format: 'webp' })).src;
 }
 
+/** Même image en webp à plusieurs largeurs, pour srcset (le navigateur prend la plus petite suffisante) ;
+ *  jamais plus large que l'original. Un GIF reste seul, tel quel. */
+export async function webSrcset(img: ImageMetadata, widths: number[]) {
+	if (img.format === 'gif') return { src: img.src, srcset: undefined };
+	const sizes = [...new Set(widths.map((w) => Math.min(w, img.width)))];
+	const urls = await Promise.all(sizes.map((w) => webSrc(img, w)));
+	return { src: urls[urls.length - 1], srcset: urls.map((u, i) => `${u} ${sizes[i]}w`).join(', ') };
+}
+
 /** Vrai pour une image animée : un GIF, ou un WebP dont l'en-tête VP8X porte le drapeau d'animation. */
 export function isAnimated(img: ImageMetadata) {
 	if (img.format === 'gif') return true;
