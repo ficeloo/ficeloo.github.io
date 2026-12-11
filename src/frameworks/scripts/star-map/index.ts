@@ -46,10 +46,7 @@ export function initStarMap(styles: Record<string, string>) {
 	if (!projects.length) return;
 
 	// Reduced-motion : pas de carte animée ni de scroll-jacking, la liste de repli sémantique à la place.
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		root.setAttribute('data-reduced', '');
-		return;
-	}
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	// Écran tactile : dans la carte, on navigue avec des boutons (scroll-loop.ts).
 	const coarse = window.matchMedia('(pointer: coarse)').matches;

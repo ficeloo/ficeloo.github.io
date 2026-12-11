@@ -27,7 +27,7 @@ const data = await Promise.all(projects.map(async (p) => ({
 	tag: p.tag,
 	year: p.year,
 	wip: !!p.inProgress,
-	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page d'accueil légère)
+	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page légère)
 	alt: p.alt,
 	link: localizePath(`/projects/${p.slug}`, lang),
 })));
