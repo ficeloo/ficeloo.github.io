@@ -56,7 +56,6 @@ export const en = {
 
 	// Bulle de la star map (accueil)
 	'bubble.label': 'Explore the star map',
-	'bubble.count': '{n} projects · {s} systems',
 
 	'map.title': '<span class="accent">Star</span> map',
 	'map.viewAll': 'View all',

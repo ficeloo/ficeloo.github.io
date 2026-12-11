@@ -1,90 +1,62 @@
-/* Bulle de la star map (MapBubble.astro) : en bas à droite de l'écran, toujours visible au scroll. */
+/* Bulle de la star map (MapBubble.astro) : disque dans le coin bas-droit, toujours visible au scroll.
+   Seul le disque se clique (le reste du carré du SVG laisse passer la souris). */
 
 .bubble {
 	position: fixed;
-	right: 1.5rem;
-	bottom: 1.5rem;
+	right: 0;
+	bottom: 0;
 	z-index: 50;
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	color: var(--color-text);
-	text-decoration: none;
+	width: 12rem;
+	height: 12rem;
+	pointer-events: none;
 	/* Arrive après l'entrée du Hero */
-	animation: arrive 0.6s 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+	animation: arrive 0.7s 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 
 @keyframes arrive {
 	from {
 		opacity: 0;
-		transform: translateY(1rem);
+		transform: translate(2rem, 2rem);
 	}
 }
 
-/* Texte à gauche de la bulle, dans une pastille ; s'allonge au survol */
-.label {
-	display: inline-flex;
-	align-items: center;
-	padding: 0.55rem 1rem;
-	border: 1px solid rgba(var(--rgb-secondary), 0.7);
-	border-radius: 999px;
-	background: rgba(var(--rgb-panel), 0.85);
-	backdrop-filter: blur(6px);
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	white-space: nowrap;
-	transition: border-color 0.2s, color 0.2s;
+.bubble svg {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
-.more {
-	display: inline-block;
-	max-width: 0;
-	overflow: hidden;
-	vertical-align: bottom;
-	color: var(--color-label);
-	transition: max-width 0.4s ease;
+.disc,
+.text {
+	pointer-events: auto;
 }
 
-.bubble:hover .label,
-.bubble:focus-visible .label {
-	border-color: var(--color-accent);
-	color: var(--color-accent);
+/* Le disque grossit un peu au survol, depuis le coin */
+.body {
+	transform-origin: 178px 178px;
+	transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.bubble:hover .more,
-.bubble:focus-visible .more {
-	max-width: 16rem;
+.bubble:hover .body,
+.bubble:focus-visible .body {
+	transform: scale(1.06);
 }
 
-.bubble:focus-visible {
-	outline: none;
+/* Fond du disque : lueur de l'étoile au centre, panneau sombre vers le bord */
+.fill-in {
+	stop-color: rgba(var(--rgb-accent), 0.28);
 }
 
-.bubble:focus-visible .sky {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 3px;
-	border-radius: 50%;
+.fill-mid {
+	stop-color: rgba(var(--rgb-panel), 0.9);
 }
 
-/* ===== La bulle : un petit système solaire ===== */
-.sky {
-	flex: none;
-	width: 4.5rem;
-	height: 4.5rem;
-	overflow: visible;
-	border-radius: 50%;
-	box-shadow: 0 10px 30px -10px rgba(var(--rgb-bg-deep), 0.9);
-	transition: transform 0.3s ease;
-}
-
-.bubble:hover .sky {
-	transform: scale(1.08);
+.fill-out {
+	stop-color: var(--color-bg-hi);
+	stop-opacity: 0.95;
 }
 
 .disc {
-	fill: rgba(var(--rgb-panel), 0.92);
 	stroke: rgba(var(--rgb-secondary), 0.7);
 	stroke-width: 1;
 	transition: stroke 0.2s;
@@ -95,10 +67,19 @@
 	stroke: var(--color-accent);
 }
 
+.bubble:focus-visible {
+	outline: none;
+}
+
+.bubble:focus-visible .disc {
+	stroke-width: 2;
+}
+
 .orbit {
 	fill: none;
-	stroke: rgba(var(--rgb-secondary), 0.55);
+	stroke: rgba(var(--rgb-secondary), 0.45);
 	stroke-width: 1;
+	stroke-dasharray: 2 4;
 }
 
 .star {
@@ -106,81 +87,80 @@
 }
 
 .glow {
-	fill: rgba(var(--rgb-accent), 0.25);
-	transform-origin: 0 0;
+	fill: rgba(var(--rgb-accent), 0.22);
+	transform-origin: 178px 178px;
 	animation: pulse 2.4s ease-in-out infinite alternate;
 }
 
 @keyframes pulse {
 	to {
-		transform: scale(1.5);
-		opacity: 0.4;
+		transform: scale(1.3);
+		opacity: 0.5;
 	}
 }
 
-/* Une planète par orbite. L'orbite est un cercle aplati (scale du <g> parent) : la planète tourne
-   dessus (rotate) et défait l'aplatissement autour d'elle (rotate inverse + scale inverse) pour
-   rester ronde. Les deux animations ont la même durée : elles restent calées. */
+/* Planètes : leur orbite tourne autour du centre du disque */
 .spin {
-	transform-origin: 0 0;
+	transform-origin: 178px 178px;
 	animation: orbit var(--period) var(--delay) linear infinite;
 }
 
 .planet {
 	fill: var(--c);
-	transform-origin: 0 0;
-	animation: upright var(--period) var(--delay) linear infinite;
 }
 
 @keyframes orbit {
-	from { transform: rotate(0deg); }
 	to { transform: rotate(360deg); }
 }
 
-@keyframes upright {
-	from { transform: translate(var(--r), 0) rotate(0deg) scale(1, 2.381); }
-	to { transform: translate(var(--r), 0) rotate(-360deg) scale(1, 2.381); }
+/* Texte le long du bord : sa forme découpe un dégradé qui défile (le reflet de « ficelo ») */
+.text {
+	font-family: var(--font-display);
+	font-size: 12px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
 }
 
-/* Téléphone et tablette : la bulle seule (son texte reste lu par les lecteurs d'écran) */
-@media (max-width: 768px), (pointer: coarse) {
+.base {
+	stop-color: var(--color-accent);
+}
+
+.light {
+	stop-color: var(--color-accent-light);
+}
+
+.sheen {
+	animation: sheen 5s linear infinite;
+}
+
+@keyframes sheen {
+	to { transform: translateX(200px); }
+}
+
+/* Téléphone : plus petit, texte un peu plus gros dans le repère pour rester lisible */
+@media (max-width: 768px) {
 	.bubble {
-		right: 1rem;
-		bottom: 1rem;
+		width: 9rem;
+		height: 9rem;
 	}
 
-	.label {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-		border: 0;
-	}
-
-	.sky {
-		width: 4rem;
-		height: 4rem;
+	.text {
+		font-size: 15px;
+		letter-spacing: 0.1em;
 	}
 
 	/* Bas de page : la dernière ligne du pied de page passe au-dessus de la bulle, jamais dessous. */
 	:global(body:has([data-map-bubble]) #contact) {
-		padding-bottom: 6.5rem;
+		padding-bottom: 9.5rem;
 	}
 }
 
-/* Animations réduites : système figé, planètes à leur place de départ. */
+/* Animations réduites : système figé */
 @media (prefers-reduced-motion: reduce) {
 	.bubble,
 	.glow,
-	.spin {
+	.spin,
+	.sheen {
 		animation: none;
-	}
-
-	.planet {
-		animation: none;
-		transform: translate(var(--r), 0) scale(1, 2.381);
 	}
 }
