@@ -72,3 +72,9 @@ export const isEventSystem = (category: string) => EVENT_SYSTEMS.has(category);
 
 /** Systèmes de la star map, dans l'ordre d'apparition de leur premier projet. */
 export const systemsOf = (projects: { category: string }[]) => [...new Set(projects.map((p) => p.category))];
+
+/** État d'un projet (fiche technique, liste de l'accueil) : en cours, engagement toujours actif,
+ *  événement passé ou projet sorti. */
+export type ProjectStatus = 'inProgress' | 'active' | 'done' | 'shipped';
+export const statusOf = (p: Pick<Project, 'inProgress' | 'ongoing' | 'event'>): ProjectStatus =>
+	p.inProgress ? 'inProgress' : p.ongoing ? 'active' : p.event ? 'done' : 'shipped';

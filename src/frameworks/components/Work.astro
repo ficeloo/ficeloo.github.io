@@ -1,0 +1,84 @@
+---
+import { pad } from '../../domain/format';
+import { statusOf, stillOf } from '../../domain/project';
+import { getMapOrder, systems } from '../../adapters/catalog';
+import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { webSrc } from '../../adapters/images';
+import { systemColor, systemKey } from '../../adapters/system-colors';
+import InProgressBadge from './InProgressBadge.astro';
+import styles from '../styles/components/work.module.css';
+
+// Liste des projets de l'accueil : l'accès direct aux projets (la star map est une page à part).
+// Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
+// puis un système par colonne.
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const projects = getMapOrder(lang);
+
+const cards = await Promise.all(projects.map(async (p, i) => {
+	const featured = p.category === systems[0];
+	return {
+		id: `project-${p.slug}`, // cible du « ← Back » d'une page projet
+		num: pad(i + 1),
+		title: p.title,
+		pitch: p.pitch,
+		stack: p.stack.join(' · '),
+		meta: [p.context, p.duration, p.year].filter(Boolean).join(' · '),
+		status: statusOf(p),
+		img: await webSrc(stillOf(p.image), featured ? 960 : 640),
+		alt: p.alt,
+		link: localizePath(`/projects/${p.slug}`, lang),
+		cat: p.category,
+	};
+}));
+
+const groups = systems.map((cat, g) => ({
+	id: `system-${systemKey(cat)}`,
+	name: cat,
+	label: t('map.system', { name: cat }),
+	num: pad(g + 1),
+	color: systemColor(cat),
+	cards: cards.filter((c) => c.cat === cat),
+}));
+---
+
+<section id="work" class={styles.work}>
+	<div class={styles.head}>
+		<div>
+			<div class={styles.label}>{t('work.label', { n: pad(projects.length), s: pad(systems.length) })}</div>
+			<h2 class={styles.title} set:html={t('work.title')} />
+		</div>
+		<nav class={styles.jumps} aria-label={t('work.jumpsAria')}>
+			{groups.map((g) => (
+				<a href={`#${g.id}`} style={`--c: ${g.color}`}><span class={styles.dot}></span>{g.name} <span class={styles.count}>{pad(g.cards.length)}</span></a>
+			))}
+		</nav>
+	</div>
+
+	{groups.map((g, gi) => (
+		<div id={g.id} class:list={[styles.group, gi === 0 ? styles.featured : styles.system]} style={`--c: ${g.color}`}>
+			<h3 class={styles['group-head']}>
+				<span>{g.num} · {g.label}</span>
+				<span class={styles.rule}></span>
+				{gi === 0 && <span class={styles.flag}>{t('work.featured')}</span>}
+			</h3>
+			<div class={styles.cards}>
+				{g.cards.map((c) => (
+					<a id={c.id} class={styles.card} href={c.link}>
+						<div class={styles.shot}>
+							<img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
+							<span class={styles.status}>{c.status === 'inProgress' ? <InProgressBadge /> : t(`spec.${c.status}`)}</span>
+						</div>
+						<div class={styles.stack}>{c.num} · {c.stack}</div>
+						<h4 class={styles['card-title']}>{c.title}</h4>
+						<p class={styles.pitch}>{c.pitch}</p>
+						<div class={styles.foot}>
+							<span class={styles.meta}>{c.meta}</span>
+							<span class={styles.cta}>{t('work.view')} →</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	))}
+</section>

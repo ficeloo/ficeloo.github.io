@@ -1,6 +1,6 @@
 ---
 import InProgressBadge from '../InProgressBadge.astro';
-import type { Project } from '../../../domain/project';
+import { statusOf, type Project } from '../../../domain/project';
 import styles from '../../styles/components/project/spec-sheet.module.css';
 import { getLang, useTranslations } from '../../../adapters/i18n';
 
@@ -12,6 +12,7 @@ interface Props {
 const { project } = Astro.props;
 const { links } = project;
 const t = useTranslations(getLang(Astro.currentLocale));
+const status = statusOf(project);
 // « Play » mène au jeu de la page s'il est intégré, sinon à itch.io
 const play = project.embedUrl ? '#play' : links.itch;
 // Liens vers un autre site : nouvel onglet, comme ceux du footer
@@ -21,7 +22,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 <aside class={styles.spec} aria-label={t('spec.title')}>
 	<div class={styles.head}>
 		<span class={styles.label}>{t('spec.title')}</span>
-		{project.inProgress ? <InProgressBadge /> : <span class={styles.status}>{t(project.ongoing ? 'spec.active' : project.event ? 'spec.done' : 'spec.shipped')}</span>}
+		{status === 'inProgress' ? <InProgressBadge /> : <span class={styles.status}>{t(`spec.${status}`)}</span>}
 	</div>
 	<dl class={styles.rows}>
 		<div class={styles.row}><dt>{t('spec.context')}</dt><dd>{project.context}</dd></div>

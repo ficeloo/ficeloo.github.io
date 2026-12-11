@@ -41,6 +41,13 @@ export const en = {
 	'hero.ctaHi': 'Say hi !',
 
 	// Star map
+	// Liste des projets (accueil)
+	'work.label': '// {n} projects · {s} systems',
+	'work.title': '<span class="accent">Discover</span> my Work',
+	'work.jumpsAria': 'Systems',
+	'work.featured': 'Featured',
+	'work.view': 'View project',
+
 	'map.title': '<span class="accent">Discover</span> my Work',
 	'map.viewAll': 'View all',
 	'map.systems': 'Systems',

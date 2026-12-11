@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro'
 import StarMap from '../components/StarMap.astro'
+import Work from '../components/Work.astro'
 import About from '../components/About.astro'
 import { getLang, useTranslations } from '../../adapters/i18n';
 
@@ -13,5 +14,6 @@ const t = useTranslations(getLang(Astro.currentLocale));
 	<StarMap>
 		<Hero />
 	</StarMap>
+	<Work />
 	<About />
 </Layout>
