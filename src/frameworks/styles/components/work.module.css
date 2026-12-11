@@ -4,7 +4,7 @@
 .work {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 4.5rem 2.5rem;
+	gap: 0 2.5rem; /* écarts verticaux en marges : les lignes sont partagées avec les cartes */
 	max-width: 80rem;
 	margin: 0 auto;
 	padding: 3rem 6% 6rem;
@@ -23,6 +23,7 @@
 	justify-content: space-between;
 	gap: 1.5rem 2rem;
 	padding-bottom: 1.5rem;
+	margin-bottom: 4rem;
 	border-bottom: 1px solid rgba(var(--rgb-secondary), 0.4);
 }
 
@@ -80,18 +81,32 @@
 }
 
 /* ===== Un système ===== */
+/* Grille : 3 colonnes ; « Featured » sur toute la largeur (2 cartes côte à côte), puis un système par
+   colonne. Chaque système partage les lignes de la section (subgrid, --rows posé par le composant),
+   chaque carte les 5 lignes de son système : images, titres, textes et pieds alignés partout. */
 .group {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-	scroll-margin-top: 1rem; /* une ancre (#system-…, #project-…) laisse un peu d'air au-dessus */
+	scroll-margin-top: 1rem; /* une ancre (#system-…) laisse un peu d'air au-dessus */
+}
+
+.featured {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2.5rem;
+	margin-bottom: 4.5rem;
+}
+
+.system {
+	display: grid;
+	grid-row: span var(--rows);
+	grid-template-rows: subgrid;
 }
 
 .group-head {
+	grid-column: 1 / -1;
 	display: flex;
 	align-items: center;
 	gap: 0.9rem;
-	margin: 0;
+	margin: 0 0 1.5rem;
 	font-family: var(--font-display);
 	font-weight: 400;
 	font-size: 0.85rem;
@@ -110,25 +125,38 @@
 	color: var(--color-label);
 }
 
-.cards {
-	display: flex;
-	flex-direction: column;
-	gap: 2.5rem;
-}
-
-.featured .cards {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* ===== Une carte ===== */
 .card {
-	display: flex;
-	flex-direction: column;
-	gap: 0.85rem;
+	grid-row: span 5;
+	display: grid;
+	grid-template-rows: subgrid;
+	row-gap: 0;
+	align-content: start;
 	color: var(--color-text);
 	text-decoration: none;
-	scroll-margin-top: 1rem; /* une ancre (#system-…, #project-…) laisse un peu d'air au-dessus */
+	scroll-margin-top: 1rem; /* une ancre (#project-…) laisse un peu d'air au-dessus */
+}
+
+/* Deuxième carte d'une colonne : l'écart avec la première */
+.system .card + .card .shot {
+	margin-top: 3rem;
+}
+
+.stack {
+	margin-top: 1rem;
+}
+
+.card-title {
+	margin-top: 0.5rem;
+}
+
+.pitch {
+	margin-top: 0.6rem;
+}
+
+.foot {
+	margin-top: 0.9rem;
+	align-self: start;
 }
 
 /* Écran du média, coins HUD (orange au survol, comme les cadres des pages projet) */
@@ -216,7 +244,7 @@
 }
 
 .card-title {
-	margin: 0;
+	margin-bottom: 0;
 	font-family: var(--font-display);
 	font-weight: 400;
 	font-size: 1.5rem;
@@ -234,7 +262,7 @@
 }
 
 .pitch {
-	margin: 0;
+	margin-bottom: 0;
 	font-size: 0.98rem;
 	line-height: 1.55;
 	color: var(--color-text-muted);
@@ -286,22 +314,34 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.system .cards {
-		display: grid;
+	.system {
+		grid-row: auto;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+		column-gap: 2.5rem;
+		margin-bottom: 4rem;
+	}
+
+	.system .card + .card .shot {
+		margin-top: 0;
 	}
 }
 
 /* ===== Téléphone : une colonne ===== */
 @media (max-width: 700px) {
-	.work {
-		gap: 3.5rem;
-		padding-top: 2rem;
+	.head {
+		margin-bottom: 3rem;
 	}
 
-	.featured .cards,
-	.system .cards {
+	.featured,
+	.system {
 		grid-template-columns: minmax(0, 1fr);
+		margin-bottom: 3.5rem;
+	}
+
+	.featured .card + .card .shot,
+	.system .card + .card .shot {
+		margin-top: 2.5rem;
 	}
 
 	.featured .foot {

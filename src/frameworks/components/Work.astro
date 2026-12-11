@@ -10,7 +10,8 @@ import styles from '../styles/components/work.module.css';
 
 // Liste des projets de l'accueil : l'accès direct aux projets (la star map est une page à part).
 // Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
-// puis un système par colonne.
+// puis un système par colonne. Chaque carte = 5 lignes (image, stack, titre, pitch, pied) partagées
+// avec ses voisines (subgrid) : tout s'aligne d'une colonne à l'autre ; --rows = lignes d'un système.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
@@ -56,29 +57,27 @@ const groups = systems.map((cat, g) => ({
 	</div>
 
 	{groups.map((g, gi) => (
-		<div id={g.id} class:list={[styles.group, gi === 0 ? styles.featured : styles.system]} style={`--c: ${g.color}`}>
+		<div id={g.id} class:list={[styles.group, gi === 0 ? styles.featured : styles.system]} style={`--c: ${g.color}; --rows: ${1 + 5 * g.cards.length}`}>
 			<h3 class={styles['group-head']}>
 				<span>{g.num} · {g.label}</span>
 				<span class={styles.rule}></span>
 				{gi === 0 && <span class={styles.flag}>{t('work.featured')}</span>}
 			</h3>
-			<div class={styles.cards}>
-				{g.cards.map((c) => (
-					<a id={c.id} class={styles.card} href={c.link}>
-						<div class={styles.shot}>
-							<img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
-							<span class={styles.status}>{c.status === 'inProgress' ? <InProgressBadge /> : t(`spec.${c.status}`)}</span>
-						</div>
-						<div class={styles.stack}>{c.num} · {c.stack}</div>
-						<h4 class={styles['card-title']}>{c.title}</h4>
-						<p class={styles.pitch}>{c.pitch}</p>
-						<div class={styles.foot}>
-							<span class={styles.meta}>{c.meta}</span>
-							<span class={styles.cta}>{t('work.view')} →</span>
-						</div>
-					</a>
-				))}
-			</div>
+			{g.cards.map((c) => (
+				<a id={c.id} class={styles.card} href={c.link}>
+					<div class={styles.shot}>
+						<img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
+						<span class={styles.status}>{c.status === 'inProgress' ? <InProgressBadge /> : t(`spec.${c.status}`)}</span>
+					</div>
+					<div class={styles.stack}>{c.num} · {c.stack}</div>
+					<h4 class={styles['card-title']}>{c.title}</h4>
+					<p class={styles.pitch}>{c.pitch}</p>
+					<div class={styles.foot}>
+						<span class={styles.meta}>{c.meta}</span>
+						<span class={styles.cta}>{t('work.view')} →</span>
+					</div>
+				</a>
+			))}
 		</div>
 	))}
 </section>
