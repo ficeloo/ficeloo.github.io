@@ -40,6 +40,16 @@
 	color: var(--color-accent);
 }
 
+/* « CV on request » : collé sous l'e-mail (la marge négative reprend une partie de l'écart du flex). */
+.cv {
+	margin: -1.2rem 0 0;
+	font-family: var(--font-display);
+	font-size: 0.8rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-label);
+}
+
 .external-link {
 	display: flex;
 	flex-direction: row;

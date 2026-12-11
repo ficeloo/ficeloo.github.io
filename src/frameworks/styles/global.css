@@ -82,6 +82,13 @@ html {
 	scroll-behavior: smooth;
 }
 
+/* Téléphone : l'en-tête est fixé en haut (header.module.css), une ancre s'arrête sous lui. */
+@media (max-width: 768px) {
+	html {
+		scroll-padding-top: var(--band-height);
+	}
+}
+
 /* Fenêtre inactive (html[data-idle], posé par src/frameworks/scripts/frame-pace.ts) : animations CSS en pause
    (scintillement, reflet du nom, points qui respirent, barre du carrousel qui sert aussi de minuteur…).
    !important : les modules relancent leur animation avec des sélecteurs plus précis. */

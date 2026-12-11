@@ -38,7 +38,8 @@ export function bindInput({ st, root, mapUi, coarse, els, scroller, nav, zoom, l
 		}
 		if (list.isOpen) return false;
 		const m = metrics(st);
-		if (m.local < m.T * 0.9 || m.local > m.T + m.Utot * m.STEP + m.STEP) return false;
+		// Carte hors de l'écran (en-tête ou pied de page en vue) : les touches gardent leur rôle habituel.
+		if (m.local < -m.STEP || m.local > m.Utot * m.STEP + m.STEP) return false;
 		if (key === 'ArrowRight' || key === 'ArrowLeft') {
 			if (!(repeat && scroller.animating && scroller.end - performance.now() > 90)) navigate(key === 'ArrowRight' ? 1 : -1, repeat);
 			return true;

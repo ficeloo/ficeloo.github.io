@@ -5,31 +5,38 @@ import { getLang, languages, langs, localizePath, switchPath, useTranslations } 
 interface Props {
 	/** Présent sur une sous-page : nav « ← Back / Contact » et fil d'Ariane à droite. */
 	crumb?: string;
-	/** Cible de « ← Back » : le projet d'où l'on vient dans la carte, sinon son début. */
+	/** Cible de « ← Back » : la carte du projet dans la liste de l'accueil, sinon la liste. */
 	back?: string;
+	/** Fixé en haut de l'écran au téléphone. */
+	pinned?: boolean;
 }
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const { crumb, back = localizePath('/#work', lang) } = Astro.props;
+const { crumb, back = localizePath('/#work', lang), pinned = false } = Astro.props;
 const currYear = new Date().getFullYear();
 // Sélecteur de langue : seulement vers les langues publiées (live dans src/adapters/i18n/index.ts).
 const others = langs.filter((l) => l !== lang && languages[l].live);
 ---
 
-<header class={styles.header}>
+<header class:list={[styles.header, pinned && styles.pinned]}>
 	<div class={styles.wordmark}>
 		<a href={localizePath('/', lang)}>ficelo<span class={styles["wordmark-dot"]}>.</span></a>
 	</div>
 	{crumb ? (
 		<nav aria-label={t('nav.aria')}>
 			<a href={back}><span class={styles.arrow}>←</span> {t('nav.back')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href="#contact">{t('nav.contact')}</a>
 		</nav>
 	) : (
 		<nav aria-label={t('nav.aria')}>
 			<a href={localizePath('/#work', lang)}>{t('nav.work')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
+			<a class={styles.wide} href={localizePath('/starmap', lang)}>{t('nav.map')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href={localizePath('/#about', lang)}>{t('nav.about')}</a>
+			<span class={styles.sep} aria-hidden="true">/</span>
 			<a href="#contact">{t('nav.contact')}</a>
 		</nav>
 	)}

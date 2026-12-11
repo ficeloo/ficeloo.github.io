@@ -3,7 +3,7 @@
 // overlay « View all », clavier, drag et tactile). Ce fichier assemble les parties :
 //   state.ts      état partagé, taille d'écran, scène     layout.ts     disposition (calcul pur)
 //   dom.ts        éléments de la carte                    frame.ts      une image : caméra, saut (calcul pur)
-//   render.ts     dessin de la carte                      hud.ts        Hero → carte, compteur, HUD
+//   render.ts     dessin de la carte                      hud.ts        compteur, HUD, barre de touches
 //   starfield.ts  étoiles                                 nebulas.ts    nébuleuses (+ worker)
 //   navigation.ts snap, aller à un projet                 scroller.ts   scroll animé
 //   input.ts      clavier, souris, boutons                scroll-loop.ts scroll, tactile, resize
@@ -31,10 +31,8 @@ export function initStarMap(styles: Record<string, string>) {
 	const dataEl = document.getElementById('starmap-data');
 	const starsLayer = root?.querySelector<HTMLElement>('[data-stars]');
 	const mapLayer = root?.querySelector<HTMLElement>('[data-map]');
-	const heroWrap = root?.querySelector<HTMLElement>('[data-hero-wrap]');
 	const mapUi = root?.querySelector<HTMLElement>('[data-map-ui]');
-	const workAnchor = root?.querySelector<HTMLElement>('[data-work-anchor]');
-	const aboutEl = document.getElementById('about'); // section qui suit la carte
+	const afterEl = document.getElementById('contact'); // pied de page, qui suit la carte
 	const zoomEl = root?.querySelector<HTMLElement>('[data-zoom]'); // vue rapprochée (MapZoom.astro)
 	if (!root || !dataEl || !starsLayer || !mapLayer || !mapUi || !zoomEl) return;
 
@@ -47,12 +45,8 @@ export function initStarMap(styles: Record<string, string>) {
 	const text = JSON.parse(document.getElementById('starmap-text')?.textContent || '{}') as Text;
 	if (!projects.length) return;
 
-	// Reduced-motion : pas de carte animée ni de scroll-jacking.
-	// On garde le Hero (statique) + la liste de repli sémantique.
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		root.setAttribute('data-reduced', '');
-		return;
-	}
+	// Reduced-motion : pas de carte animée ni de scroll-jacking, la liste de repli sémantique à la place.
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	// Écran tactile : dans la carte, on navigue avec des boutons (scroll-loop.ts).
 	const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -73,18 +67,18 @@ export function initStarMap(styles: Record<string, string>) {
 	const pastels = new Map(cats0.map((c) => [c, tokenRgb(`--rgb-nebula-${systemKey(c)}`)]));
 
 	// Rendu de la carte (render.ts) et de son chrome (hud.ts).
-	const chrome = createHud(st, els, heroWrap, mapUi, text);
+	const chrome = createHud(st, els, text);
 	const renderer = createRenderer({ st, els, stars, nebulas, hud: chrome, starsLayer, text, white, pastels });
 	const render = () => renderer.render();
 	// Taille d'écran changée : disposition, scène, puis ce qui en dépend à l'écran.
 	function relayout() {
-		layoutStage(st, projects, root!, workAnchor);
+		layoutStage(st, projects, root!);
 		renderer.relayout();
 	}
 
 	// Scroll animé ; snap, aller à un projet, précédent / suivant (navigation.ts).
 	const scroller = createScroller(() => st.STEP);
-	const nav = createNavigation(st, scroller, aboutEl);
+	const nav = createNavigation(st, scroller, afterEl);
 	const { goTo } = nav;
 
 	// Vue rapprochée : la carte lui donne la position des nœuds et déplace son calque pour elle.
@@ -117,7 +111,6 @@ export function initStarMap(styles: Record<string, string>) {
 			st.zoomOn = on;
 			document.body.style.overflow = on ? 'hidden' : '';
 			mapUi.toggleAttribute('data-zoom', on);
-			document.documentElement.toggleAttribute('data-map-zoom', on); // la vue rapprochée couvre la page (About en pause)
 			render();
 		},
 	}, text);
@@ -141,7 +134,9 @@ export function initStarMap(styles: Record<string, string>) {
 
 	readViewport(st);
 	relayout();
-	if (st.hashIdx >= 0) goTo(st.hashIdx, true);
+	// Arrivée sur la page : la carte remplit l'écran, sur le projet de l'adresse ou le premier
+	// (l'en-tête est juste au-dessus ; une position déjà dans la carte, au rechargement, est gardée).
+	if (st.hashIdx >= 0 || window.scrollY < st.stageTop) goTo(Math.max(0, st.hashIdx), true);
 	render();
 	root.setAttribute('data-ready', '');
 }

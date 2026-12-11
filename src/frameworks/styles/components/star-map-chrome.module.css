@@ -1,4 +1,4 @@
-/* Chrome de la star map : barre du haut, nav des systèmes, HUD du projet courant, lien About,
+/* Chrome de la star map : barre du haut, nav des systèmes, HUD du projet courant, lien retour,
    boutons tactiles ; il s'efface quand la vue rapprochée s'ouvre ([data-map-ui][data-zoom]). */
 
 /* ===== Top bar ===== */
@@ -198,8 +198,8 @@
 	color: var(--color-accent);
 }
 
-/* ===== About me ↓ ===== */
-.about-link {
+/* ===== ← Back to projects (retour à la liste de l'accueil) ===== */
+.back-link {
 	position: absolute;
 	right: 3%;
 	bottom: 1.6rem;
@@ -214,7 +214,7 @@
 	border: 1px solid rgba(var(--rgb-secondary), 0.7);
 	transition: all 0.2s ease;
 }
-.about-link:hover {
+.back-link:hover {
 	border-color: var(--color-accent);
 	color: var(--color-accent);
 }
@@ -242,9 +242,10 @@
 		white-space: nowrap;
 	}
 
-	/* Nav systèmes et lien About masqués : compteur + overlay + snap vers About suffisent. */
+	/* Nav systèmes et lien retour masqués : compteur + overlay suffisent, le retour est dans l'en-tête
+	   (bouton ↑ en haut de la carte). */
 	.nav,
-	.about-link {
+	.back-link {
 		display: none;
 	}
 
@@ -350,7 +351,7 @@
 
 [data-map-ui][data-zoom] .topbar,
 [data-map-ui][data-zoom] .nav,
-[data-map-ui][data-zoom] .about-link,
+[data-map-ui][data-zoom] .back-link,
 [data-map-ui][data-zoom] .touch-nav {
 	opacity: 0;
 	pointer-events: none;

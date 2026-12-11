@@ -1,4 +1,4 @@
-/* Star map : la scène (pilote le scroll), ses calques (étoiles, Hero, carte), les éléments posés
+/* Star map : la scène (pilote le scroll), ses calques (étoiles, carte), les éléments posés
    par le moteur (src/frameworks/scripts/star-map/) et le repli sans JS. Le chrome (barre, nav, HUD,
    boutons tactiles) est dans star-map-chrome.module.css, la barre de touches dans
    star-map-keys.module.css, la liste « View all » dans project-list.module.css. */
@@ -27,30 +27,6 @@
 	overflow: hidden;
 }
 
-/* Reduced-motion : Hero statique + liste de repli, pas de carte animée. */
-.stage[data-reduced] .sticky {
-	display: block;
-	position: static;
-	height: auto;
-	overflow: visible;
-}
-.stage[data-reduced] .hero-slot {
-	position: static;
-	min-height: 100vh;
-	min-height: 100svh;
-}
-.stage[data-reduced] .stars-layer,
-.stage[data-reduced] .map-ui {
-	display: none;
-}
-
-.work-anchor {
-	position: absolute;
-	left: 0;
-	width: 1px;
-	height: 1px;
-	pointer-events: none;
-}
 
 /* ===== Couches ===== */
 /* Perf : les éléments animés (étoiles, nœuds, anneaux, poussière…) sont ancrés en 0,0
@@ -107,21 +83,11 @@
 	85% { opacity: 0.5; }
 }
 
-/* Le Hero est injecté ici (slot) ; le moteur l'anime (transform/opacity). */
-.hero-slot {
-	position: absolute;
-	inset: 0;
-	z-index: 2;
-	transform-origin: 50% 0;
-}
-
-/* Carte + chrome : apparaissent au scroll (opacité/pointer-events pilotés par le JS). */
+/* Carte + chrome */
 .map-ui {
 	position: absolute;
 	inset: 0;
 	z-index: 3;
-	opacity: 0;
-	pointer-events: none;
 	user-select: none;
 	touch-action: pan-y;
 }

@@ -15,13 +15,15 @@ interface Props {
 	description: string;
 	/** Fil d'Ariane des sous-pages (ex. "Project / Stellar Drift") ; absent sur l'accueil. */
 	crumb?: string;
-	/** Cible du lien « ← Back » des sous-pages (par défaut : début de la carte). */
+	/** Cible du lien « ← Back » des sous-pages (par défaut : la liste des projets de l'accueil). */
 	back?: string;
+	/** En-tête fixé en haut au téléphone (Contact toujours à portée) ; non sur la star map, qui occupe l'écran. */
+	pinHeader?: boolean;
 	/** Image de l'aperçu de partage (Open Graph) : celle du projet ; par défaut public/og.jpg (le Hero). */
 	image?: ImageMetadata;
 }
 
-const { title, description, crumb, back, image } = Astro.props;
+const { title, description, crumb, back, image, pinHeader = true } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 // Versions de la page dans les langues publiées (pour Google), et page exclue tant que sa langue ne l'est pas.
 // Adresse officielle de la page (évite les doublons pour Google) et aperçu quand on partage le lien.
@@ -65,7 +67,7 @@ const alternates = langs.filter((l) => languages[l].live).map((l) => ({ lang: l,
 	<body>
 		<Background />
 		<div class={styles.page}>
-			<Header crumb={crumb} back={back} />
+			<Header crumb={crumb} back={back} pinned={pinHeader} />
 			<slot />
 			<Footer />
 		</div>

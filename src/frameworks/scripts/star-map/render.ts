@@ -79,7 +79,6 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 		else if (m.u < st.lastU) st.dir = -1;
 		st.lastU = m.u;
 		const fr = computeFrame(m, st, st.dir);
-		hud.heroTransition(fr);
 		renderPaths(fr);
 		stars.render(st, fr.cam, fr.wave, fr.rot);
 		renderWarp(fr);

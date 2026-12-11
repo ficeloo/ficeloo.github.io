@@ -27,7 +27,7 @@ const data = await Promise.all(projects.map(async (p) => ({
 	tag: p.tag,
 	year: p.year,
 	wip: !!p.inProgress,
-	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page d'accueil légère)
+	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page légère)
 	alt: p.alt,
 	link: localizePath(`/projects/${p.slug}`, lang),
 })));
@@ -52,13 +52,8 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 ---
 
 <section class={styles.stage} data-starmap>
-	<div id="work" class={styles['work-anchor']} data-work-anchor></div>
 	<div class={styles.sticky}>
 		<div class={styles['stars-layer']} data-stars aria-hidden="true"></div>
-
-		<div class={styles['hero-slot']} data-hero-wrap>
-			<slot />
-		</div>
 
 		<div class={styles['map-ui']} data-map-ui>
 			<div class={styles['map-layer']} data-map></div>
@@ -92,7 +87,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 				</div>
 			</div>
 
-			<a class={chromeStyles['about-link']} href="#about">{t('map.aboutLink')} ↓</a>
+			<a class={chromeStyles['back-link']} href={localizePath('/#work', lang)}>← {t('map.backToList')}</a>
 
 			<!-- Tactile : remplace le swipe dans la carte (affiché seulement sur écran tactile). -->
 			<nav class={chromeStyles['touch-nav']} aria-label={t('map.touchAria')}>

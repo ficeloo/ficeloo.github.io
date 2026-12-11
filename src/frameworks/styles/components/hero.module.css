@@ -8,13 +8,16 @@
 	align-items: flex-start;
 
 	gap: 2rem;
-	padding: 6rem 6% 5rem;
-	height: 100%;
+	padding: 3rem 6% 4rem;
+	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas. */
+	min-height: calc(88svh - var(--band-height));
 	box-sizing: border-box;
 }
 
-/* Étoiles filantes propres au Hero (les étoiles fixes viennent de la carte). */
+/* Étoiles filantes (canvas étiré sur le Hero ; les étoiles fixes : HomeSky.astro) */
 .hero-stars {
+	width: 100%;
+	height: 100%;
 	position: absolute;
 	inset: 0;
 	z-index: -1;
@@ -68,11 +71,6 @@
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 	animation: shimmer 5s linear infinite;
-}
-
-/* Hero caché par la star map (data-hidden sur le slot) : shimmer en pause. */
-[data-hidden] .name {
-	animation-play-state: paused;
 }
 
 @keyframes shimmer {

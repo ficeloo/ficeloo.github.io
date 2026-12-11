@@ -13,7 +13,6 @@ export interface MapState extends View {
 	L: MapLayout<Proj>;
 	stageTop: number; // haut de la carte dans la page
 	stageEnd: number; // bas de la carte
-	T: number; // longueur du passage Hero → carte (px de scroll)
 	STEP: number; // un pas : d'un projet au suivant (px de scroll)
 	Utot: number; // longueur du parcours, en pas
 	legPts: (Pt[] | null)[]; // points échantillonnés des sauts entre systèmes (monde)
@@ -31,7 +30,7 @@ export interface MapState extends View {
 }
 
 export function createState(projects: Proj[]): MapState {
-	// Retour depuis une page projet (« ← Back ») : /#project-<slug> → carte calée sur ce projet.
+	// Lien vers un projet de la carte (/starmap/#project-<slug>) : carte calée sur ce projet.
 	const hashSlug = /^#project-(.+)$/.exec(decodeURIComponent(location.hash))?.[1];
 	const view = { vw: 1280, vh: 800, vertical: false };
 	return {
@@ -40,7 +39,6 @@ export function createState(projects: Proj[]): MapState {
 		L: layoutMap(projects, view),
 		stageTop: 0,
 		stageEnd: 0,
-		T: 0,
 		STEP: 0,
 		Utot: 0,
 		legPts: [],
@@ -56,33 +54,29 @@ export function createState(projects: Proj[]): MapState {
 	};
 }
 
-/** Où en est le parcours : disposition + avancement dans la carte (u, en pas), passage Hero → carte (p),
- *  projet le plus proche (kN). */
+/** Où en est le parcours : disposition + avancement dans la carte (u, en pas), projet le plus proche (kN). */
 export type Metrics = MapLayout<Proj> & {
-	stageTop: number; T: number; STEP: number; Utot: number; local: number; u: number; p: number; kN: number;
+	stageTop: number; STEP: number; Utot: number; local: number; u: number; kN: number;
 };
 
 export function metrics(st: MapState): Metrics {
 	const local = window.scrollY - st.stageTop;
-	const u = clamp((local - st.T) / st.STEP, 0, st.Utot);
-	const p = clamp(local / st.T, 0, 1);
+	const u = clamp(local / st.STEP, 0, st.Utot);
 	let kN = 0;
 	st.L.U.forEach((v, k) => {
 		if (Math.abs(v - u) < Math.abs(st.L.U[kN] - u)) kN = k;
 	});
-	return { ...st.L, stageTop: st.stageTop, T: st.T, STEP: st.STEP, Utot: st.Utot, local, u, p, kN };
+	return { ...st.L, stageTop: st.stageTop, STEP: st.STEP, Utot: st.Utot, local, u, kN };
 }
 
-/** Taille d'écran changée : refait la disposition (layout.ts) et la scène : longueur du passage
- *  Hero → carte (T), d'un pas (STEP), du parcours, hauteur de la carte dans la page et sa position. */
-export function layoutStage(st: MapState, projects: Proj[], root: HTMLElement, workAnchor: HTMLElement | null | undefined) {
+/** Taille d'écran changée : refait la disposition (layout.ts) et la scène : longueur d'un pas (STEP),
+ *  du parcours, hauteur de la carte dans la page et sa position. */
+export function layoutStage(st: MapState, projects: Proj[], root: HTMLElement) {
 	st.L = layoutMap(projects, st);
-	st.T = st.vh * 0.9;
 	st.STEP = st.vh * STEP_K;
 	st.Utot = st.L.U[st.L.N - 1] || 0;
-	const h = st.vh + st.T + st.Utot * st.STEP;
+	const h = st.vh + st.Utot * st.STEP;
 	root.style.height = h + 'px';
-	if (workAnchor) workAnchor.style.top = st.T + 'px';
 	st.stageTop = root.getBoundingClientRect().top + window.scrollY;
 	st.stageEnd = st.stageTop + h;
 }

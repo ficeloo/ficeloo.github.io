@@ -78,7 +78,6 @@
 	--font-display: 'Syne Mono', monospace;
 	--font-body: 'Syne', sans-serif;
 
-	/* Mise en page — hauteur du bandeau "Discover my Work", recopiée sur le header.
-	   = padding vertical (1.2rem + 1rem) + ligne du titre (line-height 1.2 × taille du titre). */
-	--band-height: calc(2.2rem + 1.2 * clamp(1.5rem, 3vw, 3.2rem));
+	/* Mise en page — hauteur de l'en-tête du site (le Hero et les ancres du téléphone s'y calent). */
+	--band-height: calc(2rem + clamp(1.6rem, 2.2vw, 2.4rem));
 }

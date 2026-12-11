@@ -1,0 +1,82 @@
+---
+import { systems } from '../../adapters/catalog';
+import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { systemColor } from '../../adapters/system-colors';
+import styles from '../styles/components/map-bubble.module.css';
+
+// Bulle de la star map (accueil) : un disque posé dans le coin bas-droit de l'écran, son centre un
+// peu en retrait du coin (on en voit un peu plus d'un quart). Au centre une étoile, autour une orbite
+// par système avec ses planètes qui tournent (CSS : en pause fenêtre inactive, figées avec
+// reduced-motion), et le texte qui suit le bord, traversé par le même reflet que « ficelo » du Hero
+// (dégradé qui glisse, en SMIL : le seul moyen de déplacer un dégradé SVG partout, Safari compris).
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Repère du SVG (0 → 200) : C = centre du disque, R = son rayon, TEXT_R = ligne de base du texte.
+const C = 178;
+const R = 172;
+const TEXT_R = 148;
+const at = (r: number, deg: number) => {
+	const a = (deg * Math.PI) / 180;
+	return `${(C + r * Math.cos(a)).toFixed(2)} ${(C + r * Math.sin(a)).toFixed(2)}`;
+};
+// Arc du texte, de la gauche vers le haut (sens horaire à l'écran : les lettres regardent vers l'extérieur).
+const arc = `M ${at(TEXT_R, 182)} A ${TEXT_R} ${TEXT_R} 0 0 1 ${at(TEXT_R, 268)}`;
+
+// Une orbite par système, de la plus proche à la plus lointaine : deux planètes opposées chacune,
+// pour qu'il y en ait toujours de visibles dans le coin.
+const orbits = systems.map((cat, i) => ({
+	r: 46 + i * 24,
+	color: systemColor(cat),
+	period: 9 + i * 5,
+	phase: [0.15, 0.55, 0.3, 0.8][i % 4],
+}));
+---
+
+<a class={styles.bubble} data-map-bubble href={localizePath('/starmap', lang)} aria-label={t('bubble.label')}>
+	<svg viewBox="0 0 200 200" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+		<defs>
+			<radialGradient id="bubble-fill" gradientUnits="userSpaceOnUse" cx={C} cy={C} r={R}>
+				<stop offset="0" class={styles['fill-in']} />
+				<stop offset="0.55" class={styles['fill-mid']} />
+				<stop offset="1" class={styles['fill-out']} />
+			</radialGradient>
+			<path id="bubble-arc" d={arc} />
+			<!-- Reflet : bandes en diagonale, période de 200 en x = le trajet de l'animation (boucle sans à-coup) -->
+			<linearGradient id="bubble-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100" spreadMethod="repeat">
+				<stop offset="0" class={styles.base} />
+				<stop offset="0.5" class={styles.light} />
+				<stop offset="1" class={styles.base} />
+				<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="200 0" dur="5s" repeatCount="indefinite" />
+			</linearGradient>
+		</defs>
+
+		<circle class={styles.disc} cx={C} cy={C} r={R} fill="url(#bubble-fill)" />
+		{orbits.map((o) => (
+			<>
+				<circle class={styles.orbit} cx={C} cy={C} r={o.r} />
+				<g class={styles.spin} style={`--period: ${o.period}s; --delay: ${-o.phase * o.period}s`}>
+					<circle class={styles.planet} cx={C + o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
+					<circle class={styles.planet} cx={C - o.r} cy={C} r="4.5" style={`--c: ${o.color}`} />
+				</g>
+			</>
+		))}
+		<circle class={styles.glow} cx={C} cy={C} r="34" />
+		<circle class={styles.star} cx={C} cy={C} r="18" />
+
+		<text class={styles.text} fill="url(#bubble-sheen)"><textPath href="#bubble-arc" xlink:href="#bubble-arc" startOffset="50%" text-anchor="middle">{t('bubble.label')}</textPath></text>
+	</svg>
+</a>
+
+<script>
+	// Le reflet (SMIL) n'obéit pas au CSS : figé avec reduced-motion, en pause quand la fenêtre est
+	// inactive (html[data-idle], frame-pace.ts), comme les animations CSS.
+	const svg = document.querySelector<SVGSVGElement>('[data-map-bubble] svg');
+	if (svg) {
+		const root = document.documentElement;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const sync = () => (reduce || root.hasAttribute('data-idle') ? svg.pauseAnimations() : svg.unpauseAnimations());
+		sync();
+		if (!reduce) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-idle'] });
+	}
+</script>

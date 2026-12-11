@@ -5,12 +5,15 @@ export const en = {
 	// Balises <title> et meta description
 	'meta.home.title': 'ficelo — Junior Game Designer & Developer',
 	'meta.home.description': 'Portfolio of ficelo, a junior game designer & developer at 42 Paris. Small games and projects made with Rust, Bevy, C/C++ and Godot.',
+	'meta.map.title': 'Star Map — ficelo',
+	'meta.map.description': "ficelo's projects as a space map to explore: one system per kind of project, one planet per project.",
 	'meta.legal.title': 'Legal Notices — ficelo',
 	'meta.legal.description': "Legal notices of ficelo's portfolio: publisher, hosting, personal data and credits.",
 	'meta.project.title': '{title} — ficelo',
 
 	// Header
 	'nav.work': 'Work',
+	'nav.map': 'Star map',
 	'nav.about': 'About',
 	'nav.contact': 'Contact',
 	'nav.back': 'Back',
@@ -18,10 +21,12 @@ export const en = {
 	'header.indicator': 'Portfolio / {year}',
 	'crumb.project': 'Project / {title}',
 	'crumb.legal': 'Legal',
+	'crumb.map': 'Star map',
 	'lang.aria': 'Language',
 
 	// Footer
 	'footer.title': 'Let\'s <span class="accent">Talk</span> !',
+	'footer.cv': 'CV available on request',
 	'footer.made': 'Made with Astro',
 	'footer.legal': 'Legal Notices',
 
@@ -35,13 +40,24 @@ export const en = {
 	'hero.school': 'School',
 	'hero.schoolValue': '42 (In progress)',
 	'hero.skilled': 'Skilled in',
+	'hero.skilledValue': 'C/C++ · Godot',
 	'hero.lookingFor': 'Looking for',
 	'hero.lookingForValue': 'Internship / work-study · Available now',
 	'hero.ctaWork': 'See my work',
 	'hero.ctaHi': 'Say hi !',
 
 	// Star map
-	'map.title': '<span class="accent">Discover</span> my Work',
+	// Liste des projets (accueil)
+	'work.label': '// {n} projects · {s} systems',
+	'work.title': '<span class="accent">Discover</span> my Work',
+	'work.jumpsAria': 'Systems',
+	'work.featured': 'Featured',
+	'work.view': 'View project',
+
+	// Bulle de la star map (accueil)
+	'bubble.label': 'Explore the star map',
+
+	'map.title': '<span class="accent">Star</span> map',
 	'map.viewAll': 'View all',
 	'map.systems': 'Systems',
 	'map.system': '{name} system',
@@ -49,7 +65,7 @@ export const en = {
 	'map.entering': 'Entering system',
 	'map.project': '{n} project',
 	'map.projects': '{n} projects',
-	'map.aboutLink': 'About me',
+	'map.backToList': 'Back to projects',
 	'map.touchAria': 'Projects',
 	'map.top': 'Back to top',
 	'map.prev': 'Prev',

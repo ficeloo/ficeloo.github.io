@@ -8,8 +8,6 @@ import type { Metrics } from './state';
 export type Frame = {
 	m: Metrics;
 	u: number; // avancement dans la carte, en pas
-	p: number; // passage Hero → carte (0 → 1)
-	ease: number; // p adouci
 	j: number; // dernier projet atteint (ordre de la carte)
 	f: number; // avancement vers le suivant (0 → 1)
 	leg: boolean; // en plein saut hyperspace (le suivant est dans un autre système)
@@ -31,8 +29,6 @@ export type Frame = {
 export function computeFrame(m: Metrics, { vw, vh, vertical }: View, dir: number): Frame {
 	const { W, U, N } = m;
 	const u = m.u;
-	const p = m.p;
-	const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 
 	let j = 0;
 	while (j < N - 1 && U[j + 1] <= u) j++;
@@ -63,7 +59,7 @@ export function computeFrame(m: Metrics, { vw, vh, vertical }: View, dir: number
 	// (bandeau HUD en bas), pas de nav systèmes.
 	const ox = vertical ? vw * 0.36 : vw >= 1200 ? vw / 2 + hudW * 0.3 - 60 : vw / 2;
 	const navW = vertical ? 0 : vw >= 1200 ? 280 : 120;
-	const oy = vh * (vertical ? 0.42 : 0.45) + (1 - ease) * vh * 0.9;
+	const oy = vh * (vertical ? 0.42 : 0.45);
 	const S = (q: Pt): Pt => ({ x: ox + (q.x - cam.x) * z, y: oy + (q.y - cam.y) * z });
 
 	const curG = W[m.kN].g;
@@ -73,5 +69,5 @@ export function computeFrame(m: Metrics, { vw, vh, vertical }: View, dir: number
 	// de 20% à 78%, puis fond — laisse le temps de lire le nom du système.
 	const arrOp = leg ? Math.min(clamp((fArr - 0.05) / 0.15, 0, 1), clamp((0.88 - fArr) / 0.1, 0, 1)) : 0;
 	const dim = 1 - arrOp * 0.9;
-	return { m, u, p, ease, j, f, leg, cam, wave, z, ox, oy, navW, S, curG, rot, fArr, arrOp, dim };
+	return { m, u, j, f, leg, cam, wave, z, ox, oy, navW, S, curG, rot, fArr, arrOp, dim };
 }
