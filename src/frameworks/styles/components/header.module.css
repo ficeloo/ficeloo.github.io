@@ -121,7 +121,7 @@
 .lang a {
 	display: inline-block;
 	padding: 0.35em 0.6em;
-	font-size: 0.7em;
+	font-size: max(0.7em, 0.75rem);
 	letter-spacing: 0.18em;
 	color: var(--color-text-dim);
 	text-decoration: none;
