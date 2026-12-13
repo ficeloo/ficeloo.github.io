@@ -240,8 +240,8 @@ export const projects: ProjectData[] = [
 		category: "Web",
 		tag: "Web  ·  Astro  ·  TypeScript",
 		year: "May 2026",
-		// TODO Théophile : pitch, durée, highlights
-		pitch: "[PLACEHOLDER] This portfolio: a scroll-driven star map, built with Astro.",
+		// TODO Théophile : durée, highlights
+		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
 		stack: ["Astro", "TypeScript"],
 		planet: { seed: 9, signature: "beacon", rings: 1 },

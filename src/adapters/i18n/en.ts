@@ -31,7 +31,7 @@ export const en = {
 	'footer.legal': 'Legal Notices',
 
 	// Hero
-	'hero.learning': 'Currently learning · Rust · Bevy',
+	'hero.learning': 'Currently learning · Bevy · Vulkan',
 	'hero.greeting': "I'm",
 	'hero.role': 'a junior game designer & developer.',
 	'hero.lede': "With my games, I'm exploring ways to leave a mark. Small projects and a lot of fun — trying to do better every time.",
@@ -40,7 +40,7 @@ export const en = {
 	'hero.school': 'School',
 	'hero.schoolValue': '42 (In progress)',
 	'hero.skilled': 'Skilled in',
-	'hero.skilledValue': 'C/C++ · Godot',
+	'hero.skilledValue': 'Rust · C/C++ · Godot',
 	'hero.lookingFor': 'Looking for',
 	'hero.lookingForValue': 'Internship / work-study · Available now',
 	'hero.ctaWork': 'See my work',
