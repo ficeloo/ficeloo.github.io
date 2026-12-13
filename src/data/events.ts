@@ -19,7 +19,7 @@ export const events: EventData[] = [
 		slug: "xlan-2026",
 		project: "getnextlan",
 		title: "XLAN 2026",
-		// TODO (Théophile) : textes à écrire à ta voix ; reste le lien du replay.
+		// TODO (Théophile) : reste le lien du replay (vidéos sur ton ordi, à publier sur YouTube).
 		// (Buvette au « Dernier café avant la fin du monde » : à placer dans un texte si tu veux.)
 		description: {
 			en: "XLAN, or XavLan, is GetNextLan’s flagship event.",
@@ -75,9 +75,30 @@ export const events: EventData[] = [
 			},
 		],
 		difficulties: [
-			{ label: "Last minute", title: "From three days to two", text: "[PLACEHOLDER] The event was cut by one day at the last minute." },
-			{ label: "[PLACEHOLDER]", title: "[PLACEHOLDER] Difficulty 2", text: "[PLACEHOLDER]" },
-			{ label: "[PLACEHOLDER]", title: "[PLACEHOLDER] Difficulty 3", text: "[PLACEHOLDER]" },
+			{
+				label: { en: "Last minute", fr: "Dernière minute" },
+				title: { en: "From three days to two", fr: "De trois jours à deux" },
+				text: {
+					en: "The event lost a day at the last minute. October 17 was a day of protest in France, so we dropped it to let our players take part. Which means I got to go protest too, hehe!",
+					fr: "L'événement a perdu un jour à la dernière minute. Le 17 octobre était un jour de manifestation en France : pour permettre à nos joueurs d'y participer, nous avons décidé de retirer cette journée. J'ai donc pu aller manifester, hehe !",
+				},
+			},
+			{
+				label: { en: "Cast Away", fr: "Seul au monde" },
+				title: { en: "Control room alert", fr: "Alerte en régie" },
+				text: {
+					en: "On the first day, we couldn't have a team in the control room to handle the scenes and the audio mix live. So I ran it all by myself, switching scenes by hand to get a decent result.",
+					fr: "Le premier jour, nous n'avions pas la capacité d'avoir une équipe en régie pour gérer les scènes et le mixage audio en direct. Je l'ai donc tenue tout seul, en changeant les scènes à la mano pour avoir un rendu acceptable.",
+				},
+			},
+			{
+				label: { en: "Banned from Twitch!", fr: "Banni de Twitch !" },
+				title: { en: "The live goes down mid-final", fr: "Le live coupe en pleine finale" },
+				text: {
+					en: "Right in the middle of the final, our live suddenly cut out. The reason: a temporary ban of our Twitch channel! We had to create a new account in a hurry to finish the event. We later found out that Twitch's DMCA bot had got it wrong: there's one job AI can't replace.",
+					fr: "En pleine finale, notre live s'est coupé subitement. La raison : un ban temporaire de notre chaîne Twitch ! Il a fallu recréer un compte en vitesse pour terminer l'événement. On a su par la suite que le robot DMCA de Twitch s'était trompé : voilà un job que l'IA ne peut pas remplacer.",
+				},
+			},
 		],
 		backstage: [
 			{ image: xlanOnAirStage, alt: "The stage during the final, both teams' games on the XAVLAN wall" },
@@ -87,7 +108,10 @@ export const events: EventData[] = [
 			{ image: xlanGreenScreen, alt: "Two crew members working in front of the green screen" },
 		],
 		crew: { image: xlanCrew, alt: "The XLAN 2026 crew on stage" },
-		thanks: `<p>[PLACEHOLDER] Thanks to the team.</p>`,
-		links: { site: "https://getnextlan.fr" }, // TODO (Théophile) : lien du replay s'il existe (replay: "…")
+		thanks: {
+			en: `<p>Thank you to all the players for taking part in this event. Thank you to 42 for trusting us with the different rooms! Congrats to the finalists of XLAN 2026. And finally, thank you to the whole GNL team: we put on one hell of an event, and it won't be the last!</p>`,
+			fr: `<p>Merci aux joueurs et joueuses d'avoir participé à cet événement. Merci à 42 de nous avoir fait confiance pour le prêt des différentes salles ! Bravo aux finalistes de cette édition XLAN 2026. Et enfin, merci à toute l'équipe de GNL : on a organisé un event de fou, et ce n'est pas le dernier !</p>`,
+		},
+		links: { site: "https://getnextlan.fr" }, // TODO (Théophile) : lien du replay une fois en ligne (replay: "…")
 	},
 ]
