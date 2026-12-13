@@ -5,7 +5,7 @@ import styles from '../styles/components/timeline.module.css';
 
 interface Props {
 	entries: LogEntry<string>[];
-	screens?: boolean; // images = captures d'écran : en 16:9 et plus petites (une photo est en 16:10)
+	screens?: boolean; // images = captures d'écran : en 16:9, étapes plus serrées, clic pour agrandir (dans un [data-lightbox])
 	level?: 3 | 4; // niveau des titres (4 sous un titre de période)
 }
 
@@ -25,7 +25,7 @@ const Title = `h${level}` as 'h3' | 'h4';
 			<div class={styles.text} set:html={e.text} />
 			{e.photo && (
 				<div class={styles.photo}>
-					<PhotoFrame image={e.photo.image} alt={e.photo.alt} ratio={screens ? '16 / 9' : '16 / 10'} sizes={screens ? '(max-width: 760px) 100vw, 19rem' : undefined} />
+					<PhotoFrame image={e.photo.image} alt={e.photo.alt} ratio={screens ? '16 / 9' : '16 / 10'} sizes={screens ? '(max-width: 760px) 100vw, 24.5rem' : undefined} zoom={screens ? `${e.date} · ${e.title}` : undefined} />
 				</div>
 			)}
 		</li>

@@ -77,13 +77,18 @@
 
 /* Légende sous l'image (facultative) : la date et le titre d'une étape */
 .caption {
-	position: absolute;
-	inset: auto 10px 10px;
-	padding: 0.6rem 0.9rem;
-	background: rgba(var(--rgb-bg-deep), 0.82);
+	padding-top: 0.8rem;
 	font-family: var(--font-display);
-	font-size: 0.85rem;
+	font-size: 0.9rem;
+	line-height: 1.4;
 	letter-spacing: 0.08em;
+	text-align: center;
+	color: var(--color-text);
+}
+
+/* Place de la légende prise sur la hauteur de l'image */
+.view:has(.caption:not(:empty)) img {
+	max-height: calc(100dvh - 2 * var(--pad) - 20px - 3rem);
 }
 
 .caption:empty {

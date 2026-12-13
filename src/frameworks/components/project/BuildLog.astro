@@ -1,5 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
+import Lightbox from '../Lightbox.astro';
 import Timeline from '../Timeline.astro';
 import type { Project } from '../../../domain/project';
 import styles from '../../styles/components/project/build-log.module.css';
@@ -14,8 +15,9 @@ const { history } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<section class={styles.section}>
+<section class={styles.section} data-lightbox>
 	<SectionHead title={t('project.history')} />
+	<Lightbox />
 	{history.map((era) => (
 		<div class={styles.era}>
 			<div class={styles.head}>

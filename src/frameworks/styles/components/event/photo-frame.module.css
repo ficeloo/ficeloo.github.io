@@ -29,6 +29,23 @@
 	object-fit: cover;
 }
 
+/* Image cliquable (visionneuse) : un bouton sans habillage, léger zoom au survol */
+.zoom {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	cursor: zoom-in;
+}
+
+.zoom img {
+	transition: transform 0.4s;
+}
+
+.zoom:hover img {
+	transform: scale(1.03);
+}
+
 /* Pastille « en direct » : point orange qui clignote, comme le REC des pages projet */
 .badge {
 	position: absolute;
@@ -61,4 +78,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.badge::before { animation: none; }
+	.zoom img { transition: none; }
+	.zoom:hover img { transform: none; }
 }

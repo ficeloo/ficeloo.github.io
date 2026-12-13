@@ -107,18 +107,18 @@
 	margin-top: -10px;
 }
 
-/* Captures d'écran : plus petites que des photos, étapes plus serrées (l'histoire d'un projet en compte beaucoup) */
+/* Captures d'écran (s'agrandissent au clic) : étapes plus serrées, l'histoire d'un projet en compte beaucoup */
 .screens {
 	--step: 1.9rem;
 }
 
 .screens .day {
-	grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 19rem);
+	grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 24.5rem);
 }
 
 .screens .photo {
 	grid-column: auto; /* reste à droite sur un écran moyen */
-	max-width: 19rem;
+	max-width: 24.5rem;
 }
 
 /* Écran moyen : la photo passe sous le récit */
@@ -127,7 +127,7 @@
 		grid-template-columns: 14rem minmax(0, 1fr);
 	}
 	.screens .day {
-		grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 15rem);
+		grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 18rem);
 	}
 	.photo {
 		grid-column: 2;
