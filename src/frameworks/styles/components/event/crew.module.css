@@ -25,5 +25,5 @@
 
 .thanks :global(strong) {
 	color: var(--color-text);
-	font-weight: 600;
+	font-weight: 700;
 }
