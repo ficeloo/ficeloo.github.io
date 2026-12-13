@@ -32,6 +32,15 @@ import hglTree from '../assets/humangl/tree.mp4'
 import hglTreePoster from '../assets/humangl/tree.png'
 import hglInterface from '../assets/humangl/interface.png'
 import pfCover from '../assets/portfolio/cover.png'
+// Anciennes versions du site, reconstruites depuis git
+import pfConstruction from '../assets/portfolio/history/2026-05-11-under-construction.webp'
+import pfFirstWork from '../assets/portfolio/history/2026-05-20-first-work.webp'
+import pfFirstHero from '../assets/portfolio/history/2026-05-26-hero.webp'
+import pfFirstProject from '../assets/portfolio/history/2026-06-09-project.webp'
+import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
+import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
+import pfZoom from '../assets/portfolio/history/2026-10-16-planet-zoom.webp'
+import pfProjectList from '../assets/portfolio/history/2026-12-13-project-list.webp'
 // TODO (Théophile) : photos de La Balise et de GetNextLan à venir (cover.png provisoires)
 import lbCover from '../assets/la-balise/cover.png'
 import gnlCover from '../assets/getnextlan/cover.png'
@@ -244,6 +253,69 @@ export const projects: ProjectData[] = [
 		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
 		stack: ["Astro", "TypeScript"],
+		// TODO (Théophile) : textes de la frise à écrire à ta voix (une ou deux phrases par étape).
+		history: [
+			{
+				title: "On my own",
+				period: "May → June 2026",
+				entries: [
+					{
+						date: "11 May 2026",
+						title: "Under construction",
+						text: "<p>[PLACEHOLDER] A header, a colour, two fonts and one line of text: the first page of the site.</p>",
+						photo: { image: pfConstruction, alt: "The first page of the site: a header and the words « Site en construction »" },
+					},
+					{
+						date: "20 May 2026",
+						title: "A first Work section",
+						text: "<p>[PLACEHOLDER] One big card per project, with a placeholder for the image.</p>",
+						photo: { image: pfFirstWork, alt: "The first Work section: a Stellar Drift card with a PLACE HOLDER image" },
+					},
+					{
+						date: "26 May 2026",
+						title: "The Hero takes shape",
+						text: "<p>[PLACEHOLDER] Who I am, what I am learning and what I am looking for, on one screen.</p>",
+						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
+					},
+					{
+						date: "9 Jun 2026",
+						title: "Project pages and ficelo.dev",
+						text: "<p>[PLACEHOLDER] Each project gets its own page, and the site moves to its own domain name.</p>",
+						photo: { image: pfFirstProject, alt: "The first project page, for Stellar Drift" },
+					},
+				],
+			},
+			{
+				title: "With an AI assistant, from my design and direction",
+				period: "September → December 2026",
+				entries: [
+					{
+						date: "30 Sep 2026",
+						title: "The star map",
+						text: "<p>[PLACEHOLDER] The project list becomes a space map you travel through by scrolling.</p>",
+						photo: { image: pfStarMap, alt: "The first version of the star map, with two systems" },
+					},
+					{
+						date: "7 Oct 2026",
+						title: "A planet per project",
+						text: "<p>[PLACEHOLDER] Project pages become mission files, each one with its own planet.</p>",
+						photo: { image: pfProjectPage, alt: "The Stellar Drift page with its planet and spec sheet" },
+					},
+					{
+						date: "16 Oct 2026",
+						title: "Nebulas and planet zoom",
+						text: "<p>[PLACEHOLDER] Each system gets its colour and its nebula, and the camera can dive down to a planet.</p>",
+						photo: { image: pfZoom, alt: "The close-up of the Stellar Drift planet, inside a purple nebula" },
+					},
+					{
+						date: "11 Dec 2026",
+						title: "Projects first",
+						text: "<p>[PLACEHOLDER] The projects are back on the home page, and the star map gets a page of its own.</p>",
+						photo: { image: pfProjectList, alt: "The project list on the home page, with Scop and HumanGL in front" },
+					},
+				],
+			},
+		],
 		planet: { seed: 9, signature: "beacon", rings: 1 },
 		inProgress: true,
 		image: pfCover,

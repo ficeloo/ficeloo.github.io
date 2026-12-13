@@ -107,6 +107,7 @@ export const en = {
 	'project.logged': 'Logged',
 	'project.overview': 'Overview',
 	'project.highlights': 'Highlights',
+	'project.history': 'Build log',
 	'project.body': 'body',
 	'project.bodies': 'bodies',
 	'project.here': 'You are here',

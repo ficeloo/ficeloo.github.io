@@ -2,6 +2,7 @@
 // (src/adapters/catalog.ts leur passe les données de src/data/projects.ts).
 import { pick, type Lang } from '../domain/language';
 import { isEventSystem, systemsOf, type Project, type ProjectData } from '../domain/project';
+import { localizeEntry } from './log';
 
 /** Un projet dans une langue (texte absent de cette langue : anglais). */
 export function localizeProject(p: ProjectData, lang: Lang): Project {
@@ -16,6 +17,7 @@ export function localizeProject(p: ProjectData, lang: Lang): Project {
 		context: pick(p.context, lang),
 		duration: pick(p.duration, lang),
 		highlights: p.highlights?.map((h) => ({ label: pick(h.label, lang), title: pick(h.title, lang), text: pick(h.text, lang) })),
+		history: p.history?.map((era) => ({ title: pick(era.title, lang), period: pick(era.period, lang), entries: era.entries.map((e) => localizeEntry(e, lang)) })),
 		alt: pick(p.alt, lang),
 		event: isEventSystem(p.category),
 	};
