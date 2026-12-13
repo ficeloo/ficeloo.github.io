@@ -106,6 +106,12 @@
 	font-weight: 600;
 }
 
+/* Infos clés dans la teinte du système, comme sur une page événement : l'orange reste aux liens */
+.overview :global(.accent) {
+	color: var(--sys, var(--color-text));
+	font-weight: inherit;
+}
+
 /* Lien dans le texte (ex. profil d'un coéquipier) : orange = action */
 .overview :global(a) {
 	color: var(--color-accent);
