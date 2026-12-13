@@ -36,6 +36,7 @@ import pfCover from '../assets/portfolio/cover.png'
 import pfConstruction from '../assets/portfolio/history/2026-05-11-under-construction.webp'
 import pfFirstWork from '../assets/portfolio/history/2026-05-20-first-work.webp'
 import pfFirstHero from '../assets/portfolio/history/2026-05-26-hero.webp'
+import pfStaggered from '../assets/portfolio/history/2026-06-08-staggered-list.webp'
 import pfFirstProject from '../assets/portfolio/history/2026-06-09-project.webp'
 import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
 import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
@@ -268,14 +269,20 @@ export const projects: ProjectData[] = [
 					{
 						date: "20 May 2026",
 						title: "A first Work section",
-						text: "<p>[PLACEHOLDER] One big card per project, with a placeholder for the image.</p>",
-						photo: { image: pfFirstWork, alt: "The first Work section: a Stellar Drift card with a PLACE HOLDER image" },
+						text: "<p>[PLACEHOLDER] One big image per project, left then right, with placeholders to find the layout.</p>",
+						photo: { image: pfFirstWork, alt: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right" },
 					},
 					{
 						date: "26 May 2026",
 						title: "The Hero takes shape",
 						text: "<p>[PLACEHOLDER] Who I am, what I am learning and what I am looking for, on one screen.</p>",
 						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
+					},
+					{
+						date: "8 Jun 2026",
+						title: "Real projects, staggered",
+						text: "<p>[PLACEHOLDER] Real images replace the placeholders, smaller, so the text has room to breathe.</p>",
+						photo: { image: pfStaggered, alt: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right" },
 					},
 					{
 						date: "9 Jun 2026",
