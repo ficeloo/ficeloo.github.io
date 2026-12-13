@@ -1,19 +1,7 @@
 // Un événement d'un projet IRL (une association et ses LAN…) : une page chacun, sous celle du projet
 // (/projects/<projet>/<événement>). Les événements eux-mêmes sont dans src/data/events.ts.
-import type { ImageMetadata } from 'astro'; // type seul, effacé à la compilation
 import type { Localized } from './language';
-
-export interface Photo<T = Localized> {
-	image: ImageMetadata;
-	alt: T;
-}
-
-export interface Day<T = Localized> {
-	date: T; // « 18 Oct »
-	title: T;
-	text: T; // HTML : paragraphes <p>, <strong> pour les infos clés
-	photo?: Photo<T>; // à côté du récit
-}
+import type { LogEntry, Photo } from './log';
 
 export interface Card<T = Localized> {
 	label: T; // catégorie courte, comme les Highlights
@@ -42,7 +30,7 @@ export interface EventData<T = Localized> {
 	role: T; // pendant l'événement
 	prep: T; // pendant la préparation
 	cover: Photo<T>; // image à côté de la fiche
-	days: Day<T>[];
+	days: LogEntry<T>[]; // journal de bord, une étape par jour
 	difficulties?: Card<T>[];
 	backstage?: Photo<T>[]; // mosaïque : une photo très large prend 2 colonnes, une photo en hauteur 2 rangées
 	crew?: Photo<T>;
