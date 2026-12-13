@@ -1,0 +1,29 @@
+---
+import styles from '../styles/components/lightbox.module.css';
+import { getLang, useTranslations } from '../../adapters/i18n';
+
+// Visionneuse d'une section : la consigne (souris ou tactile) et le <dialog> qui montre l'image en grand.
+// À poser dans un élément [data-lightbox] dont chaque image est un bouton [data-full] (URL en grand),
+// avec data-alt et, au besoin, data-caption. Comportement : src/frameworks/scripts/lightbox.ts.
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<p class={styles.hint}>
+	<span class={styles.pointer}>{t('lightbox.hint')}</span>
+	<span class={styles.touch}>{t('lightbox.hintTouch')}</span>
+</p>
+<dialog class={styles.dialog}>
+	<div class={styles.view}>
+		<span class={styles.corner}></span><span class={styles.corner}></span>
+		<span class={styles.corner}></span><span class={styles.corner}></span>
+		<img data-view alt="" />
+		<div class={styles.caption} data-caption-view></div>
+	</div>
+	<button type="button" class:list={[styles.nav, styles.prev]} data-prev aria-label={t('media.prev')}>‹</button>
+	<button type="button" class:list={[styles.nav, styles.next]} data-next aria-label={t('media.next')}>›</button>
+	<button type="button" class={styles.close} data-close aria-label={t('lightbox.close')}>✕</button>
+</dialog>
+
+<script>
+	import '../scripts/lightbox';
+</script>

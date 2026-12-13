@@ -1,0 +1,35 @@
+/* Histoire d'un projet (BuildLog.astro) : une frise par période, sous un bandeau à la teinte du système. */
+.section {
+	padding-top: 4rem;
+}
+
+.era + .era {
+	margin-top: 4rem;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.4rem 1.5rem;
+	margin-bottom: 2.4rem;
+	padding: 0.9rem 1.2rem;
+	border-left: 2px solid var(--sys, var(--color-secondary));
+	background: linear-gradient(90deg, rgba(var(--sys-rgb, var(--rgb-secondary)), 0.12), transparent);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.3rem;
+	font-weight: 400;
+}
+
+.period {
+	font-family: var(--font-display);
+	font-size: 0.8rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-label);
+}

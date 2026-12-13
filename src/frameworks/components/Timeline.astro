@@ -1,0 +1,33 @@
+---
+import PhotoFrame from './event/PhotoFrame.astro';
+import type { LogEntry } from '../../domain/log';
+import styles from '../styles/components/timeline.module.css';
+
+interface Props {
+	entries: LogEntry<string>[];
+	screens?: boolean; // images = captures d'écran : en 16:9, étapes plus serrées, clic pour agrandir (dans un [data-lightbox])
+	level?: 3 | 4; // niveau des titres (4 sous un titre de période)
+}
+
+// Frise « journal de bord » : un point par étape, la date et le titre à gauche, le récit au milieu,
+// l'image à droite. Utilisée par les jours d'un événement et l'histoire d'un projet.
+const { entries, screens, level = 3 } = Astro.props;
+const Title = `h${level}` as 'h3' | 'h4';
+---
+
+<ol class:list={[styles.days, screens && styles.screens]}>
+	{entries.map((e) => (
+		<li class={styles.day}>
+			<div class={styles.meta}>
+				<span class={styles.date}>{e.date}</span>
+				<Title class={styles.title}>{e.title}</Title>
+			</div>
+			<div class={styles.text} set:html={e.text} />
+			{e.photo && (
+				<div class={styles.photo}>
+					<PhotoFrame image={e.photo.image} alt={e.photo.alt} ratio={screens ? '16 / 9' : '16 / 10'} sizes={screens ? '(max-width: 760px) 100vw, 24.5rem' : undefined} zoom={screens ? `${e.date} · ${e.title}` : undefined} />
+				</div>
+			)}
+		</li>
+	))}
+</ol>

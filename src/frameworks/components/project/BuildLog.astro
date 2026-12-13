@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import Lightbox from '../Lightbox.astro';
+import Timeline from '../Timeline.astro';
+import type { Project } from '../../../domain/project';
+import styles from '../../styles/components/project/build-log.module.css';
+import { getLang, useTranslations } from '../../../adapters/i18n';
+
+interface Props {
+	history: NonNullable<Project['history']>;
+}
+
+// L'histoire du projet, période par période : un titre, ses dates, puis la frise de ses étapes.
+const { history } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<section class={styles.section} data-lightbox>
+	<SectionHead title={t('project.history')} />
+	<Lightbox />
+	{history.map((era) => (
+		<div class={styles.era}>
+			<div class={styles.head}>
+				<h3 class={styles.title}>{era.title}</h3>
+				<span class={styles.period}>{era.period}</span>
+			</div>
+			<Timeline entries={era.entries} level={4} screens />
+		</div>
+	))}
+</section>

@@ -1,16 +1,18 @@
-// Mosaïque d'une page événement : un clic sur une photo l'ouvre en grand dans le <dialog>,
+// Visionneuse (Lightbox.astro) : un clic sur une image de la section l'ouvre en grand dans le <dialog>,
 // ← → (touches ou boutons) passent à la précédente / suivante, Échap ou ✕ ferment.
 
 for (const section of document.querySelectorAll<HTMLElement>('[data-lightbox]')) {
 	const tiles = [...section.querySelectorAll<HTMLButtonElement>('[data-full]')];
 	const dialog = section.querySelector('dialog')!;
 	const view = dialog.querySelector<HTMLImageElement>('[data-view]')!;
+	const caption = dialog.querySelector<HTMLElement>('[data-caption-view]')!;
 	let current = 0;
 
 	const show = (i: number) => {
 		current = (i + tiles.length) % tiles.length;
 		view.src = tiles[current].dataset.full!;
 		view.alt = tiles[current].dataset.alt ?? '';
+		caption.textContent = tiles[current].dataset.caption ?? '';
 	};
 
 	tiles.forEach((tile, i) =>

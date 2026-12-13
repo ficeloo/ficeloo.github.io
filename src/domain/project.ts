@@ -1,6 +1,7 @@
 // Un projet du portfolio et ses règles. Les projets eux-mêmes sont dans src/data/projects.ts.
 import type { ImageMetadata } from 'astro'; // type seul, effacé à la compilation
 import type { Localized } from './language';
+import type { Era } from './log';
 
 // Planète de la page projet. La technique de rendu vient du système (category) ;
 // la couleur vient de tokens.css (--planet-<slug>), le reste est l'« ADN » du projet.
@@ -50,6 +51,7 @@ export interface ProjectData<T = Localized> {
 	duration?: T;
 	stack: string[]; // Technos principales (compétences pour un événement) : satellites de la planète + fiche technique
 	highlights?: Highlight<T>[];
+	history?: Era<T>[]; // Histoire du projet, période par période (frise sous les highlights)
 	planet: Planet;
 	inProgress?: boolean; // Projet pas encore terminé : badge « In progress » partout où il apparaît
 	ongoing?: boolean; // Engagement toujours actif (association…) : statut « Active » au lieu de « Done » / « Shipped »

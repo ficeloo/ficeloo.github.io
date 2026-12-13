@@ -11,6 +11,7 @@ import ProjectMedia from '../components/project/ProjectMedia.astro';
 import SpecSheet from '../components/project/SpecSheet.astro';
 import SectionHead from '../components/project/SectionHead.astro';
 import Highlights from '../components/project/Highlights.astro';
+import BuildLog from '../components/project/BuildLog.astro';
 import LandingZone from '../components/project/LandingZone.astro';
 import ProjectEvents from '../components/project/ProjectEvents.astro';
 import ProjectPager from '../components/project/ProjectPager.astro';
@@ -62,6 +63,7 @@ const sysStyle = systemStyle(project.category);
 		)}
 
 		{project.highlights && project.highlights.length > 0 && <Highlights highlights={project.highlights} />}
+		{project.history && <BuildLog history={project.history} />}
 		{events.length > 0 && <ProjectEvents project={project.slug} events={events} />}
 
 		<LandingZone project={project} />
