@@ -1,6 +1,6 @@
 ---
 import { pad } from '../../domain/format';
-import { statusOf, stillOf } from '../../domain/project';
+import { isClip, statusOf, stillOf } from '../../domain/project';
 import { getMapOrder, systems } from '../../adapters/catalog';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
 import { webSrcset } from '../../adapters/images';
@@ -12,6 +12,7 @@ import styles from '../styles/components/work.module.css';
 // Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
 // puis un système par colonne. Chaque carte = 5 lignes (image, stack, titre, pitch, pied) partagées
 // avec ses voisines (subgrid) : tout s'aligne d'une colonne à l'autre ; --rows = lignes d'un système.
+// Un projet animé (Clip) joue sa vidéo par-dessus son image : src/frameworks/scripts/card-videos.ts.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
@@ -35,6 +36,7 @@ const cards = await Promise.all(projects.map(async (p, i) => {
 		img: await webSrcset(stillOf(p.image), featured ? [400, 640, 960, 1280] : [400, 640, 960]),
 		sizes: featured ? SIZES_FEATURED : SIZES_SYSTEM,
 		alt: p.alt,
+		video: isClip(p.image) ? p.image.video : undefined,
 		link: localizePath(`/projects/${p.slug}`, lang),
 		cat: p.category,
 	};
@@ -74,6 +76,7 @@ const groups = systems.map((cat, g) => ({
 				<a id={c.id} class={styles.card} href={c.link}>
 					<div class={styles.shot}>
 						<img src={c.img.src} srcset={c.img.srcset} sizes={c.sizes} alt={c.alt} loading="lazy" decoding="async" />
+						{c.video && <video data-card-video={c.video} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
 						<span class={styles.status}>{c.status === 'inProgress' ? <InProgressBadge /> : t(`spec.${c.status}`)}</span>
 					</div>
 					<div class={styles.stack}>{c.num} · {c.stack}</div>
@@ -88,3 +91,7 @@ const groups = systems.map((cat, g) => ({
 		</div>
 	))}
 </section>
+
+<script>
+	import '../scripts/card-videos';
+</script>
