@@ -78,6 +78,13 @@ h2 {
 	color: var(--color-accent);
 }
 
+/* Navigation au clavier : le même contour orange partout (un composant peut l'ajuster) */
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
+}
+
 html {
 	scroll-behavior: smooth;
 }

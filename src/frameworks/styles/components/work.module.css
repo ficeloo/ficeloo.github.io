@@ -137,6 +137,11 @@
 	scroll-margin-top: 1rem; /* une ancre (#project-…) laisse un peu d'air au-dessus */
 }
 
+/* Contour au clavier : à l'extérieur des coins HUD de l'image */
+.card:focus-visible {
+	outline-offset: 0.9rem;
+}
+
 /* Deuxième carte d'une colonne : l'écart avec la première */
 .system .card + .card .shot {
 	margin-top: 3rem;
