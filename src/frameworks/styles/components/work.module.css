@@ -137,6 +137,11 @@
 	scroll-margin-top: 1rem; /* une ancre (#project-…) laisse un peu d'air au-dessus */
 }
 
+/* Contour au clavier : à l'extérieur des coins HUD de l'image */
+.card:focus-visible {
+	outline-offset: 0.9rem;
+}
+
 /* Deuxième carte d'une colonne : l'écart avec la première */
 .system .card + .card .shot {
 	margin-top: 3rem;
@@ -234,7 +239,7 @@
 	background: rgba(var(--rgb-panel), 0.88);
 	border: 1px solid rgba(var(--rgb-secondary), 0.6);
 	font-family: var(--font-display);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
@@ -297,7 +302,7 @@
 
 .meta {
 	font-family: var(--font-display);
-	font-size: 0.72rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.14em;
 	line-height: 1.7;
 	text-transform: uppercase;

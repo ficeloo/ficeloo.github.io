@@ -62,7 +62,7 @@
 	border-radius: 3px;
 	background: rgba(var(--rgb-bg-deep), 0.7);
 	font-family: var(--font-display);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
 }
@@ -109,7 +109,7 @@
 	border-radius: 3px;
 	background: rgba(var(--rgb-bg-deep), 0.7);
 	font-family: var(--font-display);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.14em;
 	font-variant-numeric: tabular-nums;
 }

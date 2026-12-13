@@ -68,6 +68,7 @@
 }
 
 .external-link a {
+	padding-block: 0.4em; /* zone cliquable plus haute que le texte */
 	color: var(--color-text);
 }
 
@@ -84,6 +85,11 @@
 	transform: scaleX(0);
 	transform-origin: left;
 	transition: transform 0.3s ease;
+}
+
+/* Le trait reste collé au texte malgré la marge interne */
+.external-link a::after {
+	bottom: 0.1em;
 }
 
 .email:hover {
@@ -117,6 +123,8 @@
 }
 
 .foot-line a {
+	display: inline-block;
+	padding-block: 0.5em; /* zone cliquable plus haute que le texte */
 	color: var(--color-text);
 	text-decoration: none;
 	transition: color 0.2s ease;

@@ -71,7 +71,7 @@
 
 .nav-heading {
 	font-family: var(--font-display);
-	font-size: 11px;
+	font-size: 0.75rem;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--color-label);
@@ -272,7 +272,7 @@
 	}
 	.hud-label {
 		grid-area: label;
-		font-size: 10px;
+		font-size: 0.75rem;
 	}
 	.hud-title {
 		grid-area: title;
