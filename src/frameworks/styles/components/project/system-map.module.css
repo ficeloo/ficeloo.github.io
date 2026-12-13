@@ -78,7 +78,7 @@
 }
 
 .body small {
-	font-size: 0.625rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--color-accent);
@@ -87,7 +87,8 @@
 /* Liens vers les systèmes voisins, de part et d'autre de la ligne */
 .jump {
 	flex: none;
-	margin-top: 0.45rem;
+	margin-top: 0;
+	padding-block: 0.45rem; /* zone cliquable plus haute que le texte */
 	font-family: var(--font-display);
 	font-size: 0.75rem;
 	letter-spacing: 0.14em;
@@ -116,9 +117,6 @@
 		flex-basis: 100%;
 		order: -1;
 		gap: 1rem 1.8rem;
-	}
-	.jump {
-		margin-top: 0;
 	}
 }
 

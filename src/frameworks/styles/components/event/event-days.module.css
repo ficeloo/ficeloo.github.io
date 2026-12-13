@@ -98,9 +98,9 @@
 	margin-bottom: 0;
 }
 
-/* Infos clés dans la teinte du système (sans gras : surlignées, pas criardes) */
+/* Infos clés en gras, dans la teinte du système */
 .text :global(strong) {
-	font-weight: inherit;
+	font-weight: 700;
 	color: var(--sys, var(--color-text));
 }
 
