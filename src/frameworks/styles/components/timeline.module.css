@@ -1,5 +1,6 @@
 /* Frise « journal de bord » (Timeline.astro) : jours d'un événement, histoire d'un projet. */
 .days {
+	--step: 2.8rem; /* air au-dessus et au-dessous de chaque étape */
 	display: grid;
 	margin: 0;
 	padding: 0;
@@ -12,7 +13,7 @@
 	display: grid;
 	grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 21rem);
 	gap: 1.2rem 2.5rem;
-	padding: 0 0 2.8rem 2.2rem;
+	padding: 0 0 var(--step) 2.2rem;
 }
 
 .day:last-child {
@@ -21,12 +22,12 @@
 
 /* Fine ligne de séparation entre deux jours, de la colonne de texte au bord droit (la frise passe à côté) */
 .day + .day {
-	padding-top: 2.8rem;
+	padding-top: var(--step);
 	background: linear-gradient(rgba(var(--rgb-secondary), 0.3), rgba(var(--rgb-secondary), 0.3)) no-repeat 2.2rem 0 / calc(100% - 2.2rem) 1px;
 }
 
 .day + .day::before {
-	top: calc(2.8rem + 0.25rem);
+	top: calc(var(--step) + 0.25rem);
 }
 
 /* Point du jour, dans la teinte du système (--sys / --sys-rgb, posées sur la page) */
@@ -48,7 +49,7 @@
 	content: "";
 	position: absolute;
 	top: 1.3rem;
-	bottom: calc(-2.8rem + 0.4rem);
+	bottom: calc(-1 * var(--step) + 0.4rem);
 	left: 5px;
 	border-left: 1px dashed rgba(var(--sys-rgb, var(--rgb-secondary)), 0.5);
 }
@@ -106,16 +107,27 @@
 	margin-top: -10px;
 }
 
-/* Captures d'écran : plus larges que des photos, pour rester lisibles */
+/* Captures d'écran : plus petites que des photos, étapes plus serrées (l'histoire d'un projet en compte beaucoup) */
+.screens {
+	--step: 1.9rem;
+}
+
 .screens .day {
-	grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 30rem);
+	grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 19rem);
+}
+
+.screens .photo {
+	grid-column: auto; /* reste à droite sur un écran moyen */
+	max-width: 19rem;
 }
 
 /* Écran moyen : la photo passe sous le récit */
 @media (max-width: 1180px) {
-	.day,
-	.screens .day {
+	.day {
 		grid-template-columns: 14rem minmax(0, 1fr);
+	}
+	.screens .day {
+		grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 15rem);
 	}
 	.photo {
 		grid-column: 2;
