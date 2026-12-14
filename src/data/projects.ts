@@ -10,9 +10,14 @@ import ftChat from '../assets/ft-transcendence/chat.png'
 import ftPrivacy from '../assets/ft-transcendence/privacy-policy.png'
 import ftGame from '../assets/ft-transcendence/game.png'
 import ftWin from '../assets/ft-transcendence/win.png'
-// TODO (Théophile) : remplacer le cover.png provisoire d'Endgame par la vraie image
-// (même nom, ou changer l'extension ici si c'est un .gif / .jpg).
 import egCover from '../assets/endgame/cover.png'
+import egStart from '../assets/endgame/start.png'
+import egBroken from '../assets/endgame/broken-world.png'
+import egNarrator from '../assets/endgame/narrator.png'
+// Photos de la jam : têtes pixelisées dans le fichier lui-même (pas d'original dans le dépôt)
+import egTeam from '../assets/endgame/team.jpg'
+import egMusic from '../assets/endgame/music.jpg'
+import egBoard from '../assets/endgame/jam-board.jpg'
 // Scop et HumanGL : images des README ; les animations en vidéo (tools/clip.sh : .mp4 + poster .png)
 import scopTransition from '../assets/scop/transition.mp4'
 import scopTransitionPoster from '../assets/scop/transition.png'
@@ -200,9 +205,13 @@ export const projects: ProjectData[] = [
 		stack: ["Godot"],
 		planet: { seed: 23, signature: "moon" },
 		image: egCover,
-		alt: "Endgame cover",
+		alt: {
+			en: "The hero of Endgame, sword in hand, under three clocks and the countdown",
+			fr: "Le héros d'Endgame, épée à la main, sous trois horloges et le compte à rebours",
+		},
+		screenshots: [egStart, egBroken, egNarrator, egTeam, egMusic, egBoard],
 		links: { itch: "https://ficelo.itch.io/endgame", github: "https://github.com/GameJam-NACRE/GMTK-2026" },
-		// TODO : embedUrl (itch.io → Edit game → Embed) pour le rendre jouable ici.
+		embedUrl: "https://itch.io/embed-upload/18543975?color=191a1c",
 	},
 	{
 		slug: "ft-transcendence", // tiret (pas de « _ » dans une URL) ; l'ancienne adresse redirige ici (astro.config.mjs)
