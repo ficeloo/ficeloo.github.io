@@ -42,7 +42,7 @@ import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
 import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
 import pfZoom from '../assets/portfolio/history/2026-10-16-planet-zoom.webp'
 import pfProjectList from '../assets/portfolio/history/2026-12-13-project-list.webp'
-// TODO (Théophile) : photos de La Balise et de GetNextLan à venir (cover.png provisoires)
+// TODO (Théophile) : photos de La Balise à venir (cover.png provisoire)
 import lbCover from '../assets/la-balise/cover.png'
 import gnlCover from '../assets/getnextlan/cover.png'
 
@@ -358,26 +358,42 @@ export const projects: ProjectData[] = [
 		slug: "getnextlan",
 		title: "GetNextLan",
 		// La planète présente l'ASSOCIATION ; ses événements (XLAN 2026…) auront leurs pages plus tard, avec photos.
-		// TODO (Théophile) : textes à écrire à ta voix (brouillons tirés de getnextlan.fr et de tes infos), photos à venir.
-		description: "[PLACEHOLDER] A small student association at 42 Paris that organises LAN parties and game jams.",
-		longDescription: `
+		// TODO (Théophile) : adresse de la chaîne Twitch (l'ancien compte) à mettre en lien sur « Twitch ».
+		description: {
+			en: "A small student association at 42 Paris that organises LAN parties and game jams.",
+			fr: "Une petite association étudiante de 42 Paris qui organise des LAN et des game jams.",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] GetNextLan is a student association at 42 Paris that I co-founded in May 2026: we organise <span class="accent">LAN parties and game jams</span>, and as a small team, everyone does a bit of everything.<br>
+				GetNextLan is a student association at 42 Paris that I co-founded in May 2026: we organise <span class="accent">LAN parties and game jams</span>, and as a small team, everyone does a bit of everything.<br>
 				<br>
-				After a first test event on July 29, 2026, we ran our first big one on October 18–19: the XLAN 2026, the biggest multigaming LAN of 42 Paris.<br>
+				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website. I'm the main caster at every event (follow us on Twitch!) and I'm helping develop a <strong class="accent">full app for our control room</strong>: it switches the scenes and mixes their audio. We're still working on it!<br>
 				<br>
-				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website, and at the XLAN I ran the stage control and was the main caster.<br>
+				We also run plenty of small events between the big ones (not listed here), so there's always something going on for 42 students!<br>
 			</p>`,
+			fr: `
+			<p>
+				GetNextLan est une association étudiante de 42 Paris que j'ai cofondée en mai 2026 : nous organisons des <span class="accent">LAN et des game jams</span>, et comme l'équipe est petite, tout le monde touche un peu à tout.<br>
+				<br>
+				Je suis le <strong class="accent">responsable partenariats</strong> de l'association. J'ai aussi réalisé une grande partie du front-end de notre site. Je suis le caster principal de tous nos événements (suivez-nous sur Twitch !) et je participe au développement d'une <strong class="accent">application complète pour notre régie</strong> : elle change les scènes et gère leur mixage audio. On travaille encore dessus !<br>
+				<br>
+				Nous organisons aussi de nombreux petits événements entre les gros (qui ne sont pas inscrits ici), afin d'avoir toujours quelque chose à proposer aux étudiants de 42 !<br>
+			</p>`,
+		},
 		category: "IRL",
 		tag: "IRL  ·  Association  ·  LAN & game jams",
 		year: "Since May 2026",
-		pitch: "[PLACEHOLDER] A student association at 42 Paris that brings players together, from LAN parties to game jams.",
+		pitch: {
+			en: "A student association at 42 Paris that brings players together, from LAN parties to game jams.",
+			fr: "Une association étudiante de 42 Paris qui rassemble les joueurs, des LAN aux game jams.",
+		},
 		context: "Student association · 42 Paris · co-founder",
 		ongoing: true,
 		stack: ["Partnerships", "Casting", "Stage control", "Front-end"],
 		planet: { seed: 41, signature: "joystick", signs: ["joystick", "rj45", "gg", "trophy", "chrono", "pad"] },
 		image: gnlCover,
-		alt: "[PLACEHOLDER] The GetNextLan association at 42 Paris",
+		alt: "The home page of the GetNextLan website",
 		links: { site: "https://getnextlan.fr" },
 	},
 ]
