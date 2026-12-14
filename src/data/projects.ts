@@ -332,26 +332,50 @@ export const projects: ProjectData[] = [
 	{
 		slug: "la-balise",
 		title: "À la poursuite du son perdu",
-		// TODO (Théophile) : textes à écrire à ta voix (brouillons tirés de tes infos), photos à venir.
-		description: "[PLACEHOLDER] A live radio show at the Philharmonie de Paris (La Balise Live #8), where I was one of the seven interviewers.",
-		longDescription: `
+		// TODO (Théophile) : photos à venir (cover.png provisoire).
+		description: {
+			en: "A live radio show about video game music, on stage at the Philharmonie de Paris (La Balise Live #8), where I was one of the seven interviewers.",
+			fr: "Une émission de radio live sur la musique de jeu vidéo, sur scène à la Philharmonie de Paris (La Balise Live n°8), dont j'étais l'un des sept intervieweurs.",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] <em>À la poursuite du son perdu</em> is the 8th La Balise Live: a 62-minute radio show recorded in front of an audience at the Philharmonie de Paris.<br>
+				<em>À la poursuite du son perdu</em> is the 8th La Balise Live: a 62-minute live radio show about <strong class="accent">video game music</strong>, at the Philharmonie de Paris.<br>
 				<br>
-				I was one of the <span class="accent">seven interviewers</span>, trained for three months by Elodie Maillot, and we co-wrote the narration and the questions with the professionals around us.<br>
+				I was one of the <span class="accent">seven interviewers</span>, trained for three months by Elodie Maillot, and we co-wrote the narration and the questions with the professionals around us. And on the day, we had to perform it live on stage, in front of an audience!<br>
 				<br>
-				On stage: a jazz quartet, Eric-Maria Couturier, Lorien Testard and Orane Donnadieu. Off stage: a recorded interview with 2080 (Walid Dalhoumi, chiptune musician), played during the show.<br>
+				We had exceptional guests for this edition of La Balise!! We kicked off the interviews with a jazz quartet, straight from the <em>Dernier Bar avant la Fin du Monde</em>, a Paris bar that hosts jam sessions. Right after them, it was chiptune time with <strong class="accent">2080</strong> (Walid Dalhoumi), whose pre-recorded interview was played during the show.<br>
+				<br>
+				Next came the great <strong class="accent">Eric-Maria Couturier</strong>, lead cellist of the incredible <em>A Plague Tale</em> games!<br>
+				<br>
+				And finally, I had the immense honour of interviewing <strong class="accent">Lorien Testard and Orane Donnadieu</strong>: the composer of <em>Clair Obscur: Expedition 33</em>, and the pianist of its concert tour. This game is the quintessence of artistic expression in video games, so imagine how excited and stressed I was when I found out I was going to meet its composer!<br>
 			</p>`,
+			fr: `
+			<p>
+				<em>À la poursuite du son perdu</em> est le 8e La Balise Live : une émission de radio live de 62 minutes sur la <strong class="accent">musique de jeu vidéo</strong>, à la Philharmonie de Paris.<br>
+				<br>
+				J'étais l'un des <span class="accent">sept intervieweurs</span>, formés pendant trois mois par Elodie Maillot, et nous avons coécrit la narration et les questions avec les professionnels qui nous encadraient. Et le jour J, il a fallu jouer sur scène, en direct, devant des spectateurs !<br>
+				<br>
+				Nous avons eu des intervenants exceptionnels pour cette édition de La Balise !! On a commencé les interviews avec un quartet de jazz venu tout droit du <em>Dernier Bar avant la Fin du Monde</em>, un bar parisien qui organise des jam sessions. Juste après, place au chiptune avec <strong class="accent">2080</strong> (Walid Dalhoumi), dont l'interview enregistrée a été diffusée pendant l'émission.<br>
+				<br>
+				On a enchaîné avec le grand <strong class="accent">Eric-Maria Couturier</strong>, le violoncelliste principal des incroyables jeux <em>A Plague Tale</em> !<br>
+				<br>
+				Enfin, j'ai eu l'immense honneur d'interviewer <strong class="accent">Lorien Testard et Orane Donnadieu</strong> : le compositeur de <em>Clair Obscur: Expedition 33</em> et la pianiste de sa tournée de concerts. Ce jeu représente, pour moi, la quintessence de l'expression artistique dans le jeu vidéo : imaginez donc mon excitation et mon stress quand j'ai su que j'allais rencontrer son compositeur !<br>
+			</p>`,
+		},
 		category: "IRL",
 		tag: "IRL  ·  Radio  ·  Live show",
 		year: "June 2026",
-		pitch: "[PLACEHOLDER] A 62-minute live radio show, in front of an audience at the Philharmonie de Paris.",
+		pitch: {
+			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
+			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant le public de la Philharmonie de Paris.",
+		},
 		context: "La Balise · Philharmonie de Paris · 7 interviewers",
 		duration: "3 months of training · 62-minute show",
 		stack: ["Interview", "Narration", "Live radio"],
 		planet: { seed: 17, signature: "mic", signs: ["mic", "radio", "onair", "phones", "sine", "clock"] },
 		image: lbCover,
-		alt: "[PLACEHOLDER] La Balise Live #8 at the Philharmonie de Paris",
+		alt: "La Balise Live #8 at the Philharmonie de Paris",
 		links: { replay: "https://www.youtube.com/watch?v=936bTZvjJEE" },
 	},
 	{
