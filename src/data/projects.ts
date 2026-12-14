@@ -13,8 +13,10 @@ import ftWin from '../assets/ft-transcendence/win.png'
 import egCover from '../assets/endgame/cover.png'
 import egStart from '../assets/endgame/start.png'
 import egBroken from '../assets/endgame/broken-world.png'
-import egSunset from '../assets/endgame/sunset.png'
 import egNarrator from '../assets/endgame/narrator.png'
+// Photos de la jam : têtes pixelisées dans le fichier lui-même (pas d'original dans le dépôt)
+import egTeam from '../assets/endgame/team.jpg'
+import egMusic from '../assets/endgame/music.jpg'
 import egBoard from '../assets/endgame/jam-board.jpg'
 // Scop et HumanGL : images des README ; les animations en vidéo (tools/clip.sh : .mp4 + poster .png)
 import scopTransition from '../assets/scop/transition.mp4'
@@ -207,7 +209,7 @@ export const projects: ProjectData[] = [
 			en: "The hero of Endgame, sword in hand, under three clocks and the countdown",
 			fr: "Le héros d'Endgame, épée à la main, sous trois horloges et le compte à rebours",
 		},
-		screenshots: [egStart, egBroken, egSunset, egNarrator, egBoard],
+		screenshots: [egStart, egBroken, egNarrator, egTeam, egMusic, egBoard],
 		links: { itch: "https://ficelo.itch.io/endgame", github: "https://github.com/GameJam-NACRE/GMTK-2026" },
 		embedUrl: "https://itch.io/embed-upload/18543975?color=191a1c",
 	},
