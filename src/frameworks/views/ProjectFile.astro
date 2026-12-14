@@ -4,6 +4,7 @@ import { stillOf } from '../../domain/project';
 import { systemStyle } from '../../adapters/system-colors';
 import { getMapOrder, getProjectEvents } from '../../adapters/catalog';
 import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { photosOfEvents } from '../../usecases/events';
 import InProgressBadge from '../components/InProgressBadge.astro';
 import SystemMap from '../components/project/SystemMap.astro';
 import PlanetScene from '../components/project/PlanetScene.astro';
@@ -51,7 +52,7 @@ const sysStyle = systemStyle(project.category);
 		</header>
 
 		<div class={styles.grid}>
-			<ProjectMedia project={project} />
+			<ProjectMedia project={project} photos={photosOfEvents(events)} />
 			<SpecSheet project={project} />
 		</div>
 
