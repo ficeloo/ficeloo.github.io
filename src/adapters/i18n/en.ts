@@ -96,7 +96,7 @@ export const en = {
 		<p>I'm <span class="accent">Théophile</span>, a student at 42 Paris, passionate about game design and game development.</p>
 		<p>To me, game development is a pure form of artistic expression: I want to create worlds people can fill their dreams with.</p>
 		<p>I build games in <span class="accent">Rust</span> with <span class="accent">Bevy</span>, and dig into graphics programming with <span class="accent">Vulkan</span>.</p>
-		<p>I'm looking for a <span class="accent">first internship or work-study position</span> in game development, for at least 6 months — <span class="accent">available now</span>.</p>`,
+		<p>I'm looking for a <span class="accent">first internship or work-study position</span> in game development — <span class="accent">available now</span>.</p>`,
 	'about.moon': 'moon',
 	'about.moons': 'moons',
 	'about.projectWord': 'project',
