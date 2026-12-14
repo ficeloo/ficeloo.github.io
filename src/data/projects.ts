@@ -42,8 +42,12 @@ import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
 import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
 import pfZoom from '../assets/portfolio/history/2026-10-16-planet-zoom.webp'
 import pfProjectList from '../assets/portfolio/history/2026-12-13-project-list.webp'
-// TODO (Théophile) : photos de La Balise à venir (cover.png provisoire)
-import lbCover from '../assets/la-balise/cover.png'
+// Images © Philharmonie de Paris : captures du replay YouTube (interview, musicians, stage) et photo
+// d'Aurélien Kalasz (host-kalasz). Créditées dans les mentions légales (legal.body).
+import lbInterview from '../assets/la-balise/interview.jpg'
+import lbMusicians from '../assets/la-balise/musicians.jpg'
+import lbStage from '../assets/la-balise/stage.jpg'
+import lbHost from '../assets/la-balise/host-kalasz.jpg'
 import gnlCover from '../assets/getnextlan/cover.png'
 
 import type { ProjectData } from '../domain/project';
@@ -332,7 +336,6 @@ export const projects: ProjectData[] = [
 	{
 		slug: "la-balise",
 		title: "À la poursuite du son perdu",
-		// TODO (Théophile) : photos à venir (cover.png provisoire).
 		description: {
 			en: "A live radio show about video game music, on stage at the Philharmonie de Paris (La Balise Live #8), where I was one of the seven interviewers.",
 			fr: "Une émission de radio live sur la musique de jeu vidéo, sur scène à la Philharmonie de Paris (La Balise Live n°8), dont j'étais l'un des sept intervieweurs.",
@@ -374,8 +377,12 @@ export const projects: ProjectData[] = [
 		duration: "3 months of training · 62-minute show",
 		stack: ["Interview", "Narration", "Live radio"],
 		planet: { seed: 17, signature: "mic", signs: ["mic", "radio", "onair", "phones", "sine", "clock"] },
-		image: lbCover,
-		alt: "La Balise Live #8 at the Philharmonie de Paris",
+		image: lbInterview,
+		alt: {
+			en: "Interviewing Lorien Testard on stage during La Balise Live #8, at the Philharmonie de Paris",
+			fr: "L'interview de Lorien Testard sur scène pendant La Balise Live n°8, à la Philharmonie de Paris",
+		},
+		screenshots: [lbMusicians, lbStage, lbHost],
 		links: { replay: "https://www.youtube.com/watch?v=936bTZvjJEE" },
 	},
 	{

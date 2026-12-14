@@ -210,6 +210,7 @@ export const en = {
 				All content on this website — including texts, graphics, logos, and source code — is the exclusive property of the website owner, unless otherwise stated.
 			</p>
 			<p>© 2026 Théophile Cros. All rights reserved.</p>
+			<p>Images of “À la poursuite du son perdu”: © Philharmonie de Paris (stills from the show's replay) and Aurélien Kalasz (photo of a host and a guest).</p>
 		</section>
 
 		<section>
