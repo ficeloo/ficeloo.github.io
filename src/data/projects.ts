@@ -368,7 +368,7 @@ export const projects: ProjectData[] = [
 		year: "June 2026",
 		pitch: {
 			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
-			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant le public de la Philharmonie de Paris.",
+			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant un public, à la Philharmonie de Paris.",
 		},
 		context: "La Balise · Philharmonie de Paris · 7 interviewers",
 		duration: "3 months of training · 62-minute show",
