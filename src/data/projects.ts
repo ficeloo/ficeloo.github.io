@@ -140,31 +140,94 @@ export const projects: ProjectData[] = [
 	{
 		slug: "stellar-drift",
 		title: "Stellar Drift",
-		description: "A minimalist project in Rust and Bevy that recreates Atari's Asteroids game.",
-		longDescription: `
+		description: {
+			en: "A minimalist remake of Atari's Asteroids, in Rust with Bevy: my first game made from start to finish.",
+			fr: "Une reprise minimaliste d'Asteroids d'Atari, en Rust avec Bevy : mon premier jeu fait de A à Z.",
+		},
+		longDescription: {
+			en: `
 			<p>
-				This project is for educational purposes.<br>
+				Stellar Drift is my <span class="accent">first game made from start to finish</span>: a deliberately minimalist remake of Atari's <em>Asteroids</em>. You clear wave after wave of asteroids, and survive for as long as you can.<br>
 				<br>
-				In it, I explore <span class="accent">independent game design</span>. Stellar Drift is intentionally minimalist so that I can focus on practicing the technical stack.<br>
+				Above all, I wanted to learn. Keeping the game small let me focus on the <strong class="accent">ECS</strong> (Entity Component System) and on <strong class="accent">Bevy</strong>, a game engine written in Rust. So no score, no new enemies and no particles: that was a choice.<br>
 				<br>
-				It also allows me to learn the <strong class="accent">ECS</strong> (Entity Component System) and familiarize myself with <strong class="accent">Bevy</strong>, a game engine developed in Rust.<br>
+				It started as a prototype with no real ending. I reworked it into a complete, published game that <strong class="accent">runs in the browser</strong>: my first WebAssembly port! If I had to do it again, I would start with the state machine, because everything else is built around it.<br>
 			</p>
+			<div>
+				Credits:
+				<ul style="padding-left: 1.2rem;">
+					<li>Art by anim86 (itch.io).</li>
+					<li>Sound design made together with Nam-Son.</li>
+				</ul>
+			</div>`,
+			fr: `
 			<p>
-				I’m incorporating key concepts to gain a deep understanding of the stages of game development.
-			</p>`,
+				Stellar Drift est mon <span class="accent">premier jeu fait de A à Z</span> : une reprise volontairement minimaliste d'<em>Asteroids</em> d'Atari. On nettoie des vagues successives d'astéroïdes, et on survit le plus longtemps possible.<br>
+				<br>
+				Le but était avant tout d'apprendre. Garder un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
+				<br>
+				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly ! Si c'était à refaire, je commencerais par la machine à états, car c'est elle qui structure tout le reste.<br>
+			</p>
+			<div>
+				Crédits :
+				<ul style="padding-left: 1.2rem;">
+					<li>Graphismes par anim86 (itch.io).</li>
+					<li>Sound design réalisé en co-création avec Nam-Son.</li>
+				</ul>
+			</div>`,
+		},
 		category: "Game",
 		tag: "Game  ·  Rust  ·  Arcade",
 		year: "June 2026",
-		// TODO Théophile : pitch, durée et textes des highlights à réécrire (brouillons tirés de l'ancienne description)
-		pitch: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy to learn the ECS from the ground up.",
+		pitch: {
+			en: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy: my first game made from start to finish.",
+			fr: "Une reprise minimaliste d'Asteroids d'Atari, en Rust avec Bevy : mon premier jeu fait de A à Z.",
+		},
 		context: "Solo · personal project",
+		duration: { en: "3.5 months, alongside my studies", fr: "3 mois et demi, en parallèle de mes études" },
 		stack: ["Rust", "Bevy", "ECS", "Rapier2D"],
+		// Textes tirés du README et du GDD du dépôt, vérifiés dans le code
 		highlights: [
-			{ label: "Physics", title: "Rapier2D integration", text: "A physics system for the ship and the asteroids, using Rapier2D." },
-			{ label: "Flow", title: "Game states", text: "Game state management: Menu, Pause and Game." },
-			{ label: "Difficulty", title: "Wave progression", text: "Wave-based progression with increasing difficulty." },
-			{ label: "Gameplay", title: "Asteroid fragmentation", text: "Asteroids break apart: large → medium → small." },
-			{ label: "Feel", title: "Audio integration", text: "Sound effects and music hooked into the game." },
+			{
+				label: { en: "Physics", fr: "Physique" },
+				title: { en: "Inertia and endless space", fr: "Inertie et espace sans fin" },
+				text: {
+					en: "The ship turns, thrusts and keeps drifting, with Rapier2D physics. Fly off one edge of the screen and you come back on the other side.",
+					fr: "Le vaisseau pivote, accélère et garde son inertie, avec la physique de Rapier2D. Sortez d'un côté de l'écran, et vous réapparaissez de l'autre.",
+				},
+			},
+			{
+				label: { en: "Flow", fr: "États" },
+				title: { en: "From a loop to a full game", fr: "D'une boucle à un vrai jeu" },
+				text: {
+					en: "A state machine runs the menu, the game, the pause, the waves and the game over. Pausing freezes the physics without destroying the world.",
+					fr: "Une machine à états gère le menu, le jeu, la pause, les vagues et le game over. La pause gèle la physique sans détruire le monde.",
+				},
+			},
+			{
+				label: { en: "Difficulty", fr: "Difficulté" },
+				title: { en: "One more asteroid per wave", fr: "Un astéroïde de plus par vague" },
+				text: {
+					en: "The first wave has 3 large asteroids, and each new one adds another. You have 3 lives to get as far as you can.",
+					fr: "La première vague compte 3 grands astéroïdes, et chaque nouvelle vague en ajoute un. Vous avez 3 vies pour aller le plus loin possible.",
+				},
+			},
+			{
+				label: { en: "Gameplay", fr: "Gameplay" },
+				title: { en: "Shooting makes it harder", fr: "Tirer complique tout" },
+				text: {
+					en: "A large asteroid splits into 2 medium ones, and each of those into 2 small ones. Clearing a wave creates its own peak of intensity.",
+					fr: "Un grand astéroïde se scinde en 2 moyens, et chaque moyen en 2 petits. Nettoyer une vague crée donc son propre pic d'intensité.",
+				},
+			},
+			{
+				label: { en: "Feel", fr: "Son" },
+				title: { en: "An engine you can hear", fr: "Un moteur qui s'entend" },
+				text: {
+					en: "The engine gets louder and higher-pitched as the ship speeds up, on top of the laser and the impacts.",
+					fr: "Le moteur devient plus fort et plus aigu quand le vaisseau accélère, en plus du laser et des impacts.",
+				},
+			},
 		],
 		planet: { seed: 11, signature: "ship", retrograde: true, belt: true },
 		image: { video: sdClip, poster: sdPoster },
@@ -202,6 +265,7 @@ export const projects: ProjectData[] = [
 		pitch: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, our first game with Godot.",
 		context: "GMTK Game Jam 2026 · team of 4",
 		duration: "96 hours",
+		playtime: { en: "15 to 35 minutes", fr: "15 à 35 minutes" },
 		stack: ["Godot"],
 		planet: { seed: 23, signature: "moon" },
 		image: egCover,

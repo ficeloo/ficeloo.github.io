@@ -49,6 +49,7 @@ export interface ProjectData<T = Localized> {
 	pitch: T; // Une phrase sous le titre de la page projet
 	context: T; // Solo / équipe, cadre (42, jam…), rôle
 	duration?: T;
+	playtime?: T; // Temps de jeu d'une partie complète (jeux)
 	stack: string[]; // Technos principales (compétences pour un événement) : satellites de la planète + fiche technique
 	highlights?: Highlight<T>[];
 	history?: Era<T>[]; // Histoire du projet, période par période (frise sous les highlights)
