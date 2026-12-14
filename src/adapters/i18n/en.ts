@@ -133,6 +133,7 @@ export const en = {
 	'spec.active': 'Active',
 	'spec.context': 'Context',
 	'spec.duration': 'Duration',
+	'spec.playtime': 'Playtime',
 	'spec.started': 'Started',
 	'spec.released': 'Released',
 	'spec.date': 'Date',

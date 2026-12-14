@@ -27,6 +27,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 	<dl class={styles.rows}>
 		<div class={styles.row}><dt>{t('spec.context')}</dt><dd>{project.context}</dd></div>
 		{project.duration && <div class={styles.row}><dt>{t('spec.duration')}</dt><dd>{project.duration}</dd></div>}
+		{project.playtime && <div class={styles.row}><dt>{t('spec.playtime')}</dt><dd>{project.playtime}</dd></div>}
 		<div class={styles.row}><dt>{t(project.inProgress ? 'spec.started' : project.event ? 'spec.date' : 'spec.released')}</dt><dd>{project.year}</dd></div>
 		<div class={styles.row}><dt>{t(project.event ? 'spec.skills' : 'spec.stack')}</dt><dd>{project.stack.join(' · ')}</dd></div>
 	</dl>
