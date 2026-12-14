@@ -358,7 +358,6 @@ export const projects: ProjectData[] = [
 		slug: "getnextlan",
 		title: "GetNextLan",
 		// La planète présente l'ASSOCIATION ; ses événements (XLAN 2026…) auront leurs pages plus tard, avec photos.
-		// TODO (Théophile) : adresse de la chaîne Twitch (l'ancien compte) à mettre en lien sur « Twitch ».
 		description: {
 			en: "A small student association at 42 Paris that organises LAN parties and game jams.",
 			fr: "Une petite association étudiante de 42 Paris qui organise des LAN et des game jams.",
@@ -368,7 +367,7 @@ export const projects: ProjectData[] = [
 			<p>
 				GetNextLan is a student association at 42 Paris that I co-founded in May 2026: we organise <span class="accent">LAN parties and game jams</span>, and as a small team, everyone does a bit of everything.<br>
 				<br>
-				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website. I'm the main caster at every event (follow us on Twitch!) and I'm helping develop a <strong class="accent">full app for our control room</strong>: it switches the scenes and mixes their audio. We're still working on it!<br>
+				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website. I'm the main caster at every event (follow us on <a href="https://www.twitch.tv/getnextlan">Twitch</a>!) and I helped develop a <strong class="accent">full app for our control room</strong>: it switches the scenes and mixes their audio.<br>
 				<br>
 				We also run plenty of small events between the big ones (not listed here), so there's always something going on for 42 students!<br>
 			</p>`,
@@ -376,7 +375,7 @@ export const projects: ProjectData[] = [
 			<p>
 				GetNextLan est une association étudiante de 42 Paris que j'ai cofondée en mai 2026 : nous organisons des <span class="accent">LAN et des game jams</span>, et comme l'équipe est petite, tout le monde touche un peu à tout.<br>
 				<br>
-				Je suis le <strong class="accent">responsable partenariats</strong> de l'association. J'ai aussi réalisé une grande partie du front-end de notre site. Je suis le caster principal de tous nos événements (suivez-nous sur Twitch !) et je participe au développement d'une <strong class="accent">application complète pour notre régie</strong> : elle change les scènes et gère leur mixage audio. On travaille encore dessus !<br>
+				Je suis le <strong class="accent">responsable partenariats</strong> de l'association. J'ai aussi réalisé une grande partie du front-end de notre site. Je suis le caster principal de tous nos événements (suivez-nous sur <a href="https://www.twitch.tv/getnextlan">Twitch</a> !) et j'ai participé au développement d'une <strong class="accent">application complète pour notre régie</strong> : elle change les scènes et gère leur mixage audio.<br>
 				<br>
 				Nous organisons aussi de nombreux petits événements entre les gros (qui ne sont pas inscrits ici), afin d'avoir toujours quelque chose à proposer aux étudiants de 42 !<br>
 			</p>`,
