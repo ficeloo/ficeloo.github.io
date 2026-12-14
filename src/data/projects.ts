@@ -42,8 +42,12 @@ import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
 import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
 import pfZoom from '../assets/portfolio/history/2026-10-16-planet-zoom.webp'
 import pfProjectList from '../assets/portfolio/history/2026-12-13-project-list.webp'
-// TODO (Théophile) : photos de La Balise et de GetNextLan à venir (cover.png provisoires)
-import lbCover from '../assets/la-balise/cover.png'
+// Images © Philharmonie de Paris : captures du replay YouTube (interview, musicians, stage) et photo
+// d'Aurélien Kalasz (host-kalasz). Créditées dans les mentions légales (legal.body).
+import lbInterview from '../assets/la-balise/interview.jpg'
+import lbMusicians from '../assets/la-balise/musicians.jpg'
+import lbStage from '../assets/la-balise/stage.jpg'
+import lbHost from '../assets/la-balise/host-kalasz.jpg'
 import gnlCover from '../assets/getnextlan/cover.png'
 
 import type { ProjectData } from '../domain/project';
@@ -332,52 +336,94 @@ export const projects: ProjectData[] = [
 	{
 		slug: "la-balise",
 		title: "À la poursuite du son perdu",
-		// TODO (Théophile) : textes à écrire à ta voix (brouillons tirés de tes infos), photos à venir.
-		description: "[PLACEHOLDER] A live radio show at the Philharmonie de Paris (La Balise Live #8), where I was one of the seven interviewers.",
-		longDescription: `
+		description: {
+			en: "A live radio show about video game music, on stage at the Philharmonie de Paris (La Balise Live #8), where I was one of the seven interviewers.",
+			fr: "Une émission de radio live sur la musique de jeu vidéo, sur scène à la Philharmonie de Paris (La Balise Live n°8), dont j'étais l'un des sept intervieweurs.",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] <em>À la poursuite du son perdu</em> is the 8th La Balise Live: a 62-minute radio show recorded in front of an audience at the Philharmonie de Paris.<br>
+				<em>À la poursuite du son perdu</em> is the 8th La Balise Live: a 62-minute live radio show about <strong class="accent">video game music</strong>, at the Philharmonie de Paris.<br>
 				<br>
-				I was one of the <span class="accent">seven interviewers</span>, trained for three months by Elodie Maillot, and we co-wrote the narration and the questions with the professionals around us.<br>
+				I was one of the <span class="accent">seven interviewers</span>, trained for three months by Elodie Maillot, and we co-wrote the narration and the questions with the professionals around us. And on the day, we had to perform it live on stage, in front of an audience!<br>
 				<br>
-				On stage: a jazz quartet, Eric-Maria Couturier, Lorien Testard and Orane Donnadieu. Off stage: a recorded interview with 2080 (Walid Dalhoumi, chiptune musician), played during the show.<br>
+				We had exceptional guests for this edition of La Balise!! We kicked off the interviews with a jazz quartet, straight from the <em>Dernier Bar avant la Fin du Monde</em>, a Paris bar that hosts jam sessions. Right after them, it was chiptune time with <strong class="accent">2080</strong> (Walid Dalhoumi), whose pre-recorded interview was played during the show.<br>
+				<br>
+				Next came the great <strong class="accent">Eric-Maria Couturier</strong>, lead cellist of the incredible <em>A Plague Tale</em> games!<br>
+				<br>
+				And finally, I had the immense honour of interviewing <strong class="accent">Lorien Testard and Orane Donnadieu</strong>: the composer of <em>Clair Obscur: Expedition 33</em>, and the pianist of its concert tour. This game is the quintessence of artistic expression in video games, so imagine how excited and stressed I was when I found out I was going to meet its composer!<br>
 			</p>`,
+			fr: `
+			<p>
+				<em>À la poursuite du son perdu</em> est le 8e La Balise Live : une émission de radio live de 62 minutes sur la <strong class="accent">musique de jeu vidéo</strong>, à la Philharmonie de Paris.<br>
+				<br>
+				J'étais l'un des <span class="accent">sept intervieweurs</span>, formés pendant trois mois par Elodie Maillot, et nous avons coécrit la narration et les questions avec les professionnels qui nous encadraient. Et le jour J, il a fallu jouer sur scène, en direct, devant des spectateurs !<br>
+				<br>
+				Nous avons eu des intervenants exceptionnels pour cette édition de La Balise !! On a commencé les interviews avec un quartet de jazz venu tout droit du <em>Dernier Bar avant la Fin du Monde</em>, un bar parisien qui organise des jam sessions. Juste après, place au chiptune avec <strong class="accent">2080</strong> (Walid Dalhoumi), dont l'interview enregistrée a été diffusée pendant l'émission.<br>
+				<br>
+				On a enchaîné avec le grand <strong class="accent">Eric-Maria Couturier</strong>, le violoncelliste principal des incroyables jeux <em>A Plague Tale</em> !<br>
+				<br>
+				Enfin, j'ai eu l'immense honneur d'interviewer <strong class="accent">Lorien Testard et Orane Donnadieu</strong> : le compositeur de <em>Clair Obscur: Expedition 33</em> et la pianiste de sa tournée de concerts. Ce jeu représente, pour moi, la quintessence de l'expression artistique dans le jeu vidéo : imaginez donc mon excitation et mon stress quand j'ai su que j'allais rencontrer son compositeur !<br>
+			</p>`,
+		},
 		category: "IRL",
 		tag: "IRL  ·  Radio  ·  Live show",
 		year: "June 2026",
-		pitch: "[PLACEHOLDER] A 62-minute live radio show, in front of an audience at the Philharmonie de Paris.",
+		pitch: {
+			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
+			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant un public, à la Philharmonie de Paris.",
+		},
 		context: "La Balise · Philharmonie de Paris · 7 interviewers",
 		duration: "3 months of training · 62-minute show",
 		stack: ["Interview", "Narration", "Live radio"],
 		planet: { seed: 17, signature: "mic", signs: ["mic", "radio", "onair", "phones", "sine", "clock"] },
-		image: lbCover,
-		alt: "[PLACEHOLDER] La Balise Live #8 at the Philharmonie de Paris",
+		image: lbInterview,
+		alt: {
+			en: "Interviewing Lorien Testard on stage during La Balise Live #8, at the Philharmonie de Paris",
+			fr: "L'interview de Lorien Testard sur scène pendant La Balise Live n°8, à la Philharmonie de Paris",
+		},
+		screenshots: [lbMusicians, lbStage, lbHost],
 		links: { replay: "https://www.youtube.com/watch?v=936bTZvjJEE" },
 	},
 	{
 		slug: "getnextlan",
 		title: "GetNextLan",
 		// La planète présente l'ASSOCIATION ; ses événements (XLAN 2026…) auront leurs pages plus tard, avec photos.
-		// TODO (Théophile) : textes à écrire à ta voix (brouillons tirés de getnextlan.fr et de tes infos), photos à venir.
-		description: "[PLACEHOLDER] A small student association at 42 Paris that organises LAN parties and game jams.",
-		longDescription: `
+		description: {
+			en: "A small student association at 42 Paris that organises LAN parties and game jams.",
+			fr: "Une petite association étudiante de 42 Paris qui organise des LAN et des game jams.",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] GetNextLan is a student association at 42 Paris that I co-founded in May 2026: we organise <span class="accent">LAN parties and game jams</span>, and as a small team, everyone does a bit of everything.<br>
+				GetNextLan is a student association at 42 Paris that I co-founded in May 2026: we organise <span class="accent">LAN parties and game jams</span>, and as a small team, everyone does a bit of everything.<br>
 				<br>
-				After a first test event on July 29, 2026, we ran our first big one on October 18–19: the XLAN 2026, the biggest multigaming LAN of 42 Paris.<br>
+				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website. I'm the main caster at every event (follow us on <a href="https://www.twitch.tv/getnextlan">Twitch</a>!) and I helped develop a <strong class="accent">full app for our control room</strong>: it switches the scenes and mixes their audio.<br>
 				<br>
-				I'm the association's <strong class="accent">partnerships manager</strong>. I also built a large part of the front-end of our website, and at the XLAN I ran the stage control and was the main caster.<br>
+				We also run plenty of small events between the big ones (not listed here), so there's always something going on for 42 students!<br>
 			</p>`,
+			fr: `
+			<p>
+				GetNextLan est une association étudiante de 42 Paris que j'ai cofondée en mai 2026 : nous organisons des <span class="accent">LAN et des game jams</span>, et comme l'équipe est petite, tout le monde touche un peu à tout.<br>
+				<br>
+				Je suis le <strong class="accent">responsable partenariats</strong> de l'association. J'ai aussi réalisé une grande partie du front-end de notre site. Je suis le caster principal de tous nos événements (suivez-nous sur <a href="https://www.twitch.tv/getnextlan">Twitch</a> !) et j'ai participé au développement d'une <strong class="accent">application complète pour notre régie</strong> : elle change les scènes et gère leur mixage audio.<br>
+				<br>
+				Nous organisons aussi de nombreux petits événements entre les gros (qui ne sont pas inscrits ici), afin d'avoir toujours quelque chose à proposer aux étudiants de 42 !<br>
+			</p>`,
+		},
 		category: "IRL",
 		tag: "IRL  ·  Association  ·  LAN & game jams",
 		year: "Since May 2026",
-		pitch: "[PLACEHOLDER] A student association at 42 Paris that brings players together, from LAN parties to game jams.",
+		pitch: {
+			en: "A student association at 42 Paris that brings players together, from LAN parties to game jams.",
+			fr: "Une association étudiante de 42 Paris qui rassemble les joueurs, des LAN aux game jams.",
+		},
 		context: "Student association · 42 Paris · co-founder",
 		ongoing: true,
 		stack: ["Partnerships", "Casting", "Stage control", "Front-end"],
 		planet: { seed: 41, signature: "joystick", signs: ["joystick", "rj45", "gg", "trophy", "chrono", "pad"] },
 		image: gnlCover,
-		alt: "[PLACEHOLDER] The GetNextLan association at 42 Paris",
+		alt: "The home page of the GetNextLan website",
 		links: { site: "https://getnextlan.fr" },
 	},
 ]

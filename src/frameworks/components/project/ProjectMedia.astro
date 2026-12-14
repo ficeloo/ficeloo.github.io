@@ -2,21 +2,28 @@
 import { pad } from '../../../domain/format';
 import { isAnimated, webSrc } from '../../../adapters/images';
 import { isClip, stillOf, type Project } from '../../../domain/project';
+import type { Photo } from '../../../domain/log';
 import styles from '../../styles/components/project/project-media.module.css';
 import { getLang, useTranslations } from '../../../adapters/i18n';
 
 interface Props {
 	project: Project;
+	photos?: Photo<string>[]; // photos des événements du projet : à partir de 2, elles remplacent ses images
 }
 
 // Média principal dans un cadre HUD + vignettes. Le défilement (façon Steam) est géré
 // par src/frameworks/scripts/project-gallery.ts ; flèches et compteur restent masqués sans JS.
 // Un média vidéo (Clip) se joue dans le <video> de l'écran (muet, en boucle) ; sa vignette est son poster.
-const { project } = Astro.props;
-const animated = isClip(project.image) || isAnimated(project.image);
+// Projet à événements (association) : PICKED photos tirées au hasard à chaque visite, par le petit
+// script en bas du cadre, avant le premier affichage ; seules les photos tirées sont téléchargées
+// (les adresses attendent en data-*). Sans JS : la première photo, seule.
+const PICKED = 4;
+const { project, photos = [] } = Astro.props;
+const random = photos.length > 1;
+const animated = !random && (isClip(project.image) || isAnimated(project.image));
 const t = useTranslations(getLang(Astro.currentLocale));
 
-const shots = [project.image, ...(project.screenshots ?? [])];
+const shots = random ? photos.map((p) => p.image) : [project.image, ...(project.screenshots ?? [])];
 const slides = await Promise.all(shots.map(async (m, i) => {
 	const still = stillOf(m);
 	return {
@@ -24,38 +31,67 @@ const slides = await Promise.all(shots.map(async (m, i) => {
 		src: await webSrc(still, 1280), // image de l'écran (poster d'une vidéo)
 		thumb: await webSrc(still, 360),
 		animated: isClip(m) || isAnimated(still),
-		alt: i === 0 ? project.alt : t('media.screenshot', { title: project.title, n: i }),
+		alt: random ? photos[i].alt : i === 0 ? project.alt : t('media.screenshot', { title: project.title, n: i }),
 	};
 }));
 const first = slides[0];
-const { width, height } = stillOf(project.image);
+const { width, height } = stillOf(shots[0]);
+const shown = random ? Math.min(PICKED, slides.length) : slides.length;
 ---
 
-<div class={styles.media} data-gallery>
+<div class:list={[styles.media, random && styles.photos]} data-gallery data-pick={random ? PICKED : undefined}>
 	<div class={styles.frame}>
 		<span class={styles.corner}></span><span class={styles.corner}></span>
 		<span class={styles.corner}></span><span class={styles.corner}></span>
 		<div class={styles.screen}>
-			<img data-main src={first.src} alt={first.alt} width={width} height={height} loading="eager" hidden={!!first.video} />
-			<video data-main-video src={first.video} poster={first.src} width={width} height={height} muted loop playsinline preload={first.video ? 'auto' : 'none'} aria-label={first.alt} hidden={!first.video}></video>
+			<img data-main src={random ? undefined : first.src} alt={first.alt} width={width} height={height} loading="eager" hidden={random || !!first.video} />
+			{random && <noscript><img src={first.src} alt={first.alt} width={width} height={height} /></noscript>}
+			<video data-main-video src={first.video} poster={random ? undefined : first.src} width={width} height={height} muted loop playsinline preload={first.video ? 'auto' : 'none'} aria-label={first.alt} hidden={!first.video}></video>
 			<span class={styles.rec}>{animated ? t(project.category === 'Game' ? 'media.rec' : 'media.recRender') : t('media.preview')}</span>
 			{slides.length > 1 && (
 				<>
 					<button type="button" class:list={[styles.nav, styles.prev]} data-prev hidden aria-label={t('media.prev')}>‹</button>
 					<button type="button" class:list={[styles.nav, styles.next]} data-next hidden aria-label={t('media.next')}>›</button>
-					<span class={styles.count} data-count hidden>01 / {pad(slides.length)}</span>
+					<span class={styles.count} data-count hidden>01 / {pad(shown)}</span>
 				</>
 			)}
 		</div>
 	</div>
 	{slides.length > 1 && (
-		<div class={styles.thumbs}>
+		<div class={styles.thumbs} data-thumbs hidden={random}>
 			{slides.map((s, i) => (
-				<button type="button" class={styles.thumb} data-slide={s.src} data-video={s.video} data-alt={s.alt} data-animated={s.animated ? '' : undefined} aria-label={t('media.show', { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined}>
-					<img src={s.thumb} alt="" loading="lazy" />
+				<button type="button" class={styles.thumb} data-slide={s.src} data-video={s.video} data-alt={s.alt} data-animated={s.animated ? '' : undefined} aria-label={t('media.show', { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined} data-thumb={random ? s.thumb : undefined}>
+					<img src={random ? undefined : s.thumb} alt="" loading="lazy" />
 				</button>
 			))}
 		</div>
+	)}
+	{random && (
+		<script is:inline>
+			// Tirage au sort pendant la lecture de la page : pas d'image qui change sous les yeux.
+			(() => {
+				const gallery = document.currentScript.closest('[data-gallery]');
+				const thumbs = [...gallery.querySelectorAll('[data-slide]')];
+				const labels = thumbs.map((t) => t.getAttribute('aria-label'));
+				for (let i = thumbs.length - 1; i > 0; i--) {
+					const j = Math.floor(Math.random() * (i + 1));
+					[thumbs[i], thumbs[j]] = [thumbs[j], thumbs[i]];
+				}
+				thumbs.splice(Number(gallery.dataset.pick)).forEach((t) => t.remove());
+				thumbs.forEach((t, i) => {
+					t.querySelector('img').src = t.dataset.thumb;
+					t.setAttribute('aria-label', labels[i]);
+					t.removeAttribute('aria-current');
+					t.parentElement.append(t);
+				});
+				thumbs[0].setAttribute('aria-current', 'true');
+				gallery.querySelector('[data-thumbs]').hidden = false;
+				const main = gallery.querySelector('[data-main]');
+				main.src = thumbs[0].dataset.slide;
+				main.alt = thumbs[0].dataset.alt;
+				main.hidden = false;
+			})();
+		</script>
 	)}
 </div>
 
