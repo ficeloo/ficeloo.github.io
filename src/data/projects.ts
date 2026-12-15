@@ -280,32 +280,83 @@ export const projects: ProjectData[] = [
 	{
 		slug: "ft-transcendence", // tiret (pas de « _ » dans une URL) ; l'ancienne adresse redirige ici (astro.config.mjs)
 		title: "Ft_Transcendence",
-		description: "A multiplayer web platform built around our custom game, Pixel Fight. Full-stack project exploring real-time networking and authentication.",
-		longDescription: `
-				<p>
-					<em>This project was created as part of the 42 curriculum by dbhujoo, ocgraf, nbacconn, ebenoist, and tcros.</em><br>
-					<br>
-					In it, we explore <span class="accent">real-time multiplayer web development</span>. ft_transcendence centers around a custom game, Pixel Fight, serving as a playground to implement a robust, full-stack architecture.<br>
-					<br>
-					It allowed our team to master the <strong class="accent">Nuxt 3</strong> framework (with SSR) for the frontend, while building a hardened, secure DevOps infrastructure.<br>
-				</p>
-				<p>
-					We’re incorporating industry-standard concepts to cover all stages of modern web and game platform development.
-				</p>`,
+		description: {
+			en: "A real-time multiplayer web platform built by a team of 5 around our own game, Pixel Fight. I was the Product Owner, and I made the game.",
+			fr: "Une plateforme web multijoueur en temps réel, construite à 5 autour de notre propre jeu, Pixel Fight. J'en étais le Product Owner, et j'ai fait le jeu.",
+		},
+		longDescription: {
+			en: `
+			<p>
+				<em>This project was created as part of the 42 curriculum by dbhujoo, ocgraf, nbacconn, ebenoist and tcros.</em><br>
+				<br>
+				ft_transcendence is the last project of the 42 common core: a complete web platform, with accounts, friends, chat and a real-time game. We built ours around a game of our own, <strong class="accent">Pixel Fight</strong>.<br>
+				<br>
+				I was the team's <strong class="accent">Product Owner</strong>: I set the product vision, prioritised the backlog, validated the features and was the contact for the evaluators. I also <span class="accent">made the game</span>: its rules, its game loop on the server and its rendering in the browser.<br>
+				<br>
+				Pixel Fight is a fast duel on a 15 × 15 grid. Each player starts in a corner, and each click paints a cell next to their territory. Wipe out your opponent, or own the most cells when the 20 seconds are up.<br>
+			</p>`,
+			fr: `
+			<p>
+				<em>Projet réalisé dans le cadre du cursus de 42 par dbhujoo, ocgraf, nbacconn, ebenoist et tcros.</em><br>
+				<br>
+				ft_transcendence est le dernier projet du tronc commun de 42 : une plateforme web complète, avec comptes, amis, chat et jeu en temps réel. Nous avons construit la nôtre autour d'un jeu bien à nous, <strong class="accent">Pixel Fight</strong>.<br>
+				<br>
+				J'étais le <strong class="accent">Product Owner</strong> de l'équipe : je portais la vision du produit, je priorisais le backlog, je validais les fonctionnalités et j'étais l'interlocuteur des correcteurs. J'ai aussi <span class="accent">fait le jeu</span> : ses règles, sa boucle de jeu côté serveur et son affichage dans le navigateur.<br>
+				<br>
+				Pixel Fight est un duel éclair sur une grille de 15 × 15. Chaque joueur part d'un coin, et chaque clic peint une case voisine de son territoire. On gagne en effaçant l'autre joueur, ou en possédant le plus de cases à la fin des 20 secondes.<br>
+			</p>`,
+		},
 		category: "Web",
 		tag: "Web  ·  TypeScript  ·  Full-stack",
 		year: "May 2026",
-		// TODO Théophile : pitch, rôle dans l'équipe, durée et textes des highlights à réécrire
-		pitch: "A real-time multiplayer web platform built around our own game, Pixel Fight.",
-		context: "42 · team of 5",
-		stack: ["Nuxt 3", "PostgreSQL", "Prisma", "Nginx"],
+		pitch: {
+			en: "A real-time multiplayer web platform built around our own game, Pixel Fight: I was the Product Owner, and I made the game.",
+			fr: "Une plateforme web multijoueur en temps réel, construite autour de notre propre jeu, Pixel Fight : j'en étais le Product Owner, et j'ai fait le jeu.",
+		},
+		context: { en: "42 · team of 5 · Product Owner", fr: "42 · équipe de 5 · Product Owner" },
+		duration: { en: "2 months", fr: "2 mois" },
+		stack: ["Nuxt 3", "TypeScript", "WebSockets", "PostgreSQL"],
 		highlights: [
-			{ label: "Real-time", title: "Multiplayer sessions", text: "Real-time multiplayer game sessions." },
-			{ label: "Social", title: "Friends, chat, presence", text: "A social layer with a friends system, chat and live presence tracking." },
-			{ label: "Auth", title: "User authentication", text: "User authentication and secure profile management." },
-			{ label: "Data", title: "PostgreSQL + Prisma", text: "Data persistence using a PostgreSQL database with Prisma ORM." },
-			{ label: "Security", title: "Hardened infrastructure", text: "Advanced security powered by Nginx, ModSecurity and HashiCorp Vault." },
-			{ label: "Ops", title: "Full monitoring stack", text: "Prometheus, Grafana, Alertmanager and dedicated exporters." },
+			{
+				label: { en: "Product", fr: "Produit" },
+				title: { en: "Product Owner of a team of 5", fr: "Product Owner d'une équipe de 5" },
+				text: {
+					en: "Product vision, backlog priorities and feature validation, with two meetings a week and a written report each time.",
+					fr: "Vision du produit, priorités du backlog et validation des fonctionnalités, avec deux réunions par semaine et un compte rendu écrit à chaque fois.",
+				},
+			},
+			{
+				label: { en: "Game design", fr: "Game design" },
+				title: { en: "A duel in 20 seconds", fr: "Un duel en 20 secondes" },
+				text: {
+					en: "Each click paints a random cell around your territory. Simple to get, tense right away, with a winner, a score and even draws.",
+					fr: "Chaque clic peint une case au hasard autour de son territoire. Simple à comprendre, tendu tout de suite, avec un gagnant, un score et même des égalités.",
+				},
+			},
+			{
+				label: { en: "Real-time", fr: "Temps réel" },
+				title: { en: "The server has the last word", fr: "Le serveur a le dernier mot" },
+				text: {
+					en: "The whole game runs on the server: the browsers send their clicks and only draw the cells they get back through WebSockets. Nobody can cheat from their own screen.",
+					fr: "Toute la partie tourne sur le serveur : les navigateurs envoient leurs clics et ne font que dessiner les cases reçues par WebSocket. Impossible de tricher depuis son écran.",
+				},
+			},
+			{
+				label: { en: "Matchmaking", fr: "Matchmaking" },
+				title: { en: "From the queue to the score", fr: "De la file d'attente au score" },
+				text: {
+					en: "Rooms go from waiting to a 10-second countdown, then the game and the final score. A player who leaves mid-game loses their whole territory.",
+					fr: "Les salles passent de l'attente à un compte à rebours de 10 secondes, puis à la partie et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
+				},
+			},
+			{
+				label: { en: "Team", fr: "Équipe" },
+				title: { en: "A full platform around it", fr: "Toute une plateforme autour" },
+				text: {
+					en: "My teammates built the rest: accounts, friends, chat, a Prisma + PostgreSQL database, a ModSecurity firewall with Vault, and Prometheus + Grafana monitoring.",
+					fr: "Mes coéquipiers ont construit le reste : comptes, amis, chat, base de données Prisma + PostgreSQL, pare-feu ModSecurity avec Vault, et supervision Prometheus + Grafana.",
+				},
+			},
 		],
 		planet: { seed: 5, signature: "station", rings: 3 },
 		image: ftHome,
