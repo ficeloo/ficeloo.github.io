@@ -76,6 +76,20 @@ export const SIGNATURES: Record<string, (c: CanvasRenderingContext2D, sz: number
 		box(-0.17 * sz, -1 * sz, 0.34 * sz, 0.34 * sz, color); // tête, du vert de la planète
 		leg(1, false); arm(1, false);
 	},
+	clock(c, sz, t, color) { // réveil d'Endgame (le thème « Count Down ») : la grande aiguille tourne à l'envers
+		c.fillStyle = rgba(C.muted); // les deux cloches et les pieds
+		for (const s of [-1, 1]) {
+			c.beginPath(); c.arc(s * 0.48 * sz, -0.62 * sz, 0.24 * sz, Math.PI, TAU); c.fill();
+			c.fillRect(s * 0.42 * sz - 0.06 * sz, 0.5 * sz, 0.12 * sz, 0.28 * sz);
+		}
+		c.beginPath(); c.arc(0, 0, 0.66 * sz, 0, TAU); c.fillStyle = rgba(color); c.fill(); // boîtier, de la couleur de la planète
+		c.beginPath(); c.arc(0, 0, 0.52 * sz, 0, TAU); c.fillStyle = rgba(C.text); c.fill(); // cadran
+		c.strokeStyle = rgba(C.deep, 0.9); c.lineCap = 'round';
+		const hand = (a: number, len: number, w: number) => { c.lineWidth = Math.max(1, sz * w); c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(a) * len, -Math.cos(a) * len); c.stroke(); };
+		const a = reduce ? -0.9 : -t * 1.6; // à rebours
+		hand(a / 12 + 2.2, 0.28 * sz, 0.1); // petite aiguille
+		hand(a, 0.42 * sz, 0.07); // grande aiguille
+	},
 	joystick(c, sz, t, color) { // joystick d'arcade (logo GetNextLan) : socle blanc, boule et bouton de la couleur du projet
 		c.fillStyle = rgba(C.text); c.beginPath(); c.roundRect(-0.85 * sz, 0.25 * sz, 1.7 * sz, 0.55 * sz, 0.12 * sz); c.fill();
 		c.fillStyle = rgba(mix(C.text, C.deep, 0.35)); c.fillRect(-0.8 * sz, 0.62 * sz, 1.6 * sz, 0.14 * sz); // flanc du socle
