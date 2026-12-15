@@ -239,15 +239,25 @@ export const projects: ProjectData[] = [
 	{
 		slug: "endgame",
 		title: "Endgame",
-		// TODO (Théophile) : relire / réécrire ce brouillon (tiré de la page itch.io).
-		description: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
-		longDescription: `
+		description: {
+			en: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
+			fr: "Un jeu de plateforme fait en moins de 96 heures avec trois amis pour la GMTK Game Jam 2026, notre premier jeu sous Godot.",
+		},
+		// Textes : ses brouillons (fr) + le dépôt de la jam (~/Projects/Jam/gmtk-2026 : historique git, dialogues, code) et la page itch.io
+		longDescription: {
+			en: `
 			<p>
 				<em>Made by Cyprien, Marion, Noé and Théophile during the GMTK Game Jam 2026.</em><br>
 				<br>
-				Endgame was created in <span class="accent">less than 96 hours</span>, and we were so involved that we finished it at the last moment after an all-nighter.<br>
+				Endgame was created in <span class="accent">less than 96 hours</span>, on the theme “Count Down”, and we were so involved that we finished it at the last moment.<br>
+				<br>
+				Here, the game presents itself as a friend, there to keep the player company while they play. Well, that's what it tries to make us believe, anyway...<br>
 				<br>
 				It has platformer mechanics, but above all we hope its <strong class="accent">theme and story</strong> will speak to those who play it until the end. We discovered <strong class="accent">Godot</strong> for this jam.<br>
+				<br>
+				It was my first game jam, and I loved it. In a way, I got to follow every step of making a game, in fast-forward: from narrative design to music composition, through the code. On my side, I mostly took care of the <strong class="accent">code</strong> and the design of some levels. I also set up small tools to help the team move faster.<br>
+				<br>
+				We were exhausted by the end of the jam. After a whole night of coding and finishing the levels, the voice acting and the music, we still had to figure out how to export the game to itch.io: we submitted it <span class="accent">3 minutes before the deadline</span>! I really thought we would have to throw away 4 days of work.<br>
 			</p>
 			<div>
 				Credits:
@@ -258,16 +268,93 @@ export const projects: ProjectData[] = [
 					<li>Coins by thepeeps191, clock pixel art by bontt.</li>
 				</ul>
 			</div>`,
+			fr: `
+			<p>
+				<em>Réalisé par Cyprien, Marion, Noé et Théophile pendant la GMTK Game Jam 2026.</em><br>
+				<br>
+				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a fini au dernier moment.<br>
+				<br>
+				Ici, le jeu se présente comme un ami, présent pour accompagner le joueur pendant sa partie. Enfin, c'est ce qu'il essaie de nous faire croire, en tout cas...<br>
+				<br>
+				Il reprend les mécaniques d'un jeu de plateforme, mais on espère surtout que son <strong class="accent">thème et son histoire</strong> parleront à ceux qui iront jusqu'au bout. On a découvert <strong class="accent">Godot</strong> pour cette jam.<br>
+				<br>
+				C'était ma première game jam, et j'ai adoré. J'ai pu, en quelque sorte, suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
+				<br>
+				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il faudrait jeter ces 4 jours de boulot.<br>
+			</p>
+			<div>
+				Crédits :
+				<ul style="padding-left: 1.2rem;">
+					<li>Musique de John, un ami de l'équipe.</li>
+					<li>Personnage jouable par toulhane (Red Guard).</li>
+					<li>Sol, créatures et nature par kenney.nl (Pico-8 Platformer).</li>
+					<li>Pièces par thepeeps191, horloge en pixel art par bontt.</li>
+				</ul>
+			</div>`,
+		},
 		category: "Game",
 		tag: "Game  ·  Godot  ·  Game Jam",
 		year: "July 2026",
-		// TODO Théophile : pitch, rôles dans l'équipe, durée, highlights, et l'objet emblématique en orbite (lune provisoire)
-		pitch: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, our first game with Godot.",
-		context: "GMTK Game Jam 2026 · team of 4",
-		duration: "96 hours",
+		pitch: {
+			en: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, on the theme “Count Down”, where the game itself talks to you.",
+			fr: "Un jeu de plateforme fait en moins de 96 heures pour la GMTK Game Jam 2026, sur le thème « Count Down », où le jeu lui-même vous parle.",
+		},
+		context: { en: "GMTK Game Jam 2026 · team of 4 · code and level design", fr: "GMTK Game Jam 2026 · équipe de 4 · code et level design" },
+		duration: { en: "96 hours", fr: "96 heures" },
 		playtime: { en: "15 to 35 minutes", fr: "15 à 35 minutes" },
-		stack: ["Godot"],
-		planet: { seed: 23, signature: "moon" },
+		stack: ["Godot", "GDScript"],
+		// Vérifiés dans le code et l'historique du dépôt de la jam (la fin du jeu reste un teasing : un fichier FINAL_GOODBYE.txt sur le bureau, puis un plantage voulu)
+		highlights: [
+			{
+				label: { en: "Story", fr: "Narration" },
+				title: { en: "The game is the narrator", fr: "Le jeu est le narrateur" },
+				text: {
+					en: "The game talks to you in every level, with recorded voice lines and subtitles. A helpful guide at first... until you wonder why it cares so much about your time.",
+					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse autant.",
+				},
+			},
+			{
+				label: { en: "Theme", fr: "Thème" },
+				title: { en: "A countdown over the whole game", fr: "Un compte à rebours sur tout le jeu" },
+				text: {
+					en: "The countdown never resets between levels: clocks and defeated enemies give you time back. The save keeps both your level and the time left.",
+					fr: "Le compte à rebours ne repart jamais à zéro d'un niveau à l'autre : les horloges et les ennemis vaincus vous redonnent du temps. La sauvegarde garde le niveau et le temps restant.",
+				},
+			},
+			{
+				label: { en: "Level design", fr: "Level design" },
+				title: { en: "The fun corridor", fr: "Le couloir du fun" },
+				text: {
+					en: "One of my levels: an endless corridor where the flag always stays a few tiles ahead, clocks rain down, and the narrator praises you for standing still.",
+					fr: "Un de mes niveaux : un couloir sans fin où le drapeau garde toujours quelques cases d'avance, les horloges pleuvent et le narrateur vous félicite de ne plus bouger.",
+				},
+			},
+			{
+				label: { en: "Genres", fr: "Genres" },
+				title: { en: "The game changes genre", fr: "Le jeu change de genre" },
+				text: {
+					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one, where the character “wasn't meant to be played like that”, and a clicker.",
+					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D, où le personnage « n'était pas fait pour être joué comme ça », et un clicker.",
+				},
+			},
+			{
+				label: { en: "Code", fr: "Code" },
+				title: { en: "A base for 4 developers", fr: "Une base pour 4 développeurs" },
+				text: {
+					en: "On day one, I set up the global signals, the level queue and the reusable pieces (flag, dialogue zones, collectibles), so everyone could build their levels in parallel.",
+					fr: "Dès le premier jour, j'ai posé les signaux globaux, l'enchaînement des niveaux et les briques réutilisables (drapeau, zones de dialogue, objets à ramasser), pour que chacun puisse construire ses niveaux en parallèle.",
+				},
+			},
+			{
+				label: { en: "Ending", fr: "Fin" },
+				title: { en: "And if the countdown reaches zero?", fr: "Et si le compte à rebours arrive à zéro ?" },
+				text: {
+					en: "The game has planned something for that moment, and not only on screen. Play the downloadable version to find out...",
+					fr: "Le jeu a prévu quelque chose pour ce moment-là, et pas seulement à l'écran. Jouez à la version téléchargeable pour le découvrir...",
+				},
+			},
+		],
+		planet: { seed: 23, signature: "clock" },
 		image: egCover,
 		alt: {
 			en: "The hero of Endgame, sword in hand, under three clocks and the countdown",
