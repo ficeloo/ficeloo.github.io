@@ -61,23 +61,6 @@
 	will-change: transform, opacity;
 }
 
-.caption {
-	position: absolute;
-	left: 50%;
-	bottom: 0.3rem;
-	transform: translateX(-50%);
-	white-space: nowrap;
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-label);
-}
-
-.count {
-	color: var(--color-text-dim);
-}
-
 @media (max-width: 640px) {
 	.sat {
 		font-size: 0.75rem;

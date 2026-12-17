@@ -104,7 +104,6 @@ export const en = {
 
 	// Page projet
 	'project.file': 'Project file',
-	'project.logged': 'Logged',
 	'project.overview': 'Overview',
 	'project.highlights': 'Highlights',
 	'project.history': 'Build log',
@@ -112,10 +111,7 @@ export const en = {
 	'project.bodies': 'bodies',
 	'project.here': 'You are here',
 	'project.stackAria': 'Tech stack: {list}',
-	'project.stackOrbit': 'Stack in orbit',
 	'project.skillsAria': 'Skills: {list}',
-	'project.skillsOrbit': 'Skills in orbit',
-	'project.satellites': '{n} satellites',
 	'lightbox.hint': 'Click an image to enlarge · ← → to browse',
 	'lightbox.hintTouch': 'Tap an image to enlarge',
 	'lightbox.enlarge': 'Enlarge: {alt}',

@@ -35,7 +35,6 @@ const t = useTranslations(getLang(Astro.currentLocale));
 	<ul class={styles.sats} aria-hidden="true">
 		{stack.map((tech) => <li class={styles.sat} data-sat>{tech}</li>)}
 	</ul>
-	<span class={styles.caption}>{t(project.event ? 'project.skillsOrbit' : 'project.stackOrbit')} · <span class={styles.count}>{t('project.satellites', { n: stack.length })}</span></span>
 </div>
 
 <script>
