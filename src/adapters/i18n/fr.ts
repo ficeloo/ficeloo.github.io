@@ -100,7 +100,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'about.title': 'À propos de <span class="accent">moi</span>',
 	'about.body': `
 		<p>Je m'appelle <span class="accent">Théophile</span>, je suis étudiant à 42 Paris et passionné de game design et de développement de jeux vidéo.</p>
-		<p>Pour moi, le jeu vidéo est la forme la plus pure de l'expression artistique : il invite ses joueurs à ressentir les méandres de la complexité humaine. Je veux créer des mondes que chacun peut remplir de ses rêves.</p>
+		<p>Pour moi, le jeu vidéo est <span class="accent">la forme la plus pure de l'expression artistique</span> : il invite ses joueurs à ressentir les méandres de la complexité humaine. Je veux créer <span class="accent">des mondes que chacun peut remplir de ses rêves</span>.</p>
 		<p>Je fais des jeux en <span class="accent">Rust</span> avec <span class="accent">Bevy</span>, et j'aborde la programmation graphique avec <span class="accent">Vulkan</span>.</p>
 		<p>Je cherche un <span class="accent">premier stage ou une alternance</span> dans le monde du jeu vidéo, <span class="accent">disponible dès maintenant</span>.</p>`,
 	'about.moon': 'lune',

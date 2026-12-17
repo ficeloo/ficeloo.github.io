@@ -99,7 +99,7 @@ export const en = {
 	'about.title': 'About <span class="accent">me</span>',
 	'about.body': `
 		<p>I'm <span class="accent">Théophile</span>, a student at 42 Paris, passionate about game design and game development.</p>
-		<p>To me, video games are the purest form of artistic expression: they invite players to feel the twists and turns of human complexity. I want to create worlds people can fill with their dreams.</p>
+		<p>To me, video games are <span class="accent">the purest form of artistic expression</span>: they invite players to feel the twists and turns of human complexity. I want to create <span class="accent">worlds people can fill with their dreams</span>.</p>
 		<p>I build games in <span class="accent">Rust</span> with <span class="accent">Bevy</span>, and dig into graphics programming with <span class="accent">Vulkan</span>.</p>
 		<p>I'm looking for a <span class="accent">first internship or work-study position</span> in game development — <span class="accent">available now</span>.</p>`,
 	'about.moon': 'moon',
