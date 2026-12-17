@@ -13,9 +13,12 @@ const GROUPS = 6;
 
 <script>
 	import { softwareRendering } from '../scripts/render-mode';
+	import { afterLoad } from '../scripts/after-load';
 
+	// Après le chargement (le ciel est un décor), et une couche d'étoiles par image : préparer toutes
+	// les couches d'un coup bloquait le téléphone un quart de seconde à l'arrivée.
 	const sky = document.querySelector<HTMLElement>('[data-home-sky]');
-	if (sky) {
+	if (sky) afterLoad(() => {
 		const soft = softwareRendering();
 		if (soft) sky.setAttribute('data-soft', '');
 		const canvases = [...sky.querySelectorAll('canvas')];
@@ -35,25 +38,34 @@ const GROUPS = 6;
 			if (w === drawnW) return; // téléphone : la barre d'adresse ne change que la hauteur, rien à refaire
 			drawnW = w;
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
-			const ctxs = groups.map((c) => {
-				c.width = Math.round(w * dpr);
-				c.height = Math.round(h * dpr);
-				return c.getContext('2d')!;
-			});
 			// Même tirage à chaque fois (graine fixe), densité proche de celle de la star map.
 			let s = 7;
 			const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
 			const n = Math.min(220, Math.max(90, Math.round((w * h) / 8000)));
+			type Star = { x: number; y: number; size: number; fill: string };
+			const layers: Star[][] = groups.map(() => []);
 			for (let i = 0; i < n; i++) {
 				const q = r();
 				const size = (r() < 0.85 ? 1 : 2) * dpr;
 				const c = q < 0.05 ? tint.accent : q < 0.16 ? tint.secondary : tint.text;
-				const ctx = ctxs[i % ctxs.length];
-				ctx.fillStyle = `rgba(${c}, ${(0.2 + r() * 0.6).toFixed(2)})`;
+				const fill = `rgba(${c}, ${(0.2 + r() * 0.6).toFixed(2)})`;
 				// Calée sur un pixel entier : une étoile à cheval sur deux pixels paraît terne.
-				ctx.fillRect(Math.round(r() * w * dpr), Math.round(r() * h * dpr), size, size);
+				layers[i % layers.length].push({ x: Math.round(r() * w * dpr), y: Math.round(r() * h * dpr), size, fill });
 			}
+			const paint = (k: number) => {
+				if (k >= groups.length || w !== drawnW) return; // fini, ou un nouveau tracé a pris le relais
+				const c = groups[k];
+				c.width = Math.round(w * dpr);
+				c.height = Math.round(h * dpr);
+				const ctx = c.getContext('2d')!;
+				for (const st of layers[k]) {
+					ctx.fillStyle = st.fill;
+					ctx.fillRect(st.x, st.y, st.size, st.size);
+				}
+				requestAnimationFrame(() => paint(k + 1));
+			};
+			paint(0);
 		};
 		new ResizeObserver(draw).observe(sky);
-	}
+	});
 </script>
