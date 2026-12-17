@@ -1,8 +1,9 @@
-/* Drapeau du sélecteur de langue : à la hauteur du texte, liseré discret pour se détacher du fond. */
+/* Drapeau du sélecteur de langue : à la hauteur du texte, liseré discret pour se détacher du fond.
+   Même taille pour toutes les langues (3:2) : le drapeau britannique (2:1) est recadré au centre. */
 .flag {
 	display: block;
 	height: 0.95em;
-	width: auto;
+	width: 1.425em;
 	flex: none;
 	outline: 1px solid rgba(var(--rgb-text), 0.25);
 }
