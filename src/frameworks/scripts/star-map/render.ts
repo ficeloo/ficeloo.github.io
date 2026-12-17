@@ -30,7 +30,7 @@ type Deps = {
 export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text, white, pastels }: Deps) {
 	const { svg, pathsG, sysPath, legPath, sysTPath, legTPath, groupEls, nodeEls, dustEls, labelEm } = els;
 	const { probeEl, pulseEl, arrivalEl, arrTitle, arrNum, arrName, arrCount } = els;
-	const sysName = (c: string) => text.system.replace('{name}', c);
+	const sysName = (c: string) => text.system.replace('{name}', text.names[c] ?? c);
 	const nodePos: Pt[] = []; // position écran des nœuds au dernier rendu (ordre de la carte)
 	// Tracé SVG d'une suite de points ; point du trajet entre le projet q et le suivant.
 	const D = (arr: Pt[]) => (arr.length ? 'M' + arr.map((s) => f1(s.x) + ' ' + f1(s.y)).join(' L') + ' ' : '');

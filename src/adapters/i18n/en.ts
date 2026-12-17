@@ -61,6 +61,11 @@ export const en = {
 	'map.viewAll': 'View all',
 	'map.systems': 'Systems',
 	'map.system': '{name} system',
+	// Nom affiché de chaque système (la catégorie de projects.ts reste la clé) : voir systemName()
+	'system.Graphics': 'Graphics',
+	'system.Game': 'Game',
+	'system.Web': 'Web',
+	'system.IRL': 'IRL',
 	'map.selected': 'Selected',
 	'map.entering': 'Entering system',
 	'map.project': '{n} project',

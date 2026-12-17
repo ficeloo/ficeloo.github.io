@@ -18,4 +18,4 @@ export type Raw = {
 export type Proj = Raw & { i: number; num: string };
 
 /** Textes de l'interface, traduits au build (StarMap.astro) : {name} et {n} y sont remplacés. */
-export type Text = { entering: string; system: string; selected: string; project: string; projects: string; targeting: string; lock: string };
+export type Text = { entering: string; system: string; selected: string; project: string; projects: string; targeting: string; lock: string; names: Record<string, string> };

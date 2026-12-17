@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { systemStyle } from '../../adapters/system-colors';
 import { getProjects, getEvents } from '../../adapters/catalog';
-import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
 import Highlights from '../components/project/Highlights.astro';
 import PhotoFrame from '../components/event/PhotoFrame.astro';
 import EventSpec from '../components/event/EventSpec.astro';
@@ -33,7 +33,7 @@ const sysStyle = systemStyle(project.category);
 <Layout title={t('meta.event.title', { title: event.title, project: project.title })} description={event.description} image={event.cover.image} crumb={t('crumb.event', { project: project.title, title: event.title })} back={projectPath}>
 	<main class={page.page} style={sysStyle}>
 		<div class={page.topline}>
-			<span>{t('event.file')} · <span class={page.system}>{t('map.system', { name: project.category })}</span></span>
+			<span>{t('event.file')} · <span class={page.system}>{t('map.system', { name: systemName(lang, project.category) })}</span></span>
 		</div>
 
 		<header class={page.head}>
