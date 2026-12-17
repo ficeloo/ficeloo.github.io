@@ -239,15 +239,25 @@ export const projects: ProjectData[] = [
 	{
 		slug: "endgame",
 		title: "Endgame",
-		// TODO (Théophile) : relire / réécrire ce brouillon (tiré de la page itch.io).
-		description: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
-		longDescription: `
+		description: {
+			en: "A platformer made in less than 96 hours with three friends for the GMTK Game Jam 2026, our first game with Godot.",
+			fr: "Un jeu de plateforme fait en moins de 96 heures avec trois amis pour la GMTK Game Jam 2026, notre premier jeu sous Godot.",
+		},
+		// Textes : ses brouillons (fr) + le dépôt de la jam (~/Projects/Jam/gmtk-2026 : historique git, dialogues, code) et la page itch.io
+		longDescription: {
+			en: `
 			<p>
 				<em>Made by Cyprien, Marion, Noé and Théophile during the GMTK Game Jam 2026.</em><br>
 				<br>
-				Endgame was created in <span class="accent">less than 96 hours</span>, and we were so involved that we finished it at the last moment after an all-nighter.<br>
+				Endgame was created in <span class="accent">less than 96 hours</span>, on the theme “Count Down”, and we were so involved that we finished it at the last moment.<br>
+				<br>
+				Here, the game presents itself as a friend, there to keep the player company while they play. Well, that's what it tries to make us believe, anyway...<br>
 				<br>
 				It has platformer mechanics, but above all we hope its <strong class="accent">theme and story</strong> will speak to those who play it until the end. We discovered <strong class="accent">Godot</strong> for this jam.<br>
+				<br>
+				It was my first game jam, and I loved it. In a way, I got to follow every step of making a game, in fast-forward: from narrative design to music composition, through the code. On my side, I mostly took care of the <strong class="accent">code</strong> and the design of some levels. I also set up small tools to help the team move faster.<br>
+				<br>
+				We were exhausted by the end of the jam. After a whole night of coding and finishing the levels, the voice acting and the music, we still had to figure out how to export the game to itch.io: we submitted it <span class="accent">3 minutes before the deadline</span>! I really thought we would have to throw away 4 days of work.<br>
 			</p>
 			<div>
 				Credits:
@@ -258,16 +268,93 @@ export const projects: ProjectData[] = [
 					<li>Coins by thepeeps191, clock pixel art by bontt.</li>
 				</ul>
 			</div>`,
+			fr: `
+			<p>
+				<em>Réalisé par Cyprien, Marion, Noé et Théophile pendant la GMTK Game Jam 2026.</em><br>
+				<br>
+				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a fini au dernier moment.<br>
+				<br>
+				Ici, le jeu se présente comme un ami, présent pour accompagner le joueur pendant sa partie. Enfin, c'est ce qu'il essaie de nous faire croire, en tout cas...<br>
+				<br>
+				Il reprend les mécaniques d'un jeu de plateforme, mais on espère surtout que son <strong class="accent">thème et son histoire</strong> parleront à ceux qui iront jusqu'au bout. On a découvert <strong class="accent">Godot</strong> pour cette jam.<br>
+				<br>
+				C'était ma première game jam, et j'ai adoré. J'ai pu, en quelque sorte, suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
+				<br>
+				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il faudrait jeter ces 4 jours de boulot.<br>
+			</p>
+			<div>
+				Crédits :
+				<ul style="padding-left: 1.2rem;">
+					<li>Musique de John, un ami de l'équipe.</li>
+					<li>Personnage jouable par toulhane (Red Guard).</li>
+					<li>Sol, créatures et nature par kenney.nl (Pico-8 Platformer).</li>
+					<li>Pièces par thepeeps191, horloge en pixel art par bontt.</li>
+				</ul>
+			</div>`,
+		},
 		category: "Game",
 		tag: "Game  ·  Godot  ·  Game Jam",
 		year: "July 2026",
-		// TODO Théophile : pitch, rôles dans l'équipe, durée, highlights, et l'objet emblématique en orbite (lune provisoire)
-		pitch: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, our first game with Godot.",
-		context: "GMTK Game Jam 2026 · team of 4",
-		duration: "96 hours",
+		pitch: {
+			en: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, on the theme “Count Down”, where the game itself talks to you.",
+			fr: "Un jeu de plateforme fait en moins de 96 heures pour la GMTK Game Jam 2026, sur le thème « Count Down », où le jeu lui-même vous parle.",
+		},
+		context: { en: "GMTK Game Jam 2026 · team of 4 · code and level design", fr: "GMTK Game Jam 2026 · équipe de 4 · code et level design" },
+		duration: { en: "96 hours", fr: "96 heures" },
 		playtime: { en: "15 to 35 minutes", fr: "15 à 35 minutes" },
-		stack: ["Godot"],
-		planet: { seed: 23, signature: "moon" },
+		stack: ["Godot", "GDScript"],
+		// Vérifiés dans le code et l'historique du dépôt de la jam (la fin du jeu reste un teasing : un fichier FINAL_GOODBYE.txt sur le bureau, puis un plantage voulu)
+		highlights: [
+			{
+				label: { en: "Story", fr: "Narration" },
+				title: { en: "The game is the narrator", fr: "Le jeu est le narrateur" },
+				text: {
+					en: "The game talks to you in every level, with recorded voice lines and subtitles. A helpful guide at first... until you wonder why it cares so much about your time.",
+					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse autant.",
+				},
+			},
+			{
+				label: { en: "Theme", fr: "Thème" },
+				title: { en: "A countdown over the whole game", fr: "Un compte à rebours sur tout le jeu" },
+				text: {
+					en: "The countdown never resets between levels: clocks and defeated enemies give you time back. The save keeps both your level and the time left.",
+					fr: "Le compte à rebours ne repart jamais à zéro d'un niveau à l'autre : les horloges et les ennemis vaincus vous redonnent du temps. La sauvegarde garde le niveau et le temps restant.",
+				},
+			},
+			{
+				label: { en: "Level design", fr: "Level design" },
+				title: { en: "The fun corridor", fr: "Le couloir du fun" },
+				text: {
+					en: "One of my levels: an endless corridor where the flag always stays a few tiles ahead, clocks rain down, and the narrator praises you for standing still.",
+					fr: "Un de mes niveaux : un couloir sans fin où le drapeau garde toujours quelques cases d'avance, les horloges pleuvent et le narrateur vous félicite de ne plus bouger.",
+				},
+			},
+			{
+				label: { en: "Genres", fr: "Genres" },
+				title: { en: "The game changes genre", fr: "Le jeu change de genre" },
+				text: {
+					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one, where the character “wasn't meant to be played like that”, and a clicker.",
+					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D, où le personnage « n'était pas fait pour être joué comme ça », et un clicker.",
+				},
+			},
+			{
+				label: { en: "Code", fr: "Code" },
+				title: { en: "A base for 4 developers", fr: "Une base pour 4 développeurs" },
+				text: {
+					en: "On day one, I set up the global signals, the level queue and the reusable pieces (flag, dialogue zones, collectibles), so everyone could build their levels in parallel.",
+					fr: "Dès le premier jour, j'ai posé les signaux globaux, l'enchaînement des niveaux et les briques réutilisables (drapeau, zones de dialogue, objets à ramasser), pour que chacun puisse construire ses niveaux en parallèle.",
+				},
+			},
+			{
+				label: { en: "Ending", fr: "Fin" },
+				title: { en: "And if the countdown reaches zero?", fr: "Et si le compte à rebours arrive à zéro ?" },
+				text: {
+					en: "The game has planned something for that moment, and not only on screen. Play the downloadable version to find out...",
+					fr: "Le jeu a prévu quelque chose pour ce moment-là, et pas seulement à l'écran. Jouez à la version téléchargeable pour le découvrir...",
+				},
+			},
+		],
+		planet: { seed: 23, signature: "clock" },
 		image: egCover,
 		alt: {
 			en: "The hero of Endgame, sword in hand, under three clocks and the countdown",
@@ -280,32 +367,83 @@ export const projects: ProjectData[] = [
 	{
 		slug: "ft-transcendence", // tiret (pas de « _ » dans une URL) ; l'ancienne adresse redirige ici (astro.config.mjs)
 		title: "Ft_Transcendence",
-		description: "A multiplayer web platform built around our custom game, Pixel Fight. Full-stack project exploring real-time networking and authentication.",
-		longDescription: `
-				<p>
-					<em>This project was created as part of the 42 curriculum by dbhujoo, ocgraf, nbacconn, ebenoist, and tcros.</em><br>
-					<br>
-					In it, we explore <span class="accent">real-time multiplayer web development</span>. ft_transcendence centers around a custom game, Pixel Fight, serving as a playground to implement a robust, full-stack architecture.<br>
-					<br>
-					It allowed our team to master the <strong class="accent">Nuxt 3</strong> framework (with SSR) for the frontend, while building a hardened, secure DevOps infrastructure.<br>
-				</p>
-				<p>
-					We’re incorporating industry-standard concepts to cover all stages of modern web and game platform development.
-				</p>`,
+		description: {
+			en: "A real-time multiplayer web platform built by a team of 5 around our own game, Pixel Fight. I was the Product Owner, and I made the game.",
+			fr: "Une plateforme web multijoueur en temps réel, construite à 5 autour de notre propre jeu, Pixel Fight. J'en étais le Product Owner, et j'ai fait le jeu.",
+		},
+		longDescription: {
+			en: `
+			<p>
+				<em>This project was created as part of the 42 curriculum by dbhujoo, ocgraf, nbacconn, ebenoist and tcros.</em><br>
+				<br>
+				ft_transcendence is the last project of the 42 common core: a complete web platform, with accounts, friends, chat and a real-time game. We built ours around a game of our own, <strong class="accent">Pixel Fight</strong>.<br>
+				<br>
+				I was the team's <strong class="accent">Product Owner</strong>: I set the product vision, prioritised the backlog, validated the features and was the contact for the evaluators. I also <span class="accent">made the game</span>: its rules, its game loop on the server and its rendering in the browser.<br>
+				<br>
+				Pixel Fight is a fast duel on a 15 × 15 grid. Each player starts in a corner, and each click paints a cell next to their territory. Wipe out your opponent, or own the most cells when the 20 seconds are up.<br>
+			</p>`,
+			fr: `
+			<p>
+				<em>Projet réalisé dans le cadre du cursus de 42 par dbhujoo, ocgraf, nbacconn, ebenoist et tcros.</em><br>
+				<br>
+				ft_transcendence est le dernier projet du tronc commun de 42 : une plateforme web complète, avec comptes, amis, chat et jeu en temps réel. Nous avons construit la nôtre autour d'un jeu bien à nous, <strong class="accent">Pixel Fight</strong>.<br>
+				<br>
+				J'étais le <strong class="accent">Product Owner</strong> de l'équipe : je portais la vision du produit, je priorisais le backlog, je validais les fonctionnalités et j'étais l'interlocuteur des correcteurs. J'ai aussi <span class="accent">fait le jeu</span> : ses règles, sa boucle de jeu côté serveur et son affichage dans le navigateur.<br>
+				<br>
+				Pixel Fight est un duel éclair sur une grille de 15 × 15. Chaque joueur part d'un coin, et chaque clic peint une case voisine de son territoire. On gagne en effaçant l'autre joueur, ou en possédant le plus de cases à la fin des 20 secondes.<br>
+			</p>`,
+		},
 		category: "Web",
 		tag: "Web  ·  TypeScript  ·  Full-stack",
 		year: "May 2026",
-		// TODO Théophile : pitch, rôle dans l'équipe, durée et textes des highlights à réécrire
-		pitch: "A real-time multiplayer web platform built around our own game, Pixel Fight.",
-		context: "42 · team of 5",
-		stack: ["Nuxt 3", "PostgreSQL", "Prisma", "Nginx"],
+		pitch: {
+			en: "A real-time multiplayer web platform built around our own game, Pixel Fight: I was the Product Owner, and I made the game.",
+			fr: "Une plateforme web multijoueur en temps réel, construite autour de notre propre jeu, Pixel Fight : j'en étais le Product Owner, et j'ai fait le jeu.",
+		},
+		context: { en: "42 · team of 5 · Product Owner", fr: "42 · équipe de 5 · Product Owner" },
+		duration: { en: "2 months", fr: "2 mois" },
+		stack: ["Nuxt 3", "TypeScript", "WebSockets", "PostgreSQL"],
 		highlights: [
-			{ label: "Real-time", title: "Multiplayer sessions", text: "Real-time multiplayer game sessions." },
-			{ label: "Social", title: "Friends, chat, presence", text: "A social layer with a friends system, chat and live presence tracking." },
-			{ label: "Auth", title: "User authentication", text: "User authentication and secure profile management." },
-			{ label: "Data", title: "PostgreSQL + Prisma", text: "Data persistence using a PostgreSQL database with Prisma ORM." },
-			{ label: "Security", title: "Hardened infrastructure", text: "Advanced security powered by Nginx, ModSecurity and HashiCorp Vault." },
-			{ label: "Ops", title: "Full monitoring stack", text: "Prometheus, Grafana, Alertmanager and dedicated exporters." },
+			{
+				label: { en: "Product", fr: "Produit" },
+				title: { en: "Product Owner of a team of 5", fr: "Product Owner d'une équipe de 5" },
+				text: {
+					en: "Product vision, backlog priorities and feature validation, with two meetings a week and a written report each time.",
+					fr: "Vision du produit, priorités du backlog et validation des fonctionnalités, avec deux réunions par semaine et un compte rendu écrit à chaque fois.",
+				},
+			},
+			{
+				label: { en: "Game design", fr: "Game design" },
+				title: { en: "A duel in 20 seconds", fr: "Un duel en 20 secondes" },
+				text: {
+					en: "Each click paints a random cell around your territory. Simple to get, tense right away, with a winner, a score and even draws.",
+					fr: "Chaque clic peint une case au hasard autour de son territoire. Simple à comprendre, tendu tout de suite, avec un gagnant, un score et même des égalités.",
+				},
+			},
+			{
+				label: { en: "Real-time", fr: "Temps réel" },
+				title: { en: "The server has the last word", fr: "Le serveur a le dernier mot" },
+				text: {
+					en: "The whole game runs on the server: the browsers send their clicks and only draw the cells they get back through WebSockets. Nobody can cheat from their own screen.",
+					fr: "Toute la partie tourne sur le serveur : les navigateurs envoient leurs clics et ne font que dessiner les cases reçues par WebSocket. Impossible de tricher depuis son écran.",
+				},
+			},
+			{
+				label: { en: "Matchmaking", fr: "Matchmaking" },
+				title: { en: "From the queue to the score", fr: "De la file d'attente au score" },
+				text: {
+					en: "Rooms go from waiting to a 10-second countdown, then the game and the final score. A player who leaves mid-game loses their whole territory.",
+					fr: "Les salles passent de l'attente à un compte à rebours de 10 secondes, puis à la partie et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
+				},
+			},
+			{
+				label: { en: "Team", fr: "Équipe" },
+				title: { en: "A full platform around it", fr: "Toute une plateforme autour" },
+				text: {
+					en: "My teammates built the rest: accounts, friends, chat, a Prisma + PostgreSQL database, a ModSecurity firewall with Vault, and Prometheus + Grafana monitoring.",
+					fr: "Mes coéquipiers ont construit le reste : comptes, amis, chat, base de données Prisma + PostgreSQL, pare-feu ModSecurity avec Vault, et supervision Prometheus + Grafana.",
+				},
+			},
 		],
 		planet: { seed: 5, signature: "station", rings: 3 },
 		image: ftHome,
@@ -316,22 +454,43 @@ export const projects: ProjectData[] = [
 	{
 		slug: "portfolio",
 		title: "ficelo.dev",
-		// TODO (Théophile) : texte à écrire (garder la phrase de transparence sur la refonte).
-		description: "[PLACEHOLDER] This portfolio: a scroll-driven star map built with Astro.",
-		longDescription: `
+		description: {
+			en: "Here's my portfolio: a map of space to explore! I hope you'll enjoy uncovering its secrets...",
+			fr: "Voici mon portfolio : une carte de l'espace à explorer ! J'espère que vous aimerez découvrir ses secrets...",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] The site you are browsing: projects laid out as a space map you travel through by scrolling, built with Astro. Full write-up coming soon.<br>
+				A little meta moment here: you are browsing the project page of the portfolio itself!<br>
 				<br>
-				<em>I built the first version on my own. The 2026 redesign was developed with an AI coding assistant (Claude Code), from my design and direction.</em><br>
+				I decided to create my portfolio towards the end of my common core at 42. I wanted to start a <strong class="accent">career in video games</strong>, and having my own site to gather all my projects in one place was ideal!<br>
+				<br>
+				I started by following tutorials online, learning <strong class="accent">Astro</strong>, HTML and CSS, and developing my own style: the choice of typeface, colours, visual direction. Overall, the site had to convey my vision and make people dream: <strong class="accent">space</strong> came naturally as the main theme.<br>
+				<br>
+				As the months went by, I learned solid <strong class="accent">basics in web design</strong>, but I wasn't satisfied. I was juggling my projects, school and my personal life, and front-end work was really wearing me out: it didn't make me want to keep working on the site at all.<br>
+				<br>
+				So I decided to use <strong class="accent">Claude Code</strong> to help me develop the portfolio. It wrote the code, and I kept <strong class="accent">the design, the direction and every decision</strong>. It was really interesting to see how an AI agent could work, and a bit scary too: I was shocked by how much it could do.
 			</p>`,
+			fr: `
+			<p>
+				Petite mise en abyme ici : vous êtes en train de parcourir la page projet du portfolio lui-même !<br>
+				<br>
+				J'ai décidé de créer mon portfolio vers la fin de mon tronc commun à l'école 42. Je voulais commencer une <strong class="accent">carrière dans le jeu vidéo</strong>, et avoir mon propre site pour centraliser tous mes projets, c'était l'idéal !<br>
+				<br>
+				J'ai commencé par suivre des tutos sur internet, apprendre <strong class="accent">Astro</strong>, le HTML et le CSS, et développer mon propre style : le choix de la typo, des couleurs, de l'orientation visuelle. Globalement, le site devait transmettre ma vision et faire rêver : c'est tout naturellement que j'ai choisi <strong class="accent">l'espace</strong> comme thème principal.<br>
+				<br>
+				Au fur et à mesure des mois, j'ai appris de bonnes <strong class="accent">bases en web design</strong>, mais je n'étais pas satisfait. Je devais jongler entre mes projets, les cours et ma vie perso, et le front m'épuisait vraiment : ça ne me donnait pas du tout envie de continuer le site.<br>
+				<br>
+				J'ai alors pris la décision d'utiliser <strong class="accent">Claude Code</strong> pour m'aider à développer le portfolio. Lui écrivait le code, et moi je gardais <strong class="accent">le design, la direction et chaque décision</strong>. C'était très intéressant de voir comment un agent IA pouvait travailler, et un peu flippant aussi : j'ai été choqué de l'étendue de ses capacités.
+			</p>`,
+		},
 		category: "Web",
 		tag: "Web  ·  Astro  ·  TypeScript",
 		year: "May 2026",
-		// TODO Théophile : durée, highlights
 		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
+		duration: { en: "Since May 2026, alongside my studies", fr: "Depuis mai 2026, en parallèle de mes études" },
 		stack: ["Astro", "TypeScript"],
-		// TODO (Théophile) : textes de la frise à écrire à ta voix (une ou deux phrases par étape).
 		history: [
 			{
 				title: "On my own",
@@ -340,31 +499,46 @@ export const projects: ProjectData[] = [
 					{
 						date: "11 May 2026",
 						title: "Under construction",
-						text: "<p>[PLACEHOLDER] A header, a colour, two fonts and one line of text: the first page of the site.</p>",
+						text: {
+							en: "<p>A header, a colour, two fonts and one line of text: the first page of the site.</p><p><em>Before that, there were several days of research and thinking about how to show off my famous projects.</em></p>",
+							fr: "<p>Un en-tête, une couleur, deux polices et une ligne de texte : la première page du site.</p><p><em>Avant cela, il y a eu plusieurs jours de recherches et de réflexions sur la manière d'exposer mes fameux projets.</em></p>",
+						},
 						photo: { image: pfConstruction, alt: "The first page of the site: a header and the words « Site en construction »" },
 					},
 					{
 						date: "20 May 2026",
 						title: "A first Work section",
-						text: "<p>[PLACEHOLDER] One big image per project, left then right, with placeholders to find the layout.</p>",
+						text: {
+							en: "<p>One big image per project, left then right, with placeholders to find the layout.</p><p><em>There we go, the site is starting to look a bit like a portfolio... even if you can tell I have zero appetite for web design haha</em></p>",
+							fr: "<p>Une grande image par projet, à gauche puis à droite, avec des images provisoires pour trouver la mise en page.</p><p><em>Ça y est, le site commence un peu à ressembler à un portfolio... même si on voit que je n'ai aucune appétence pour le web design haha</em></p>",
+						},
 						photo: { image: pfFirstWork, alt: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right" },
 					},
 					{
 						date: "26 May 2026",
 						title: "The Hero takes shape",
-						text: "<p>[PLACEHOLDER] Who I am, what I am learning and what I am looking for, on one screen.</p>",
+						text: {
+							en: "<p>Who I am, what I am learning and what I am looking for, on one screen: an almost perfect Hero!</p><p><em>I have to admit I was super proud of this Hero, I'd put quite a lot of effort into a home page that makes you want to stay, and I was really happy with the result!</em></p>",
+							fr: "<p>Qui je suis, ce que j'apprends et ce que je cherche, sur un seul écran : un Hero presque parfait !</p><p><em>J'avoue que j'étais super fier du Hero, j'avais mis pas mal d'efforts dedans pour avoir une page d'accueil qui donne envie, et j'étais très content du résultat !</em></p>",
+						},
 						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
 					},
 					{
 						date: "8 Jun 2026",
 						title: "Real projects, staggered",
-						text: "<p>[PLACEHOLDER] Real images replace the placeholders, smaller, so the text has room to breathe.</p>",
+						text: {
+							en: "<p>Real images replace the placeholders, smaller, so the text has room to breathe.</p><p><em>This is where I struggled a lot to size the images properly. On top of that, I wanted a mini presentation GIF for a dynamic look. I found out later that it was killing performance like crazy. Today they're small videos, 5 to 8 times lighter!</em></p>",
+							fr: "<p>Les vraies images remplacent les provisoires, en plus petit, pour laisser respirer le texte.</p><p><em>Ici, j'ai eu beaucoup de mal à dimensionner correctement les images. En plus de ça, je voulais un mini GIF de présentation pour un rendu dynamique. J'ai su par la suite que ça faisait perdre en performance de zinzin. Aujourd'hui, ce sont de petites vidéos, 5 à 8 fois plus légères !</em></p>",
+						},
 						photo: { image: pfStaggered, alt: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right" },
 					},
 					{
 						date: "9 Jun 2026",
 						title: "Project pages and ficelo.dev",
-						text: "<p>[PLACEHOLDER] Each project gets its own page, and the site moves to its own domain name.</p>",
+						text: {
+							en: "<p>Each project gets its own page, and the site moves to its own <strong>domain name</strong>.</p><p><em>This is where I really felt my start in the professional world: my own domain name! Can you imagine? I was taking my very first step in a world I had built myself!</em></p>",
+							fr: "<p>Chaque projet a sa propre page, et le site passe sur son propre <strong>nom de domaine</strong>.</p><p><em>C'est à partir d'ici que j'ai vraiment ressenti mon départ dans le monde professionnel, mon propre nom de domaine ! Vous imaginez ? Je faisais mon tout premier pas dans un monde que j'avais construit moi-même !</em></p>",
+						},
 						photo: { image: pfFirstProject, alt: "The first project page, for Stellar Drift" },
 					},
 				],
@@ -376,25 +550,37 @@ export const projects: ProjectData[] = [
 					{
 						date: "30 Sep 2026",
 						title: "The star map",
-						text: "<p>[PLACEHOLDER] The project list becomes a space map you travel through by scrolling.</p>",
+						text: {
+							en: "<p>The project list becomes a <strong>space map</strong> you travel through by scrolling.</p><p><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
+							fr: "<p>La liste des projets devient une <strong>carte de l'espace</strong> qu'on parcourt en scrollant.</p><p><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
+						},
 						photo: { image: pfStarMap, alt: "The first version of the star map, with two systems" },
 					},
 					{
 						date: "7 Oct 2026",
 						title: "A planet per project",
-						text: "<p>[PLACEHOLDER] Project pages become mission files, each one with its own planet.</p>",
+						text: {
+							en: "<p>Project pages become mission files, each one with <strong>its own planet</strong>.</p><p><em>The start of a real visual identity for each project, and all that while I was adding my school projects.</em></p>",
+							fr: "<p>Les pages projet deviennent des dossiers de mission, chacune avec <strong>sa planète</strong>.</p><p><em>C'est le début d'une vraie identité visuelle pour chacun des projets, et tout ça pendant que j'ajoutais mes projets d'école.</em></p>",
+						},
 						photo: { image: pfProjectPage, alt: "The Stellar Drift page with its planet and spec sheet" },
 					},
 					{
 						date: "16 Oct 2026",
 						title: "Nebulas and planet zoom",
-						text: "<p>[PLACEHOLDER] Each system gets its colour and its nebula, and the camera can dive down to a planet.</p>",
+						text: {
+							en: "<p>Each system gets its colour and its nebula, and the camera can <strong>dive down to a planet</strong>.</p><p><em>This is where I told myself I was overdoing it: too many animations, too many visual effects, too much time spent polishing tiny details...</em></p>",
+							fr: "<p>Chaque système a sa couleur et sa nébuleuse, et la caméra peut <strong>plonger vers une planète</strong>.</p><p><em>C'est ici que je me suis dit que j'en faisais trop : trop d'animations, trop d'effets visuels, trop de temps passé à améliorer des petits détails...</em></p>",
+						},
 						photo: { image: pfZoom, alt: "The close-up of the Stellar Drift planet, inside a purple nebula" },
 					},
 					{
 						date: "11 Dec 2026",
 						title: "Projects first",
-						text: "<p>[PLACEHOLDER] The projects are back on the home page, and the star map gets a page of its own.</p>",
+						text: {
+							en: "<p>The projects are back on the home page, and the star map gets <strong>a page of its own</strong>.</p><p><em>The star map was interesting to build, but a friend pointed out that it took too many clicks to see one of my projects. So I put everything on the home page and gave the star map its own page: it was much better that way!</em></p>",
+							fr: "<p>Les projets reviennent sur l'accueil, et la star map a <strong>sa propre page</strong>.</p><p><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
+						},
 						photo: { image: pfProjectList, alt: "The project list on the home page, with Scop and HumanGL in front" },
 					},
 				],
