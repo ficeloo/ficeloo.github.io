@@ -37,7 +37,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'hero.learning': "J'apprends · Bevy · Vulkan",
 	'hero.greeting': "Moi, c'est",
 	'hero.role': 'game designer & développeur junior.',
-	'hero.lede': 'Avec mes jeux, je cherche à laisser une trace. De petits projets et beaucoup de plaisir, en essayant de faire mieux à chaque fois.',
+	'hero.lede': 'Avec mes jeux, je cherche à laisser une trace. De petits projets mais beaucoup de plaisir, en essayant de faire mieux à chaque fois.',
 	'hero.based': 'Basé à',
 	'hero.basedValue': 'Paris, Fr',
 	'hero.school': 'École',
@@ -100,10 +100,10 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'about.label': 'À propos',
 	'about.title': 'À propos de <span class="accent">moi</span>',
 	'about.body': `
-		<p>Je suis <span class="accent">Théophile</span>, étudiant à 42 Paris, passionné de game design et de développement de jeux vidéo.</p>
-		<p>Pour moi, créer un jeu vidéo est une forme pure d'expression artistique : je veux créer des mondes que chacun peut remplir de ses rêves.</p>
-		<p>Je fais des jeux en <span class="accent">Rust</span> avec <span class="accent">Bevy</span>, et je creuse la programmation graphique avec <span class="accent">Vulkan</span>.</p>
-		<p>Je cherche un <span class="accent">premier stage ou une alternance</span> dans le jeu vidéo, <span class="accent">disponible dès maintenant</span>.</p>`,
+		<p>Je m'appelle <span class="accent">Théophile</span>, je suis étudiant à 42 Paris et passionné de game design et de développement de jeux vidéo.</p>
+		<p>Pour moi, le jeu vidéo est la forme la plus pure de l'expression artistique : il invite ses joueurs à ressentir les méandres de la complexité humaine. Je veux créer des mondes que chacun peut remplir de ses rêves.</p>
+		<p>Je fais des jeux en <span class="accent">Rust</span> avec <span class="accent">Bevy</span>, et j'aborde la programmation graphique avec <span class="accent">Vulkan</span>.</p>
+		<p>Je cherche un <span class="accent">premier stage ou une alternance</span> dans le monde du jeu vidéo, <span class="accent">disponible dès maintenant</span>.</p>`,
 	'about.moon': 'lune',
 	'about.moons': 'lunes',
 	'about.projectWord': 'projet',
