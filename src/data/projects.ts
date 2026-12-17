@@ -491,7 +491,6 @@ export const projects: ProjectData[] = [
 		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
 		stack: ["Astro", "TypeScript"],
-		// TODO (Théophile) : textes de la frise à écrire à ta voix (une ou deux phrases par étape).
 		history: [
 			{
 				title: "On my own",
@@ -536,7 +535,10 @@ export const projects: ProjectData[] = [
 					{
 						date: "9 Jun 2026",
 						title: "Project pages and ficelo.dev",
-						text: "<p>[PLACEHOLDER] Each project gets its own page, and the site moves to its own domain name.</p>",
+						text: {
+							en: "<p>Each project gets its own page, and the site moves to its own domain name.<br><br><em>This is where I really felt my start in the professional world: my own domain name! Can you imagine? I was taking my very first step in a world I had built myself!</em></p>",
+							fr: "<p>Chaque projet a sa propre page, et le site passe sur son propre nom de domaine.<br><br><em>C'est à partir d'ici que j'ai vraiment ressenti mon départ dans le monde professionnel, mon propre nom de domaine ! Vous imaginez ? Je faisais mon tout premier pas dans un monde que j'avais construit moi-même !</em></p>",
+						},
 						photo: { image: pfFirstProject, alt: "The first project page, for Stellar Drift" },
 					},
 				],
@@ -548,25 +550,37 @@ export const projects: ProjectData[] = [
 					{
 						date: "30 Sep 2026",
 						title: "The star map",
-						text: "<p>[PLACEHOLDER] The project list becomes a space map you travel through by scrolling.</p>",
+						text: {
+							en: "<p>The project list becomes a space map you travel through by scrolling.<br><br><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
+							fr: "<p>La liste des projets devient une carte de l'espace qu'on parcourt en scrollant.<br><br><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
+						},
 						photo: { image: pfStarMap, alt: "The first version of the star map, with two systems" },
 					},
 					{
 						date: "7 Oct 2026",
 						title: "A planet per project",
-						text: "<p>[PLACEHOLDER] Project pages become mission files, each one with its own planet.</p>",
+						text: {
+							en: "<p>Project pages become mission files, each one with its own planet.<br><br><em>The start of a real visual identity for each project, and all that while I was adding my school projects.</em></p>",
+							fr: "<p>Les pages projet deviennent des dossiers de mission, chacune avec sa planète.<br><br><em>C'est le début d'une vraie identité visuelle pour chacun des projets, et tout ça pendant que j'ajoutais mes projets d'école.</em></p>",
+						},
 						photo: { image: pfProjectPage, alt: "The Stellar Drift page with its planet and spec sheet" },
 					},
 					{
 						date: "16 Oct 2026",
 						title: "Nebulas and planet zoom",
-						text: "<p>[PLACEHOLDER] Each system gets its colour and its nebula, and the camera can dive down to a planet.</p>",
+						text: {
+							en: "<p>Each system gets its colour and its nebula, and the camera can dive down to a planet.<br><br><em>This is where I told myself I was overdoing it: too many animations, too many visual effects, too much time spent polishing tiny details...</em></p>",
+							fr: "<p>Chaque système a sa couleur et sa nébuleuse, et la caméra peut plonger vers une planète.<br><br><em>C'est ici que je me suis dit que j'en faisais trop : trop d'animations, trop d'effets visuels, trop de temps passé à améliorer des petits détails...</em></p>",
+						},
 						photo: { image: pfZoom, alt: "The close-up of the Stellar Drift planet, inside a purple nebula" },
 					},
 					{
 						date: "11 Dec 2026",
 						title: "Projects first",
-						text: "<p>[PLACEHOLDER] The projects are back on the home page, and the star map gets a page of its own.</p>",
+						text: {
+							en: "<p>The projects are back on the home page, and the star map gets a page of its own.<br><br><em>The star map was interesting to build, but a friend pointed out that it took too many clicks to see one of my projects. So I put everything on the home page and gave the star map its own page: it was much better that way!</em></p>",
+							fr: "<p>Les projets reviennent sur l'accueil, et la star map a sa propre page.<br><br><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
+						},
 						photo: { image: pfProjectList, alt: "The project list on the home page, with Scop and HumanGL in front" },
 					},
 				],
