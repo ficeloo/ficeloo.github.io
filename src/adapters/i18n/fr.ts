@@ -8,7 +8,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	// Balises <title> et meta description
 	'meta.home.title': 'ficelo — Game designer & développeur junior',
 	'meta.home.description': 'Portfolio de ficelo, game designer & développeur junior à 42 Paris. De petits jeux et projets faits avec Rust, Bevy, C/C++ et Godot.',
-	'meta.map.title': 'Carte stellaire — ficelo',
+	'meta.map.title': 'Star map — ficelo',
 	'meta.map.description': "Les projets de ficelo sous forme de carte de l'espace à explorer : un système par type de projet, une planète par projet.",
 	'meta.legal.title': 'Mentions légales — ficelo',
 	'meta.legal.description': 'Mentions légales du portfolio de ficelo : éditeur, hébergement, données personnelles et crédits.',
@@ -16,7 +16,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 
 	// Header
 	'nav.work': 'Projets',
-	'nav.map': 'Carte stellaire',
+	'nav.map': 'Star map',
 	'nav.about': 'À propos',
 	'nav.contact': 'Contact',
 	'nav.back': 'Retour',
@@ -24,7 +24,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'header.indicator': 'Portfolio / {year}',
 	'crumb.project': 'Projet / {title}',
 	'crumb.legal': 'Mentions légales',
-	'crumb.map': 'Carte stellaire',
+	'crumb.map': 'Star map',
 	'lang.aria': 'Langue',
 
 	// Footer
@@ -60,7 +60,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'bubble.label': 'Parcourir les étoiles',
 
 	// Star map
-	'map.title': '<span class="accent">Carte</span> stellaire',
+	'map.title': '<span class="accent">Star</span> map',
 	'map.viewAll': 'Tout voir',
 	'map.systems': 'Systèmes',
 	'map.system': 'Système {name}',
@@ -114,8 +114,8 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'project.overview': 'Présentation',
 	'project.highlights': 'Points forts',
 	'project.history': 'Journal de bord',
-	'project.body': 'corps',
-	'project.bodies': 'corps',
+	'project.body': 'astre',
+	'project.bodies': 'astres',
 	'project.here': 'Vous êtes ici',
 	'project.stackAria': 'Technologies : {list}',
 	'project.skillsAria': 'Compétences : {list}',
@@ -180,8 +180,8 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'landing.build': '{title} · version navigateur',
 	'landing.close': 'Fermer ✕',
 	'pager.aria': 'Autres projets',
-	'pager.prev': 'Corps précédent',
-	'pager.next': 'Corps suivant',
+	'pager.prev': 'Astre précédent',
+	'pager.next': 'Astre suivant',
 
 	// Mentions légales
 	'legal.title': 'Mentions légales',

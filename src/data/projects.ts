@@ -615,12 +615,12 @@ export const projects: ProjectData[] = [
 				entries: [
 					{
 						date: { en: "30 Sep 2026", fr: "30 sept. 2026" },
-						title: { en: "The star map", fr: "La carte stellaire" },
+						title: { en: "The star map", fr: "La star map" },
 						text: {
 							en: "<p>The project list becomes a <strong>space map</strong> you travel through by scrolling.</p><p><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
 							fr: "<p>La liste des projets devient une <strong>carte de l'espace</strong> qu'on parcourt en scrollant.</p><p><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
 						},
-						photo: { image: pfStarMap, alt: { en: "The first version of the star map, with two systems", fr: "La première version de la carte stellaire, avec deux systèmes" } },
+						photo: { image: pfStarMap, alt: { en: "The first version of the star map, with two systems", fr: "La première version de la star map, avec deux systèmes" } },
 					},
 					{
 						date: { en: "7 Oct 2026", fr: "7 oct. 2026" },
@@ -655,7 +655,7 @@ export const projects: ProjectData[] = [
 		planet: { seed: 9, signature: "beacon", rings: 1 },
 		inProgress: true,
 		image: pfCover,
-		alt: { en: "The star map of the portfolio", fr: "La carte stellaire du portfolio" },
+		alt: { en: "The star map of the portfolio", fr: "La star map du portfolio" },
 		links: { github: "https://github.com/ficeloo/ficeloo.github.io" },
 	},
 	{
