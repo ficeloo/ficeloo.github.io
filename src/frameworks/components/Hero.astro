@@ -34,6 +34,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
 <script>
 	import { frameGap } from '../scripts/frame-pace';
+	import { afterLoad } from '../scripts/after-load';
 
 	// Entrée en cascade au chargement et étoiles filantes (boucle en pause quand le Hero est hors de
 	// l'écran). Les étoiles fixes sont celles du ciel de l'accueil (HomeSky.astro).
@@ -43,7 +44,8 @@ const t = useTranslations(getLang(Astro.currentLocale));
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const canvas = document.querySelector('[data-hero-stars]') as HTMLCanvasElement | null;
 
-	if (hero && canvas && !reduce) {
+	// Étoiles filantes : après le chargement (la première n'arrive de toute façon qu'au bout d'une seconde).
+	if (hero && canvas && !reduce) afterLoad(() => {
 		const ctx = canvas.getContext('2d')!;
 		// Le canvas ne lit pas les variables CSS : on récupère la couleur une fois.
 		const accent = getComputedStyle(document.documentElement).getPropertyValue('--rgb-accent').trim();
@@ -131,5 +133,5 @@ const t = useTranslations(getLang(Astro.currentLocale));
 			visible = e.isIntersecting;
 			if (visible) start();
 		}).observe(hero);
-	}
+	});
 </script>
