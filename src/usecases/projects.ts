@@ -17,6 +17,7 @@ export function localizeProject(p: ProjectData, lang: Lang): Project {
 		context: pick(p.context, lang),
 		duration: pick(p.duration, lang),
 		playtime: pick(p.playtime, lang),
+		stack: p.stack.map((s) => pick(s, lang)),
 		highlights: p.highlights?.map((h) => ({ label: pick(h.label, lang), title: pick(h.title, lang), text: pick(h.text, lang) })),
 		history: p.history?.map((era) => ({ title: pick(era.title, lang), period: pick(era.period, lang), entries: era.entries.map((e) => localizeEntry(e, lang)) })),
 		alt: pick(p.alt, lang),
