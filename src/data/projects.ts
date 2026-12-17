@@ -463,33 +463,33 @@ export const projects: ProjectData[] = [
 			<p>
 				A little meta moment here: you are browsing the project page of the portfolio itself!<br>
 				<br>
-				I decided to create my portfolio towards the end of my common core at 42. I wanted to start a career in video games, and having my own site to gather all my projects in one place was ideal!<br>
+				I decided to create my portfolio towards the end of my common core at 42. I wanted to start a <strong class="accent">career in video games</strong>, and having my own site to gather all my projects in one place was ideal!<br>
 				<br>
-				I started by following tutorials online, learning Astro, HTML and CSS, and developing my own style: the choice of typeface, colours, visual direction. Overall, the site had to convey my vision and make people dream: space came naturally as the main theme.<br>
+				I started by following tutorials online, learning <strong class="accent">Astro</strong>, HTML and CSS, and developing my own style: the choice of typeface, colours, visual direction. Overall, the site had to convey my vision and make people dream: <strong class="accent">space</strong> came naturally as the main theme.<br>
 				<br>
-				As the months went by, I learned solid basics in web design, but I wasn't satisfied. I was juggling my projects, school and my personal life, and front-end work was really wearing me out: it didn't make me want to keep working on the site at all.<br>
+				As the months went by, I learned solid <strong class="accent">basics in web design</strong>, but I wasn't satisfied. I was juggling my projects, school and my personal life, and front-end work was really wearing me out: it didn't make me want to keep working on the site at all.<br>
 				<br>
-				So I decided to use Claude Code to help me develop the portfolio. It wrote the code, and I kept the design, the direction and every decision. It was really interesting to see how an AI agent could work, and a bit scary too: I was shocked by how much it could do.
+				So I decided to use <strong class="accent">Claude Code</strong> to help me develop the portfolio. It wrote the code, and I kept <strong class="accent">the design, the direction and every decision</strong>. It was really interesting to see how an AI agent could work, and a bit scary too: I was shocked by how much it could do.
 			</p>`,
 			fr: `
 			<p>
 				Petite mise en abyme ici : vous êtes en train de parcourir la page projet du portfolio lui-même !<br>
 				<br>
-				J'ai décidé de créer mon portfolio vers la fin de mon tronc commun à l'école 42. Je voulais commencer une carrière dans le jeu vidéo, et avoir mon propre site pour centraliser tous mes projets, c'était l'idéal !<br>
+				J'ai décidé de créer mon portfolio vers la fin de mon tronc commun à l'école 42. Je voulais commencer une <strong class="accent">carrière dans le jeu vidéo</strong>, et avoir mon propre site pour centraliser tous mes projets, c'était l'idéal !<br>
 				<br>
-				J'ai commencé par suivre des tutos sur internet, apprendre Astro, le HTML et le CSS, et développer mon propre style : le choix de la typo, des couleurs, de l'orientation visuelle. Globalement, le site devait transmettre ma vision et faire rêver : c'est tout naturellement que j'ai choisi l'espace comme thème principal.<br>
+				J'ai commencé par suivre des tutos sur internet, apprendre <strong class="accent">Astro</strong>, le HTML et le CSS, et développer mon propre style : le choix de la typo, des couleurs, de l'orientation visuelle. Globalement, le site devait transmettre ma vision et faire rêver : c'est tout naturellement que j'ai choisi <strong class="accent">l'espace</strong> comme thème principal.<br>
 				<br>
-				Au fur et à mesure des mois, j'ai appris de bonnes bases en web design, mais je n'étais pas satisfait. Je devais jongler entre mes projets, les cours et ma vie perso, et le front m'épuisait vraiment : ça ne me donnait pas du tout envie de continuer le site.<br>
+				Au fur et à mesure des mois, j'ai appris de bonnes <strong class="accent">bases en web design</strong>, mais je n'étais pas satisfait. Je devais jongler entre mes projets, les cours et ma vie perso, et le front m'épuisait vraiment : ça ne me donnait pas du tout envie de continuer le site.<br>
 				<br>
-				J'ai alors pris la décision d'utiliser Claude Code pour m'aider à développer le portfolio. Lui écrivait le code, et moi je gardais le design, la direction et chaque décision. C'était très intéressant de voir comment un agent IA pouvait travailler, et un peu flippant aussi : j'ai été choqué de l'étendue de ses capacités.
+				J'ai alors pris la décision d'utiliser <strong class="accent">Claude Code</strong> pour m'aider à développer le portfolio. Lui écrivait le code, et moi je gardais <strong class="accent">le design, la direction et chaque décision</strong>. C'était très intéressant de voir comment un agent IA pouvait travailler, et un peu flippant aussi : j'ai été choqué de l'étendue de ses capacités.
 			</p>`,
 		},
 		category: "Web",
 		tag: "Web  ·  Astro  ·  TypeScript",
 		year: "May 2026",
-		// TODO Théophile : durée, highlights
 		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
+		duration: { en: "Since May 2026, alongside my studies", fr: "Depuis mai 2026, en parallèle de mes études" },
 		stack: ["Astro", "TypeScript"],
 		history: [
 			{
@@ -500,8 +500,8 @@ export const projects: ProjectData[] = [
 						date: "11 May 2026",
 						title: "Under construction",
 						text: {
-							en: "<p>A header, a colour, two fonts and one line of text: the first page of the site.<br><br><em>Before that, there were several days of research and thinking about how to show off my famous projects.</em></p>",
-							fr: "<p>Un en-tête, une couleur, deux polices et une ligne de texte : la première page du site.<br><br><em>Avant cela, il y a eu plusieurs jours de recherches et de réflexions sur la manière d'exposer mes fameux projets.</em></p>",
+							en: "<p>A header, a colour, two fonts and one line of text: the first page of the site.</p><p><em>Before that, there were several days of research and thinking about how to show off my famous projects.</em></p>",
+							fr: "<p>Un en-tête, une couleur, deux polices et une ligne de texte : la première page du site.</p><p><em>Avant cela, il y a eu plusieurs jours de recherches et de réflexions sur la manière d'exposer mes fameux projets.</em></p>",
 						},
 						photo: { image: pfConstruction, alt: "The first page of the site: a header and the words « Site en construction »" },
 					},
@@ -509,8 +509,8 @@ export const projects: ProjectData[] = [
 						date: "20 May 2026",
 						title: "A first Work section",
 						text: {
-							en: "<p>One big image per project, left then right, with placeholders to find the layout.<br><br><em>There we go, the site is starting to look a bit like a portfolio... even if you can tell I have zero appetite for web design haha</em></p>",
-							fr: "<p>Une grande image par projet, à gauche puis à droite, avec des images provisoires pour trouver la mise en page.<br><br><em>Ça y est, le site commence un peu à ressembler à un portfolio... même si on voit que je n'ai aucune appétence pour le web design haha</em></p>",
+							en: "<p>One big image per project, left then right, with placeholders to find the layout.</p><p><em>There we go, the site is starting to look a bit like a portfolio... even if you can tell I have zero appetite for web design haha</em></p>",
+							fr: "<p>Une grande image par projet, à gauche puis à droite, avec des images provisoires pour trouver la mise en page.</p><p><em>Ça y est, le site commence un peu à ressembler à un portfolio... même si on voit que je n'ai aucune appétence pour le web design haha</em></p>",
 						},
 						photo: { image: pfFirstWork, alt: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right" },
 					},
@@ -518,8 +518,8 @@ export const projects: ProjectData[] = [
 						date: "26 May 2026",
 						title: "The Hero takes shape",
 						text: {
-							en: "<p>Who I am, what I am learning and what I am looking for, on one screen: an almost perfect Hero!<br><br><em>I have to admit I was super proud of this Hero, I'd put quite a lot of effort into a home page that makes you want to stay, and I was really happy with the result!</em></p>",
-							fr: "<p>Qui je suis, ce que j'apprends et ce que je cherche, sur un seul écran : un Hero presque parfait !<br><br><em>J'avoue que j'étais super fier du Hero, j'avais mis pas mal d'efforts dedans pour avoir une page d'accueil qui donne envie, et j'étais très content du résultat !</em></p>",
+							en: "<p>Who I am, what I am learning and what I am looking for, on one screen: an almost perfect Hero!</p><p><em>I have to admit I was super proud of this Hero, I'd put quite a lot of effort into a home page that makes you want to stay, and I was really happy with the result!</em></p>",
+							fr: "<p>Qui je suis, ce que j'apprends et ce que je cherche, sur un seul écran : un Hero presque parfait !</p><p><em>J'avoue que j'étais super fier du Hero, j'avais mis pas mal d'efforts dedans pour avoir une page d'accueil qui donne envie, et j'étais très content du résultat !</em></p>",
 						},
 						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
 					},
@@ -527,8 +527,8 @@ export const projects: ProjectData[] = [
 						date: "8 Jun 2026",
 						title: "Real projects, staggered",
 						text: {
-							en: "<p>Real images replace the placeholders, smaller, so the text has room to breathe.<br><br><em>This is where I struggled a lot to size the images properly. On top of that, I wanted a mini presentation GIF for a dynamic look. I found out later that it was killing performance like crazy. Today they're small videos, 5 to 8 times lighter!</em></p>",
-							fr: "<p>Les vraies images remplacent les provisoires, en plus petit, pour laisser respirer le texte.<br><br><em>Ici, j'ai eu beaucoup de mal à dimensionner correctement les images. En plus de ça, je voulais un mini GIF de présentation pour un rendu dynamique. J'ai su par la suite que ça faisait perdre en performance de zinzin. Aujourd'hui, ce sont de petites vidéos, 5 à 8 fois plus légères !</em></p>",
+							en: "<p>Real images replace the placeholders, smaller, so the text has room to breathe.</p><p><em>This is where I struggled a lot to size the images properly. On top of that, I wanted a mini presentation GIF for a dynamic look. I found out later that it was killing performance like crazy. Today they're small videos, 5 to 8 times lighter!</em></p>",
+							fr: "<p>Les vraies images remplacent les provisoires, en plus petit, pour laisser respirer le texte.</p><p><em>Ici, j'ai eu beaucoup de mal à dimensionner correctement les images. En plus de ça, je voulais un mini GIF de présentation pour un rendu dynamique. J'ai su par la suite que ça faisait perdre en performance de zinzin. Aujourd'hui, ce sont de petites vidéos, 5 à 8 fois plus légères !</em></p>",
 						},
 						photo: { image: pfStaggered, alt: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right" },
 					},
@@ -536,8 +536,8 @@ export const projects: ProjectData[] = [
 						date: "9 Jun 2026",
 						title: "Project pages and ficelo.dev",
 						text: {
-							en: "<p>Each project gets its own page, and the site moves to its own domain name.<br><br><em>This is where I really felt my start in the professional world: my own domain name! Can you imagine? I was taking my very first step in a world I had built myself!</em></p>",
-							fr: "<p>Chaque projet a sa propre page, et le site passe sur son propre nom de domaine.<br><br><em>C'est à partir d'ici que j'ai vraiment ressenti mon départ dans le monde professionnel, mon propre nom de domaine ! Vous imaginez ? Je faisais mon tout premier pas dans un monde que j'avais construit moi-même !</em></p>",
+							en: "<p>Each project gets its own page, and the site moves to its own <strong>domain name</strong>.</p><p><em>This is where I really felt my start in the professional world: my own domain name! Can you imagine? I was taking my very first step in a world I had built myself!</em></p>",
+							fr: "<p>Chaque projet a sa propre page, et le site passe sur son propre <strong>nom de domaine</strong>.</p><p><em>C'est à partir d'ici que j'ai vraiment ressenti mon départ dans le monde professionnel, mon propre nom de domaine ! Vous imaginez ? Je faisais mon tout premier pas dans un monde que j'avais construit moi-même !</em></p>",
 						},
 						photo: { image: pfFirstProject, alt: "The first project page, for Stellar Drift" },
 					},
@@ -551,8 +551,8 @@ export const projects: ProjectData[] = [
 						date: "30 Sep 2026",
 						title: "The star map",
 						text: {
-							en: "<p>The project list becomes a space map you travel through by scrolling.<br><br><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
-							fr: "<p>La liste des projets devient une carte de l'espace qu'on parcourt en scrollant.<br><br><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
+							en: "<p>The project list becomes a <strong>space map</strong> you travel through by scrolling.</p><p><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
+							fr: "<p>La liste des projets devient une <strong>carte de l'espace</strong> qu'on parcourt en scrollant.</p><p><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
 						},
 						photo: { image: pfStarMap, alt: "The first version of the star map, with two systems" },
 					},
@@ -560,8 +560,8 @@ export const projects: ProjectData[] = [
 						date: "7 Oct 2026",
 						title: "A planet per project",
 						text: {
-							en: "<p>Project pages become mission files, each one with its own planet.<br><br><em>The start of a real visual identity for each project, and all that while I was adding my school projects.</em></p>",
-							fr: "<p>Les pages projet deviennent des dossiers de mission, chacune avec sa planète.<br><br><em>C'est le début d'une vraie identité visuelle pour chacun des projets, et tout ça pendant que j'ajoutais mes projets d'école.</em></p>",
+							en: "<p>Project pages become mission files, each one with <strong>its own planet</strong>.</p><p><em>The start of a real visual identity for each project, and all that while I was adding my school projects.</em></p>",
+							fr: "<p>Les pages projet deviennent des dossiers de mission, chacune avec <strong>sa planète</strong>.</p><p><em>C'est le début d'une vraie identité visuelle pour chacun des projets, et tout ça pendant que j'ajoutais mes projets d'école.</em></p>",
 						},
 						photo: { image: pfProjectPage, alt: "The Stellar Drift page with its planet and spec sheet" },
 					},
@@ -569,8 +569,8 @@ export const projects: ProjectData[] = [
 						date: "16 Oct 2026",
 						title: "Nebulas and planet zoom",
 						text: {
-							en: "<p>Each system gets its colour and its nebula, and the camera can dive down to a planet.<br><br><em>This is where I told myself I was overdoing it: too many animations, too many visual effects, too much time spent polishing tiny details...</em></p>",
-							fr: "<p>Chaque système a sa couleur et sa nébuleuse, et la caméra peut plonger vers une planète.<br><br><em>C'est ici que je me suis dit que j'en faisais trop : trop d'animations, trop d'effets visuels, trop de temps passé à améliorer des petits détails...</em></p>",
+							en: "<p>Each system gets its colour and its nebula, and the camera can <strong>dive down to a planet</strong>.</p><p><em>This is where I told myself I was overdoing it: too many animations, too many visual effects, too much time spent polishing tiny details...</em></p>",
+							fr: "<p>Chaque système a sa couleur et sa nébuleuse, et la caméra peut <strong>plonger vers une planète</strong>.</p><p><em>C'est ici que je me suis dit que j'en faisais trop : trop d'animations, trop d'effets visuels, trop de temps passé à améliorer des petits détails...</em></p>",
 						},
 						photo: { image: pfZoom, alt: "The close-up of the Stellar Drift planet, inside a purple nebula" },
 					},
@@ -578,8 +578,8 @@ export const projects: ProjectData[] = [
 						date: "11 Dec 2026",
 						title: "Projects first",
 						text: {
-							en: "<p>The projects are back on the home page, and the star map gets a page of its own.<br><br><em>The star map was interesting to build, but a friend pointed out that it took too many clicks to see one of my projects. So I put everything on the home page and gave the star map its own page: it was much better that way!</em></p>",
-							fr: "<p>Les projets reviennent sur l'accueil, et la star map a sa propre page.<br><br><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
+							en: "<p>The projects are back on the home page, and the star map gets <strong>a page of its own</strong>.</p><p><em>The star map was interesting to build, but a friend pointed out that it took too many clicks to see one of my projects. So I put everything on the home page and gave the star map its own page: it was much better that way!</em></p>",
+							fr: "<p>Les projets reviennent sur l'accueil, et la star map a <strong>sa propre page</strong>.</p><p><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
 						},
 						photo: { image: pfProjectList, alt: "The project list on the home page, with Scop and HumanGL in front" },
 					},
