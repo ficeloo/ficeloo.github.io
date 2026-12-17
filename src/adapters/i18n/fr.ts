@@ -1,8 +1,7 @@
 import type { UiKey } from './en';
 
-// Textes de l'interface en français. Une clé absente s'affiche en anglais (en.ts) :
-// on peut traduire au fur et à mesure, en recopiant les clés de en.ts.
-// Quand tout est prêt, passer fr à live: true dans src/adapters/i18n/index.ts.
+// Textes de l'interface en français (la langue du site, servie à la racine). Une clé absente
+// s'affiche en anglais (en.ts, la référence où sont toutes les clés).
 // Le visiteur est vouvoyé partout.
 export const fr: Partial<Record<UiKey, string>> = {
 	// Balises <title> et meta description
