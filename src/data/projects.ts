@@ -232,7 +232,7 @@ export const projects: ProjectData[] = [
 				<br>
 				Le but était avant tout d'apprendre. Garder un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
 				<br>
-				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly ! Si c'était à refaire, je commencerais par la machine à états, car c'est elle qui structure tout le reste.<br>
+				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly !<br> En revanche, je dois dire que si c'était à refaire, je commencerais directement par la machine à états, car c'est elle qui structure tout le reste.<br>
 			</p>
 			<div>
 				Crédits :
@@ -338,15 +338,15 @@ export const projects: ProjectData[] = [
 			<p>
 				<em>Réalisé par Cyprien, Marion, Noé et Théophile pendant la GMTK Game Jam 2026.</em><br>
 				<br>
-				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a fini au dernier moment.<br>
+				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a rendu au dernier moment.<br>
 				<br>
-				Ici, le jeu se présente comme un ami, présent pour accompagner le joueur pendant sa partie. Enfin, c'est ce qu'il essaie de nous faire croire, en tout cas...<br>
+				Ici, le jeu est comme un ami, présent pour accompagner le joueur pendant sa partie. Et comme tous les amis, il a sa part de conflits internes...<br>
 				<br>
 				Il reprend les mécaniques d'un jeu de plateforme, mais on espère surtout que son <strong class="accent">thème et son histoire</strong> parleront à ceux qui iront jusqu'au bout. On a découvert <strong class="accent">Godot</strong> pour cette jam.<br>
 				<br>
-				C'était ma première game jam, et j'ai adoré. J'ai pu, en quelque sorte, suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
+				C'était ma première game jam, et j'ai adoré. J'ai pu suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
 				<br>
-				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il faudrait jeter ces 4 jours de boulot.<br>
+				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il allait falloir jeter ces 4 jours de boulot.<br>
 			</p>
 			<div>
 				Crédits :
@@ -376,7 +376,7 @@ export const projects: ProjectData[] = [
 				title: { en: "The game is the narrator", fr: "Le jeu est le narrateur" },
 				text: {
 					en: "The game talks to you in every level, with recorded voice lines and subtitles. A helpful guide at first... until you wonder why it cares so much about your time.",
-					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse autant.",
+					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse tant.",
 				},
 			},
 			{
@@ -400,7 +400,7 @@ export const projects: ProjectData[] = [
 				title: { en: "The game changes genre", fr: "Le jeu change de genre" },
 				text: {
 					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one, where the character “wasn't meant to be played like that”, and a clicker.",
-					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D, où le personnage « n'était pas fait pour être joué comme ça », et un clicker.",
+					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D et un clicker.",
 				},
 			},
 			{
