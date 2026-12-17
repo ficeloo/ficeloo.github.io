@@ -160,4 +160,15 @@
 		gap: 0.7em;
 	}
 	.wide + .sep { display: none; }
+	/* Sélecteur de langue présent : il prend sa place, les liens se resserrent pour lui en laisser. */
+	.end:has(.lang) {
+		flex: none;
+		margin-left: 0.6em;
+	}
+	.header:has(.lang) nav { gap: 0.5em; }
+	.header:has(.lang) nav a { letter-spacing: 0.12em; }
+}
+
+@media(max-width: 400px) {
+	.header:has(.lang) { font-size: 0.75rem; } /* 12 px, le minimum du site */
 }
