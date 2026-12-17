@@ -71,6 +71,13 @@
 	--neon-cyan: #9EF0FF;
 	--neon-pink: #FFA4E1;
 
+	/* Drapeaux du sélecteur de langue (couleurs officielles) */
+	--flag-white: #FFFFFF;
+	--flag-fr-blue: #0055A4;
+	--flag-fr-red: #EF4135;
+	--flag-uk-blue: #012169;
+	--flag-uk-red: #C8102E;
+
 	/* Grain */
 	--grain-opacity: 0.05;
 

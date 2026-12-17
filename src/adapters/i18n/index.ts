@@ -4,12 +4,12 @@ import { defaultLang, langs, type Lang } from '../../domain/language';
 
 export { defaultLang, langs, pick, type Lang, type Localized } from '../../domain/language';
 
-// Langues du site. L'anglais est à la racine (/), les autres sous /<code>/ (voir astro.config.mjs).
+// Langues du site. Le français est à la racine (/), les autres sous /<code>/ (voir astro.config.mjs).
 // live: false → les pages de la langue sont générées (pour traduire en local), mais
 // aucun lien n'y mène et elles sont exclues des moteurs de recherche.
 export const languages: Record<Lang, { label: string; short: string; live: boolean }> = {
+	fr: { label: 'Français', short: 'FR', live: true },
 	en: { label: 'English', short: 'EN', live: true },
-	fr: { label: 'Français', short: 'FR', live: false },
 };
 
 const dictionaries: Record<Lang, Partial<Record<UiKey, string>>> = { en, fr };
@@ -36,7 +36,7 @@ export function systemName(lang: Lang, category: string) {
  *  sans lui chaque lien passe par une redirection 301. '/legal' → '/legal/', '/#work' reste '/#work'. */
 const withSlash = (path: string) => path.replace(/^([^#?]*?)\/?([#?].*)?$/, (_, page: string, rest = '') => `${page}/${rest}`);
 
-/** Chemin du site dans une langue : localizePath('/projects/scop', 'fr') → '/fr/projects/scop/'. */
+/** Chemin du site dans une langue : localizePath('/projects/scop', 'en') → '/en/projects/scop/'. */
 export function localizePath(path: string, lang: Lang) {
 	if (lang === defaultLang) return withSlash(path);
 	return withSlash(`/${lang}${path.startsWith('/') ? path : `/${path}`}`);

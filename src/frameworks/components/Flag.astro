@@ -1,0 +1,27 @@
+---
+// Petit drapeau d'une langue (sélecteur de langue de l'en-tête) : décoratif, le lien porte le nom de la langue.
+import styles from '../styles/components/flag.module.css';
+import type { Lang } from '../../domain/language';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+{lang === 'fr' && (
+	<svg class={styles.flag} viewBox="0 0 3 2" aria-hidden="true">
+		<rect class={styles.frBlue} width="1" height="2" />
+		<rect class={styles.white} x="1" width="1" height="2" />
+		<rect class={styles.frRed} x="2" width="1" height="2" />
+	</svg>
+)}
+{lang === 'en' && (
+	<svg class={styles.flag} viewBox="0 0 60 30" aria-hidden="true">
+		<rect class={styles.ukBlue} width="60" height="30" />
+		<path class={styles.whiteStroke} d="M0,0 L60,30 M60,0 L0,30" stroke-width="6" />
+		<path class={styles.ukRedStroke} d="M0,0 L60,30 M60,0 L0,30" stroke-width="2" />
+		<path class={styles.whiteStroke} d="M30,0 V30 M0,15 H60" stroke-width="10" />
+		<path class={styles.ukRedStroke} d="M30,0 V30 M0,15 H60" stroke-width="6" />
+	</svg>
+)}

@@ -1,8 +1,7 @@
 import type { UiKey } from './en';
 
-// Textes de l'interface en français. Une clé absente s'affiche en anglais (en.ts) :
-// on peut traduire au fur et à mesure, en recopiant les clés de en.ts.
-// Quand tout est prêt, passer fr à live: true dans src/adapters/i18n/index.ts.
+// Textes de l'interface en français (la langue du site, servie à la racine). Une clé absente
+// s'affiche en anglais (en.ts, la référence où sont toutes les clés).
 // Le visiteur est vouvoyé partout.
 export const fr: Partial<Record<UiKey, string>> = {
 	// Balises <title> et meta description
@@ -101,7 +100,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'about.title': 'À propos de <span class="accent">moi</span>',
 	'about.body': `
 		<p>Je m'appelle <span class="accent">Théophile</span>, je suis étudiant à 42 Paris et passionné de game design et de développement de jeux vidéo.</p>
-		<p>Pour moi, le jeu vidéo est la forme la plus pure de l'expression artistique : il invite ses joueurs à ressentir les méandres de la complexité humaine. Je veux créer des mondes que chacun peut remplir de ses rêves.</p>
+		<p>Pour moi, le jeu vidéo est <span class="accent">la forme la plus pure de l'expression artistique</span> : il invite ses joueurs à ressentir les méandres de la complexité humaine. Je veux créer <span class="accent">des mondes que chacun peut remplir de ses rêves</span>.</p>
 		<p>Je fais des jeux en <span class="accent">Rust</span> avec <span class="accent">Bevy</span>, et j'aborde la programmation graphique avec <span class="accent">Vulkan</span>.</p>
 		<p>Je cherche un <span class="accent">premier stage ou une alternance</span> dans le monde du jeu vidéo, <span class="accent">disponible dès maintenant</span>.</p>`,
 	'about.moon': 'lune',

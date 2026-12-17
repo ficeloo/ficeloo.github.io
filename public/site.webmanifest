@@ -1,5 +1,6 @@
 {
-	"name": "ficelo — Junior Game Designer & Developer",
+	"name": "ficelo — Game designer & développeur junior",
+	"lang": "fr",
 	"short_name": "ficelo",
 	"icons": [
 		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
