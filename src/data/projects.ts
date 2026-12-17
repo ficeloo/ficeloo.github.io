@@ -489,7 +489,7 @@ export const projects: ProjectData[] = [
 		year: "May 2026",
 		pitch: "A young developer's dreams, laid out as a small universe to explore.",
 		context: "Solo · personal project",
-		duration: { en: "Since May 2026, alongside my studies", fr: "Depuis mai 2026, en parallèle de mes études" },
+		duration: { en: "Alongside my studies", fr: "En parallèle de mes études" },
 		stack: ["Astro", "TypeScript"],
 		history: [
 			{
