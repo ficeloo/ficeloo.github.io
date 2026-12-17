@@ -19,7 +19,7 @@ export const events: EventData[] = [
 		slug: "xlan-2026",
 		project: "getnextlan",
 		title: "XLAN 2026",
-		// TODO (Théophile) : reste le lien du replay (vidéos sur ton ordi, à publier sur YouTube).
+		// Replay : pas pour le moment (pas de chaîne YouTube). S'il est publié un jour : links.replay.
 		// (Buvette au « Dernier café avant la fin du monde » : à placer dans un texte si tu veux.)
 		description: {
 			en: "XLAN, or XavLan, is GetNextLan’s flagship event.",
@@ -112,6 +112,6 @@ export const events: EventData[] = [
 			en: `<p>Thank you to all the players for taking part in this event. Thank you to 42 for trusting us with the different rooms! Congrats to the finalists of XLAN 2026. And finally, thank you to the whole GNL team: we put on one hell of an event, and it won't be the last!</p>`,
 			fr: `<p>Merci aux joueurs et joueuses d'avoir participé à cet événement. Merci à 42 de nous avoir fait confiance pour le prêt des différentes salles ! Bravo aux finalistes de cette édition XLAN 2026. Et enfin, merci à toute l'équipe de GNL : on a organisé un event de fou, et ce n'est pas le dernier !</p>`,
 		},
-		links: { site: "https://getnextlan.fr" }, // TODO (Théophile) : lien du replay une fois en ligne (replay: "…")
+		links: { site: "https://getnextlan.fr" },
 	},
 ]
