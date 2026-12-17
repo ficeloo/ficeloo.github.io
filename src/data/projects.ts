@@ -228,9 +228,9 @@ export const projects: ProjectData[] = [
 			</div>`,
 			fr: `
 			<p>
-				Stellar Drift est mon <span class="accent">premier jeu fait de A à Z</span> : une reprise volontairement minimaliste d'<em>Asteroids</em> d'Atari. On nettoie des vagues successives d'astéroïdes, et on survit le plus longtemps possible.<br>
+				Stellar Drift est mon <span class="accent">premier jeu fait de A à Z</span> : une reprise volontairement minimaliste d'<em>Asteroids</em> d'Atari. On enchaîne les vagues d'astéroïdes, et on survit le plus longtemps possible.<br>
 				<br>
-				Le but était avant tout d'apprendre. Garder un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
+				Le but était avant tout d'apprendre. Faire un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
 				<br>
 				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly !<br> En revanche, je dois dire que si c'était à refaire, je commencerais directement par la machine à états, car c'est elle qui structure tout le reste.<br>
 			</p>
@@ -283,7 +283,7 @@ export const projects: ProjectData[] = [
 				title: { en: "Shooting makes it harder", fr: "Tirer complique tout" },
 				text: {
 					en: "A large asteroid splits into 2 medium ones, and each of those into 2 small ones. Clearing a wave creates its own peak of intensity.",
-					fr: "Un grand astéroïde se scinde en 2 moyens, et chaque moyen en 2 petits. Nettoyer une vague crée donc son propre pic d'intensité.",
+					fr: "Un grand astéroïde se scinde en 2 moyens, et chaque moyen en 2 petits. Chaque vague a donc son propre pic de tension.",
 				},
 			},
 			{
@@ -291,7 +291,7 @@ export const projects: ProjectData[] = [
 				title: { en: "An engine you can hear", fr: "Un moteur qui s'entend" },
 				text: {
 					en: "The engine gets louder and higher-pitched as the ship speeds up, on top of the laser and the impacts.",
-					fr: "Le moteur devient plus fort et plus aigu quand le vaisseau accélère, en plus du laser et des impacts.",
+					fr: "Le moteur monte en volume et dans les aigus quand le vaisseau accélère, en plus des sons du laser et des impacts.",
 				},
 			},
 		],
@@ -399,8 +399,8 @@ export const projects: ProjectData[] = [
 				label: { en: "Genres", fr: "Genres" },
 				title: { en: "The game changes genre", fr: "Le jeu change de genre" },
 				text: {
-					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one, where the character “wasn't meant to be played like that”, and a clicker.",
-					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D et un clicker.",
+					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one and a clicker.",
+					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits, un en 3D et un clicker.",
 				},
 			},
 			{
@@ -499,7 +499,7 @@ export const projects: ProjectData[] = [
 				title: { en: "From the queue to the score", fr: "De la file d'attente au score" },
 				text: {
 					en: "Rooms go from waiting to a 10-second countdown, then the game and the final score. A player who leaves mid-game loses their whole territory.",
-					fr: "Les salles passent de l'attente à un compte à rebours de 10 secondes, puis à la partie et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
+					fr: "Une partie passe de l'attente à un compte à rebours de 10 secondes, puis au jeu et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
 				},
 			},
 			{
@@ -610,7 +610,7 @@ export const projects: ProjectData[] = [
 				],
 			},
 			{
-				title: { en: "With an AI assistant, from my design and direction", fr: "Avec un assistant IA, à partir de mon design et de ma direction" },
+				title: { en: "With an AI assistant, from my design and direction", fr: "Avec un agent IA, à partir de mon design et de ma direction" },
 				period: { en: "September → December 2026", fr: "septembre → décembre 2026" },
 				entries: [
 					{
