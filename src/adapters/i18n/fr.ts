@@ -33,7 +33,7 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'footer.legal': 'Mentions légales',
 
 	// Hero
-	'hero.learning': "J'apprends · Bevy · Vulkan",
+	'hero.learning': "En train d'apprendre · Bevy · Vulkan",
 	'hero.greeting': "Moi, c'est",
 	'hero.role': 'game designer & développeur junior.',
 	'hero.lede': 'Avec mes jeux, je cherche à laisser une trace. De petits projets mais beaucoup de plaisir, en essayant de faire mieux à chaque fois.',

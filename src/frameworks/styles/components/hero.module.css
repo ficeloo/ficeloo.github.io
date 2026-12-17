@@ -188,6 +188,13 @@
 }
 
 @media (max-width: 640px) {
+	/* Téléphone : pastille plus compacte, pour qu'elle tienne sur une ligne (texte à 12 px, le minimum du site). */
+	.status-pill {
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		gap: 0.6em;
+		padding: 0.5em 0.9em;
+	}
 	.hero-meta .sep { display: none; }
 	.hero-meta {
 		flex-direction: column;
