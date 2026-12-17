@@ -64,8 +64,9 @@ export const projects: ProjectData[] = [
 	{
 		slug: "scop",
 		title: "Scop",
-		description: "My first step into 3D: a home-made .obj viewer that textures and moves a model in real time, in Rust with Vulkan.",
-		longDescription: `
+		description: { en: "My first step into 3D: a home-made .obj viewer that textures and moves a model in real time, in Rust with Vulkan.", fr: "Mes premiers pas en 3D : un visualiseur .obj fait maison qui texture et fait bouger un modèle en temps réel, en Rust avec Vulkan." },
+		longDescription: {
+			en: `
 			<p>
 				<em>This project is part of the 42 curriculum.</em><br>
 				<br>
@@ -76,31 +77,64 @@ export const projects: ProjectData[] = [
 			<p>
 				The Vulkan setup follows Kyle Mayes' vulkanalia tutorial. The .obj parser, the texture loader, the math library and the triangulation are my own, and writing the README is how I came to understand the project in depth.
 			</p>`,
+			fr: `
+			<p>
+				<em>Ce projet fait partie du cursus de 42.</em><br>
+				<br>
+				Scop, c'est ma <span class="accent">première incursion dans le développement 3D</span> : une application partie de zéro qui lit un objet 3D dans un fichier .obj, le texture, et permet de le déplacer et de le faire tourner.<br>
+				<br>
+				J'ai choisi <strong class="accent">Vulkan</strong> plutôt qu'OpenGL : environ 1 000 lignes de configuration rien que pour afficher un premier triangle (contre ~100), mais une compréhension bien plus complète de la façon dont le CPU et le GPU travaillent ensemble.<br>
+			</p>
+			<p>
+				La mise en place de Vulkan suit le tutoriel vulkanalia de Kyle Mayes. Le parseur .obj, le chargement des textures, la bibliothèque de maths et la triangulation sont de moi, et c'est en écrivant le README que j'ai vraiment compris le projet en profondeur.
+			</p>`,
+		},
 		category: "Graphics",
 		tag: "Graphics  ·  Rust  ·  Vulkan",
-		year: "November 2026",
-		pitch: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.",
-		context: "Solo · 42 curriculum",
-		duration: "5 months",
+		year: { en: "November 2026", fr: "novembre 2026" },
+		pitch: { en: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.", fr: "Une initiation à la 3D faite maison : lire un modèle .obj, le texturer et le faire bouger en temps réel, sur Vulkan avec Rust." },
+		context: { en: "Solo · 42 curriculum", fr: "Solo · cursus 42" },
+		duration: { en: "5 months", fr: "5 mois" },
 		stack: ["Rust", "Vulkan", "GLSL"],
 		highlights: [
-			{ label: "Parsing", title: "Home-made .obj loader", text: "Positions, UVs, normals and faces read from the file, with the line number of any malformed line." },
-			{ label: "Geometry", title: "Ear clipping triangulation", text: "Concave faces are flattened with Newell's normal, then cut ear by ear into triangles the GPU can draw." },
-			{ label: "Texturing", title: "Box mapping", text: "Without UVs in the file, each triangle is textured along the axis its normal points to the most, so the texture never stretches." },
-			{ label: "Shaders", title: "Grey ↔ texture transition", text: "Each face gets one of 8 shades of grey, and M blends smoothly into the texture in about 0.2 second." },
-			{ label: "Math", title: "Home-made math library", text: "Vectors, 4×4 matrices, perspective, look-at and axis rotation, written without any math crate." },
+			{
+				label: { en: "Parsing", fr: "Parsing" },
+				title: { en: "Home-made .obj loader", fr: "Un chargeur .obj fait maison" },
+				text: { en: "Positions, UVs, normals and faces read from the file, with the line number of any malformed line.", fr: "Positions, UV, normales et faces lues dans le fichier, avec le numéro de ligne de chaque ligne mal formée." },
+			},
+			{
+				label: { en: "Geometry", fr: "Géométrie" },
+				title: { en: "Ear clipping triangulation", fr: "Triangulation par ear clipping" },
+				text: { en: "Concave faces are flattened with Newell's normal, then cut ear by ear into triangles the GPU can draw.", fr: "Les faces concaves sont aplaties grâce à la normale de Newell, puis découpées oreille par oreille en triangles que le GPU sait dessiner." },
+			},
+			{
+				label: { en: "Texturing", fr: "Texture" },
+				title: { en: "Box mapping", fr: "Box mapping" },
+				text: { en: "Without UVs in the file, each triangle is textured along the axis its normal points to the most, so the texture never stretches.", fr: "Sans UV dans le fichier, chaque triangle est texturé selon l'axe vers lequel sa normale pointe le plus : la texture ne s'étire jamais." },
+			},
+			{
+				label: { en: "Shaders", fr: "Shaders" },
+				title: { en: "Grey ↔ texture transition", fr: "Transition gris ↔ texture" },
+				text: { en: "Each face gets one of 8 shades of grey, and M blends smoothly into the texture in about 0.2 second.", fr: "Chaque face reçoit une des 8 nuances de gris, et M fond en douceur vers la texture en 0,2 seconde environ." },
+			},
+			{
+				label: { en: "Math", fr: "Maths" },
+				title: { en: "Home-made math library", fr: "Une bibliothèque de maths maison" },
+				text: { en: "Vectors, 4×4 matrices, perspective, look-at and axis rotation, written without any math crate.", fr: "Vecteurs, matrices 4×4, perspective, look-at et rotation autour d'un axe, écrits sans aucune crate de maths." },
+			},
 		],
 		planet: { seed: 7, signature: "teapot" },
 		image: { video: scopTransition, poster: scopTransitionPoster },
-		alt: "Scop: the 42 logo in shades of grey, blending into its texture",
+		alt: { en: "Scop: the 42 logo in shades of grey, blending into its texture", fr: "Scop : le logo de 42 en nuances de gris, qui se fond dans sa texture" },
 		screenshots: [scopTeapot, scopPlanar, scopBoxMapping, scopEarClipping],
 		links: { github: "https://github.com/ficeloo/scop" },
 	},
 	{
 		slug: "humangl",
 		title: "HumanGL",
-		description: "A skeletal animation on our own matrix stack: a human that walks, jumps and dances, in Rust with Vulkan.",
-		longDescription: `
+		description: { en: "A skeletal animation on our own matrix stack: a human that walks, jumps and dances, in Rust with Vulkan.", fr: "Une animation squelettique sur notre propre pile de matrices : un humain qui marche, saute et danse, en Rust avec Vulkan." },
+		longDescription: {
+			en: `
 			<p>
 				<em>This project was created as part of the 42 curriculum by tcros and <a href="https://github.com/4kesan">nbacconn</a>.</em><br>
 				<br>
@@ -111,23 +145,55 @@ export const projects: ProjectData[] = [
 			<p>
 				I built the bones, the skeletons, the animations and the camera; nbacconn built the interface (Dear ImGui on our own Vulkan pipeline) and the Podman container, and we wrote the matrix stack together.
 			</p>`,
+			fr: `
+			<p>
+				<em>Ce projet a été réalisé dans le cadre du cursus de 42 par tcros et <a href="https://github.com/4kesan">nbacconn</a>.</em><br>
+				<br>
+				HumanGL explore les bases d'un <span class="accent">modèle animé</span>, de la hiérarchie de matrices jusqu'à la position de chaque partie du corps. Chaque partie du corps est le même cube, avec sa propre taille, sa couleur et sa matrice.<br>
+				<br>
+				Il part de mon Scop, et on est restés sur <strong class="accent">Vulkan</strong> pour la simple et bonne raison qu'on prend plaisir à <s>souffrir</s> comprendre les rouages de la modélisation 3D bas niveau, d'où notre choix de Rust.<br>
+			</p>
+			<p>
+				J'ai fait les os, les squelettes, les animations et la caméra ; nbacconn a fait l'interface (Dear ImGui sur notre propre pipeline Vulkan) et le conteneur Podman, et on a écrit la pile de matrices ensemble.
+			</p>`,
+		},
 		category: "Graphics",
 		tag: "Graphics  ·  Rust  ·  Vulkan",
-		year: "December 2026",
-		pitch: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.",
-		context: "42 · team of 2",
-		duration: "6 weeks",
+		year: { en: "December 2026", fr: "décembre 2026" },
+		pitch: { en: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.", fr: "Une animation squelettique construite sur notre propre pile de matrices : un humain qui marche, saute et danse, sur Vulkan avec Rust." },
+		context: { en: "42 · team of 2", fr: "42 · équipe de 2" },
+		duration: { en: "6 weeks", fr: "6 semaines" },
 		stack: ["Rust", "Vulkan", "Dear ImGui", "Podman"],
 		highlights: [
-			{ label: "Hierarchy", title: "Our own matrix stack", text: "The skeleton is a tree visited from the torso: push and pop keep each parent's transform, so when an upper arm turns, only its forearm follows." },
-			{ label: "Animation", title: "Keyframes and interpolation", text: "Each move is a list of keyframes, interpolated so it stays smooth at any frame rate: 10 moves for the human, from walk and jump to orange_justice." },
-			{ label: "Rendering", title: "One cube, one draw call per bone", text: "The GPU stores a single 1×1×1 cube, and each bone draws it with its own matrix: resizing a limb never re-uploads a vertex." },
-			{ label: "Data", title: "Bodies from files", text: "Skeletons and moves are .ron files: a woman, a man, a cat and a 312-bone apple tree in a storm, with no new code." },
-			{ label: "Tools", title: "Live editing", text: "Resize or recolour any bone at runtime from the interface, and its children stay attached." },
+			{
+				label: { en: "Hierarchy", fr: "Hiérarchie" },
+				title: { en: "Our own matrix stack", fr: "Notre propre pile de matrices" },
+				text: { en: "The skeleton is a tree visited from the torso: push and pop keep each parent's transform, so when an upper arm turns, only its forearm follows.", fr: "Le squelette est un arbre parcouru depuis le torse : push et pop gardent la transformation de chaque parent, donc quand un bras tourne, seul son avant-bras suit." },
+			},
+			{
+				label: { en: "Animation", fr: "Animation" },
+				title: { en: "Keyframes and interpolation", fr: "Keyframes et interpolation" },
+				text: { en: "Each move is a list of keyframes, interpolated so it stays smooth at any frame rate: 10 moves for the human, from walk and jump to orange_justice.", fr: "Chaque mouvement est une liste de keyframes, interpolées pour rester fluides à n'importe quel framerate : 10 mouvements pour l'humain, de la marche et du saut jusqu'à orange_justice." },
+			},
+			{
+				label: { en: "Rendering", fr: "Rendu" },
+				title: { en: "One cube, one draw call per bone", fr: "Un cube, un draw call par os" },
+				text: { en: "The GPU stores a single 1×1×1 cube, and each bone draws it with its own matrix: resizing a limb never re-uploads a vertex.", fr: "Le GPU ne stocke qu'un seul cube 1×1×1, et chaque os le dessine avec sa propre matrice : redimensionner un membre ne renvoie jamais le moindre sommet." },
+			},
+			{
+				label: { en: "Data", fr: "Données" },
+				title: { en: "Bodies from files", fr: "Des corps dans des fichiers" },
+				text: { en: "Skeletons and moves are .ron files: a woman, a man, a cat and a 312-bone apple tree in a storm, with no new code.", fr: "Squelettes et mouvements sont des fichiers .ron : une femme, un homme, un chat et un pommier de 312 os dans la tempête, sans une ligne de code en plus." },
+			},
+			{
+				label: { en: "Tools", fr: "Outils" },
+				title: { en: "Live editing", fr: "Édition en direct" },
+				text: { en: "Resize or recolour any bone at runtime from the interface, and its children stay attached.", fr: "Redimensionnez ou recolorez n'importe quel os pendant l'exécution depuis l'interface, et ses enfants restent attachés." },
+			},
 		],
 		planet: { seed: 13, signature: "figure" },
 		image: { video: hglCat, poster: hglCatPoster },
-		alt: "HumanGL: the cat, sitting, licking its paw then washing its face",
+		alt: { en: "HumanGL: the cat, sitting, licking its paw then washing its face", fr: "HumanGL : le chat, assis, qui se lèche la patte puis se débarbouille" },
 		screenshots: [
 			{ video: hglMan, poster: hglManPoster },
 			{ video: hglJump, poster: hglJumpPoster },
