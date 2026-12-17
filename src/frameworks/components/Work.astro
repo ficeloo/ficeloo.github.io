@@ -2,7 +2,7 @@
 import { pad } from '../../domain/format';
 import { isClip, statusOf, stillOf } from '../../domain/project';
 import { getMapOrder, systems } from '../../adapters/catalog';
-import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
 import { webSrcset } from '../../adapters/images';
 import { systemColor, systemKey } from '../../adapters/system-colors';
 import InProgressBadge from './InProgressBadge.astro';
@@ -44,8 +44,8 @@ const cards = await Promise.all(projects.map(async (p, i) => {
 
 const groups = systems.map((cat, g) => ({
 	id: `system-${systemKey(cat)}`,
-	name: cat,
-	label: t('map.system', { name: cat }),
+	name: systemName(lang, cat),
+	label: t('map.system', { name: systemName(lang, cat) }),
 	num: pad(g + 1),
 	color: systemColor(cat),
 	cards: cards.filter((c) => c.cat === cat),

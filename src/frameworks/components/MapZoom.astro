@@ -2,7 +2,7 @@
 import { pad } from '../../domain/format';
 import { isAnimated, webSrc } from '../../adapters/images';
 import { isClip, stillOf, type Project } from '../../domain/project';
-import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
 import InProgressBadge from './InProgressBadge.astro';
 import PlanetScene from './project/PlanetScene.astro';
 import styles from '../styles/components/map-zoom.module.css';
@@ -58,7 +58,7 @@ const cards = await Promise.all(projects.map(async (p) => ({
 							: <img data-src={s.src} data-animated={s.animated ? '' : undefined} alt={s.alt} draggable="false" />)}
 					</div>
 				</div>
-				<div class={cardStyles.meta}>{pad(i + 1)} / {pad(projects.length)} · {t('map.system', { name: p.category })}</div>
+				<div class={cardStyles.meta}>{pad(i + 1)} / {pad(projects.length)} · {t('map.system', { name: systemName(lang, p.category) })}</div>
 				<h3 class={cardStyles.title} id={`zoom-title-${i}`}><span class={cardStyles['title-text']}>{p.title}</span>{p.inProgress && <InProgressBadge />}</h3>
 				<p class={cardStyles.desc}>{p.description}</p>
 				<div class={cardStyles.tagyear}><span>{p.tag}</span><span class={cardStyles.sep}>-</span><span>{p.year}</span></div>

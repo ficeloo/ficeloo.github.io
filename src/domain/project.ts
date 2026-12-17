@@ -50,7 +50,7 @@ export interface ProjectData<T = Localized> {
 	context: T; // Solo / équipe, cadre (42, jam…), rôle
 	duration?: T;
 	playtime?: T; // Temps de jeu d'une partie complète (jeux)
-	stack: string[]; // Technos principales (compétences pour un événement) : satellites de la planète + fiche technique
+	stack: T[]; // Technos principales (compétences pour un événement) : satellites de la planète + fiche technique
 	highlights?: Highlight<T>[];
 	history?: Era<T>[]; // Histoire du projet, période par période (frise sous les highlights)
 	planet: Planet;

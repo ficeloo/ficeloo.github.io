@@ -2,7 +2,7 @@
 import { pad } from '../../domain/format';
 import { systemColor } from '../../adapters/system-colors';
 import { getMapOrder, systems as cats } from '../../adapters/catalog';
-import { getLang, localizePath, useTranslations } from '../../adapters/i18n';
+import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
 import { webSrc } from '../../adapters/images';
 import { stillOf } from '../../domain/project';
 import InProgressBadge from './InProgressBadge.astro';
@@ -41,14 +41,16 @@ const text = {
 	projects: t('map.projects'),
 	targeting: t('map.targeting'),
 	lock: t('map.lock'),
+	names: Object.fromEntries(cats.map((c) => [c, systemName(lang, c)])), // nom affiché de chaque système
 };
 
 const systems = cats.map((c, g) => ({
 	num: pad(g + 1),
-	label: c,
+	key: c,
+	label: systemName(lang, c),
 	count: pad(projects.filter((p) => p.category === c).length),
 }));
-const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.length) }, ...systems.map((s) => ({ key: s.label, label: s.label, count: s.count }))];
+const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.length) }, ...systems.map((s) => ({ key: s.key, label: s.label, count: s.count }))];
 ---
 
 <section class={styles.stage} data-starmap>
@@ -68,7 +70,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 				<div class={chromeStyles['nav-heading']}>{t('map.systems')}</div>
 				{systems.map((sys) => (
 					<button class={chromeStyles['nav-row']} type="button" data-nav-row>
-						<span class={chromeStyles['nav-dot']} style={`--c: ${systemColor(sys.label)}`}></span>
+						<span class={chromeStyles['nav-dot']} style={`--c: ${systemColor(sys.key)}`}></span>
 						<span>{sys.num}<span class={chromeStyles['nav-name']}>. {t('map.system', { name: sys.label })}</span></span>
 						<span class={chromeStyles['nav-count']}>{sys.count}</span>
 						<span class={chromeStyles['nav-bar']} data-nav-bar></span>

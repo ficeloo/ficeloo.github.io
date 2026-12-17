@@ -64,8 +64,9 @@ export const projects: ProjectData[] = [
 	{
 		slug: "scop",
 		title: "Scop",
-		description: "My first step into 3D: a home-made .obj viewer that textures and moves a model in real time, in Rust with Vulkan.",
-		longDescription: `
+		description: { en: "My first step into 3D: a home-made .obj viewer that textures and moves a model in real time, in Rust with Vulkan.", fr: "Mes premiers pas en 3D : un visualiseur .obj fait maison qui texture et fait bouger un modèle en temps réel, en Rust avec Vulkan." },
+		longDescription: {
+			en: `
 			<p>
 				<em>This project is part of the 42 curriculum.</em><br>
 				<br>
@@ -76,31 +77,64 @@ export const projects: ProjectData[] = [
 			<p>
 				The Vulkan setup follows Kyle Mayes' vulkanalia tutorial. The .obj parser, the texture loader, the math library and the triangulation are my own, and writing the README is how I came to understand the project in depth.
 			</p>`,
+			fr: `
+			<p>
+				<em>Ce projet fait partie du cursus de 42.</em><br>
+				<br>
+				Scop, c'est ma <span class="accent">première incursion dans le développement 3D</span> : une application partie de zéro qui lit un objet 3D dans un fichier .obj, le texture, et permet de le déplacer et de le faire tourner.<br>
+				<br>
+				J'ai choisi <strong class="accent">Vulkan</strong> plutôt qu'OpenGL : environ 1 000 lignes de configuration rien que pour afficher un premier triangle (contre ~100), mais une compréhension bien plus complète de la façon dont le CPU et le GPU travaillent ensemble.<br>
+			</p>
+			<p>
+				La mise en place de Vulkan suit le tutoriel vulkanalia de Kyle Mayes. Le parseur .obj, le chargement des textures, la bibliothèque de maths et la triangulation sont de moi, et c'est en écrivant le README que j'ai vraiment compris le projet en profondeur.
+			</p>`,
+		},
 		category: "Graphics",
-		tag: "Graphics  ·  Rust  ·  Vulkan",
-		year: "November 2026",
-		pitch: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.",
-		context: "Solo · 42 curriculum",
-		duration: "5 months",
+		tag: { en: "Graphics  ·  Rust  ·  Vulkan", fr: "Graphique  ·  Rust  ·  Vulkan" },
+		year: { en: "November 2026", fr: "novembre 2026" },
+		pitch: { en: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.", fr: "Une initiation à la 3D faite maison : lire un modèle .obj, le texturer et le faire bouger en temps réel, sur Vulkan avec Rust." },
+		context: { en: "Solo · 42 curriculum", fr: "Solo · cursus 42" },
+		duration: { en: "5 months", fr: "5 mois" },
 		stack: ["Rust", "Vulkan", "GLSL"],
 		highlights: [
-			{ label: "Parsing", title: "Home-made .obj loader", text: "Positions, UVs, normals and faces read from the file, with the line number of any malformed line." },
-			{ label: "Geometry", title: "Ear clipping triangulation", text: "Concave faces are flattened with Newell's normal, then cut ear by ear into triangles the GPU can draw." },
-			{ label: "Texturing", title: "Box mapping", text: "Without UVs in the file, each triangle is textured along the axis its normal points to the most, so the texture never stretches." },
-			{ label: "Shaders", title: "Grey ↔ texture transition", text: "Each face gets one of 8 shades of grey, and M blends smoothly into the texture in about 0.2 second." },
-			{ label: "Math", title: "Home-made math library", text: "Vectors, 4×4 matrices, perspective, look-at and axis rotation, written without any math crate." },
+			{
+				label: { en: "Parsing", fr: "Parsing" },
+				title: { en: "Home-made .obj loader", fr: "Un chargeur .obj fait maison" },
+				text: { en: "Positions, UVs, normals and faces read from the file, with the line number of any malformed line.", fr: "Positions, UV, normales et faces lues dans le fichier, avec le numéro de ligne de chaque ligne mal formée." },
+			},
+			{
+				label: { en: "Geometry", fr: "Géométrie" },
+				title: { en: "Ear clipping triangulation", fr: "Triangulation par ear clipping" },
+				text: { en: "Concave faces are flattened with Newell's normal, then cut ear by ear into triangles the GPU can draw.", fr: "Les faces concaves sont aplaties grâce à la normale de Newell, puis découpées oreille par oreille en triangles que le GPU sait dessiner." },
+			},
+			{
+				label: { en: "Texturing", fr: "Texture" },
+				title: { en: "Box mapping", fr: "Box mapping" },
+				text: { en: "Without UVs in the file, each triangle is textured along the axis its normal points to the most, so the texture never stretches.", fr: "Sans UV dans le fichier, chaque triangle est texturé selon l'axe vers lequel sa normale pointe le plus : la texture ne s'étire jamais." },
+			},
+			{
+				label: { en: "Shaders", fr: "Shaders" },
+				title: { en: "Grey ↔ texture transition", fr: "Transition gris ↔ texture" },
+				text: { en: "Each face gets one of 8 shades of grey, and M blends smoothly into the texture in about 0.2 second.", fr: "Chaque face reçoit une des 8 nuances de gris, et M fond en douceur vers la texture en 0,2 seconde environ." },
+			},
+			{
+				label: { en: "Math", fr: "Maths" },
+				title: { en: "Home-made math library", fr: "Une bibliothèque de maths maison" },
+				text: { en: "Vectors, 4×4 matrices, perspective, look-at and axis rotation, written without any math crate.", fr: "Vecteurs, matrices 4×4, perspective, look-at et rotation autour d'un axe, écrits sans aucune crate de maths." },
+			},
 		],
 		planet: { seed: 7, signature: "teapot" },
 		image: { video: scopTransition, poster: scopTransitionPoster },
-		alt: "Scop: the 42 logo in shades of grey, blending into its texture",
+		alt: { en: "Scop: the 42 logo in shades of grey, blending into its texture", fr: "Scop : le logo de 42 en nuances de gris, qui se fond dans sa texture" },
 		screenshots: [scopTeapot, scopPlanar, scopBoxMapping, scopEarClipping],
 		links: { github: "https://github.com/ficeloo/scop" },
 	},
 	{
 		slug: "humangl",
 		title: "HumanGL",
-		description: "A skeletal animation on our own matrix stack: a human that walks, jumps and dances, in Rust with Vulkan.",
-		longDescription: `
+		description: { en: "A skeletal animation on our own matrix stack: a human that walks, jumps and dances, in Rust with Vulkan.", fr: "Une animation squelettique sur notre propre pile de matrices : un humain qui marche, saute et danse, en Rust avec Vulkan." },
+		longDescription: {
+			en: `
 			<p>
 				<em>This project was created as part of the 42 curriculum by tcros and <a href="https://github.com/4kesan">nbacconn</a>.</em><br>
 				<br>
@@ -111,23 +145,55 @@ export const projects: ProjectData[] = [
 			<p>
 				I built the bones, the skeletons, the animations and the camera; nbacconn built the interface (Dear ImGui on our own Vulkan pipeline) and the Podman container, and we wrote the matrix stack together.
 			</p>`,
+			fr: `
+			<p>
+				<em>Ce projet a été réalisé dans le cadre du cursus de 42 par tcros et <a href="https://github.com/4kesan">nbacconn</a>.</em><br>
+				<br>
+				HumanGL explore les bases d'un <span class="accent">modèle animé</span>, de la hiérarchie de matrices jusqu'à la position de chaque partie du corps. Chaque partie du corps est le même cube, avec sa propre taille, sa couleur et sa matrice.<br>
+				<br>
+				Il part de mon Scop, et on est restés sur <strong class="accent">Vulkan</strong> pour la simple et bonne raison qu'on prend plaisir à <s>souffrir</s> comprendre les rouages de la modélisation 3D bas niveau, d'où notre choix de Rust.<br>
+			</p>
+			<p>
+				J'ai fait les os, les squelettes, les animations et la caméra ; nbacconn a fait l'interface (Dear ImGui sur notre propre pipeline Vulkan) et le conteneur Podman, et on a écrit la pile de matrices ensemble.
+			</p>`,
+		},
 		category: "Graphics",
-		tag: "Graphics  ·  Rust  ·  Vulkan",
-		year: "December 2026",
-		pitch: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.",
-		context: "42 · team of 2",
-		duration: "6 weeks",
+		tag: { en: "Graphics  ·  Rust  ·  Vulkan", fr: "Graphique  ·  Rust  ·  Vulkan" },
+		year: { en: "December 2026", fr: "décembre 2026" },
+		pitch: { en: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.", fr: "Une animation squelettique construite sur notre propre pile de matrices : un humain qui marche, saute et danse, sur Vulkan avec Rust." },
+		context: { en: "42 · team of 2", fr: "42 · équipe de 2" },
+		duration: { en: "6 weeks", fr: "6 semaines" },
 		stack: ["Rust", "Vulkan", "Dear ImGui", "Podman"],
 		highlights: [
-			{ label: "Hierarchy", title: "Our own matrix stack", text: "The skeleton is a tree visited from the torso: push and pop keep each parent's transform, so when an upper arm turns, only its forearm follows." },
-			{ label: "Animation", title: "Keyframes and interpolation", text: "Each move is a list of keyframes, interpolated so it stays smooth at any frame rate: 10 moves for the human, from walk and jump to orange_justice." },
-			{ label: "Rendering", title: "One cube, one draw call per bone", text: "The GPU stores a single 1×1×1 cube, and each bone draws it with its own matrix: resizing a limb never re-uploads a vertex." },
-			{ label: "Data", title: "Bodies from files", text: "Skeletons and moves are .ron files: a woman, a man, a cat and a 312-bone apple tree in a storm, with no new code." },
-			{ label: "Tools", title: "Live editing", text: "Resize or recolour any bone at runtime from the interface, and its children stay attached." },
+			{
+				label: { en: "Hierarchy", fr: "Hiérarchie" },
+				title: { en: "Our own matrix stack", fr: "Notre propre pile de matrices" },
+				text: { en: "The skeleton is a tree visited from the torso: push and pop keep each parent's transform, so when an upper arm turns, only its forearm follows.", fr: "Le squelette est un arbre parcouru depuis le torse : push et pop gardent la transformation de chaque parent, donc quand un bras tourne, seul son avant-bras suit." },
+			},
+			{
+				label: { en: "Animation", fr: "Animation" },
+				title: { en: "Keyframes and interpolation", fr: "Keyframes et interpolation" },
+				text: { en: "Each move is a list of keyframes, interpolated so it stays smooth at any frame rate: 10 moves for the human, from walk and jump to orange_justice.", fr: "Chaque mouvement est une liste de keyframes, interpolées pour rester fluides à n'importe quel framerate : 10 mouvements pour l'humain, de la marche et du saut jusqu'à orange_justice." },
+			},
+			{
+				label: { en: "Rendering", fr: "Rendu" },
+				title: { en: "One cube, one draw call per bone", fr: "Un cube, un draw call par os" },
+				text: { en: "The GPU stores a single 1×1×1 cube, and each bone draws it with its own matrix: resizing a limb never re-uploads a vertex.", fr: "Le GPU ne stocke qu'un seul cube 1×1×1, et chaque os le dessine avec sa propre matrice : redimensionner un membre ne renvoie jamais le moindre sommet." },
+			},
+			{
+				label: { en: "Data", fr: "Données" },
+				title: { en: "Bodies from files", fr: "Des corps dans des fichiers" },
+				text: { en: "Skeletons and moves are .ron files: a woman, a man, a cat and a 312-bone apple tree in a storm, with no new code.", fr: "Squelettes et mouvements sont des fichiers .ron : une femme, un homme, un chat et un pommier de 312 os dans la tempête, sans une ligne de code en plus." },
+			},
+			{
+				label: { en: "Tools", fr: "Outils" },
+				title: { en: "Live editing", fr: "Édition en direct" },
+				text: { en: "Resize or recolour any bone at runtime from the interface, and its children stay attached.", fr: "Redimensionnez ou recolorez n'importe quel os pendant l'exécution depuis l'interface, et ses enfants restent attachés." },
+			},
 		],
 		planet: { seed: 13, signature: "figure" },
 		image: { video: hglCat, poster: hglCatPoster },
-		alt: "HumanGL: the cat, sitting, licking its paw then washing its face",
+		alt: { en: "HumanGL: the cat, sitting, licking its paw then washing its face", fr: "HumanGL : le chat, assis, qui se lèche la patte puis se débarbouille" },
 		screenshots: [
 			{ video: hglMan, poster: hglManPoster },
 			{ video: hglJump, poster: hglJumpPoster },
@@ -162,11 +228,11 @@ export const projects: ProjectData[] = [
 			</div>`,
 			fr: `
 			<p>
-				Stellar Drift est mon <span class="accent">premier jeu fait de A à Z</span> : une reprise volontairement minimaliste d'<em>Asteroids</em> d'Atari. On nettoie des vagues successives d'astéroïdes, et on survit le plus longtemps possible.<br>
+				Stellar Drift est mon <span class="accent">premier jeu fait de A à Z</span> : une reprise volontairement minimaliste d'<em>Asteroids</em> d'Atari. On enchaîne les vagues d'astéroïdes, et on survit le plus longtemps possible.<br>
 				<br>
-				Le but était avant tout d'apprendre. Garder un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
+				Le but était avant tout d'apprendre. Faire un petit jeu m'a permis de me concentrer sur l'<strong class="accent">ECS</strong> (Entity Component System) et sur <strong class="accent">Bevy</strong>, un moteur écrit en Rust. Donc pas de score, pas de nouveaux ennemis, pas de particules : c'est un choix.<br>
 				<br>
-				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly ! Si c'était à refaire, je commencerais par la machine à états, car c'est elle qui structure tout le reste.<br>
+				Au départ, c'était un prototype sans vraie fin de partie. La refonte en a fait un jeu complet et publié, <strong class="accent">jouable dans le navigateur</strong> : mon premier portage en WebAssembly !<br> En revanche, je dois dire que si c'était à refaire, je commencerais directement par la machine à états, car c'est elle qui structure tout le reste.<br>
 			</p>
 			<div>
 				Crédits :
@@ -177,13 +243,13 @@ export const projects: ProjectData[] = [
 			</div>`,
 		},
 		category: "Game",
-		tag: "Game  ·  Rust  ·  Arcade",
-		year: "June 2026",
+		tag: { en: "Game  ·  Rust  ·  Arcade", fr: "Jeu  ·  Rust  ·  Arcade" },
+		year: { en: "June 2026", fr: "juin 2026" },
 		pitch: {
 			en: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy: my first game made from start to finish.",
 			fr: "Une reprise minimaliste d'Asteroids d'Atari, en Rust avec Bevy : mon premier jeu fait de A à Z.",
 		},
-		context: "Solo · personal project",
+		context: { en: "Solo · personal project", fr: "Solo · projet perso" },
 		duration: { en: "3.5 months, alongside my studies", fr: "3 mois et demi, en parallèle de mes études" },
 		stack: ["Rust", "Bevy", "ECS", "Rapier2D"],
 		// Textes tirés du README et du GDD du dépôt, vérifiés dans le code
@@ -217,7 +283,7 @@ export const projects: ProjectData[] = [
 				title: { en: "Shooting makes it harder", fr: "Tirer complique tout" },
 				text: {
 					en: "A large asteroid splits into 2 medium ones, and each of those into 2 small ones. Clearing a wave creates its own peak of intensity.",
-					fr: "Un grand astéroïde se scinde en 2 moyens, et chaque moyen en 2 petits. Nettoyer une vague crée donc son propre pic d'intensité.",
+					fr: "Un grand astéroïde se scinde en 2 moyens, et chaque moyen en 2 petits. Chaque vague a donc son propre pic de tension.",
 				},
 			},
 			{
@@ -225,13 +291,13 @@ export const projects: ProjectData[] = [
 				title: { en: "An engine you can hear", fr: "Un moteur qui s'entend" },
 				text: {
 					en: "The engine gets louder and higher-pitched as the ship speeds up, on top of the laser and the impacts.",
-					fr: "Le moteur devient plus fort et plus aigu quand le vaisseau accélère, en plus du laser et des impacts.",
+					fr: "Le moteur monte en volume et dans les aigus quand le vaisseau accélère, en plus des sons du laser et des impacts.",
 				},
 			},
 		],
 		planet: { seed: 11, signature: "ship", retrograde: true, belt: true },
 		image: { video: sdClip, poster: sdPoster },
-		alt: "Stellar Drift gameplay: a spaceship shooting at asteroids",
+		alt: { en: "Stellar Drift gameplay: a spaceship shooting at asteroids", fr: "Gameplay de Stellar Drift : un vaisseau qui tire sur des astéroïdes" },
 		screenshots: [sdMenu, sdPlaying, sdPause, sdGameOver],
 		links: { itch: "https://ficelo.itch.io/stellar-drift", github: "https://github.com/ficeloo/stellar_drift", gdd: "https://github.com/ficeloo/stellar_drift/blob/master/doc/GDD.md" },
 		embedUrl: "https://itch.io/embed-upload/17819152?color=191a1c",
@@ -272,15 +338,15 @@ export const projects: ProjectData[] = [
 			<p>
 				<em>Réalisé par Cyprien, Marion, Noé et Théophile pendant la GMTK Game Jam 2026.</em><br>
 				<br>
-				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a fini au dernier moment.<br>
+				Endgame a été créé en <span class="accent">moins de 96 heures</span>, sur le thème « Count Down », et on s'est tellement investis qu'on l'a rendu au dernier moment.<br>
 				<br>
-				Ici, le jeu se présente comme un ami, présent pour accompagner le joueur pendant sa partie. Enfin, c'est ce qu'il essaie de nous faire croire, en tout cas...<br>
+				Ici, le jeu est comme un ami, présent pour accompagner le joueur pendant sa partie. Et comme tous les amis, il a sa part de conflits internes...<br>
 				<br>
 				Il reprend les mécaniques d'un jeu de plateforme, mais on espère surtout que son <strong class="accent">thème et son histoire</strong> parleront à ceux qui iront jusqu'au bout. On a découvert <strong class="accent">Godot</strong> pour cette jam.<br>
 				<br>
-				C'était ma première game jam, et j'ai adoré. J'ai pu, en quelque sorte, suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
+				C'était ma première game jam, et j'ai adoré. J'ai pu suivre en accéléré toutes les étapes de la création d'un jeu : de la conception narrative à la composition musicale, en passant par le code. De mon côté, je me suis surtout occupé du <strong class="accent">code</strong> et de la conception de certains niveaux. J'ai aussi mis en place de petits outils pour aider l'équipe à avancer plus vite.<br>
 				<br>
-				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il faudrait jeter ces 4 jours de boulot.<br>
+				Nous étions à bout de forces à la fin de la jam. Après une nuit entière à coder et à finir les niveaux, le doublage et la musique, il fallait encore comprendre comment exporter le jeu vers itch.io : on l'a rendu <span class="accent">3 minutes avant la fin</span> ! J'ai vraiment cru qu'il allait falloir jeter ces 4 jours de boulot.<br>
 			</p>
 			<div>
 				Crédits :
@@ -293,8 +359,8 @@ export const projects: ProjectData[] = [
 			</div>`,
 		},
 		category: "Game",
-		tag: "Game  ·  Godot  ·  Game Jam",
-		year: "July 2026",
+		tag: { en: "Game  ·  Godot  ·  Game Jam", fr: "Jeu  ·  Godot  ·  Game jam" },
+		year: { en: "July 2026", fr: "juillet 2026" },
 		pitch: {
 			en: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, on the theme “Count Down”, where the game itself talks to you.",
 			fr: "Un jeu de plateforme fait en moins de 96 heures pour la GMTK Game Jam 2026, sur le thème « Count Down », où le jeu lui-même vous parle.",
@@ -310,7 +376,7 @@ export const projects: ProjectData[] = [
 				title: { en: "The game is the narrator", fr: "Le jeu est le narrateur" },
 				text: {
 					en: "The game talks to you in every level, with recorded voice lines and subtitles. A helpful guide at first... until you wonder why it cares so much about your time.",
-					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse autant.",
+					fr: "Le jeu vous parle à chaque niveau, avec des répliques enregistrées et sous-titrées. Un guide serviable au début... jusqu'à ce qu'on se demande pourquoi votre temps l'intéresse tant.",
 				},
 			},
 			{
@@ -333,8 +399,8 @@ export const projects: ProjectData[] = [
 				label: { en: "Genres", fr: "Genres" },
 				title: { en: "The game changes genre", fr: "Le jeu change de genre" },
 				text: {
-					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one, where the character “wasn't meant to be played like that”, and a clicker.",
-					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits : un en 3D, où le personnage « n'était pas fait pour être joué comme ça », et un clicker.",
+					en: "To make you give up, the game drops its own rules: a top-down level, then two levels I made: a 3D one and a clicker.",
+					fr: "Pour vous faire abandonner, le jeu casse ses propres règles : un niveau vu de dessus, puis deux niveaux que j'ai faits, un en 3D et un clicker.",
 				},
 			},
 			{
@@ -395,7 +461,7 @@ export const projects: ProjectData[] = [
 		},
 		category: "Web",
 		tag: "Web  ·  TypeScript  ·  Full-stack",
-		year: "May 2026",
+		year: { en: "May 2026", fr: "mai 2026" },
 		pitch: {
 			en: "A real-time multiplayer web platform built around our own game, Pixel Fight: I was the Product Owner, and I made the game.",
 			fr: "Une plateforme web multijoueur en temps réel, construite autour de notre propre jeu, Pixel Fight : j'en étais le Product Owner, et j'ai fait le jeu.",
@@ -433,7 +499,7 @@ export const projects: ProjectData[] = [
 				title: { en: "From the queue to the score", fr: "De la file d'attente au score" },
 				text: {
 					en: "Rooms go from waiting to a 10-second countdown, then the game and the final score. A player who leaves mid-game loses their whole territory.",
-					fr: "Les salles passent de l'attente à un compte à rebours de 10 secondes, puis à la partie et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
+					fr: "Une partie passe de l'attente à un compte à rebours de 10 secondes, puis au jeu et au score final. Un joueur qui quitte en pleine partie perd tout son territoire.",
 				},
 			},
 			{
@@ -447,7 +513,7 @@ export const projects: ProjectData[] = [
 		],
 		planet: { seed: 5, signature: "station", rings: 3 },
 		image: ftHome,
-		alt: "Home page of the Ft_Transcendence project",
+		alt: { en: "Home page of the Ft_Transcendence project", fr: "Page d'accueil du projet Ft_Transcendence" },
 		screenshots: [ftAccount, ftGame, ftWin, ftChat, ftPrivacy],
 		links: { github: "https://github.com/pixel-fight42/ft_transcendance/" },
 	},
@@ -486,102 +552,102 @@ export const projects: ProjectData[] = [
 		},
 		category: "Web",
 		tag: "Web  ·  Astro  ·  TypeScript",
-		year: "May 2026",
-		pitch: "A young developer's dreams, laid out as a small universe to explore.",
-		context: "Solo · personal project",
+		year: { en: "May 2026", fr: "mai 2026" },
+		pitch: { en: "A young developer's dreams, laid out as a small universe to explore.", fr: "Les rêves d'un jeune développeur, réunis dans un petit univers à explorer." },
+		context: { en: "Solo · personal project", fr: "Solo · projet perso" },
 		duration: { en: "Alongside my studies", fr: "En parallèle de mes études" },
 		stack: ["Astro", "TypeScript"],
 		history: [
 			{
-				title: "On my own",
-				period: "May → June 2026",
+				title: { en: "On my own", fr: "Tout seul" },
+				period: { en: "May → June 2026", fr: "mai → juin 2026" },
 				entries: [
 					{
-						date: "11 May 2026",
-						title: "Under construction",
+						date: { en: "11 May 2026", fr: "11 mai 2026" },
+						title: { en: "Under construction", fr: "En construction" },
 						text: {
 							en: "<p>A header, a colour, two fonts and one line of text: the first page of the site.</p><p><em>Before that, there were several days of research and thinking about how to show off my famous projects.</em></p>",
 							fr: "<p>Un en-tête, une couleur, deux polices et une ligne de texte : la première page du site.</p><p><em>Avant cela, il y a eu plusieurs jours de recherches et de réflexions sur la manière d'exposer mes fameux projets.</em></p>",
 						},
-						photo: { image: pfConstruction, alt: "The first page of the site: a header and the words « Site en construction »" },
+						photo: { image: pfConstruction, alt: { en: "The first page of the site: a header and the words « Site en construction »", fr: "La première page du site : un en-tête et les mots « Site en construction »" } },
 					},
 					{
-						date: "20 May 2026",
-						title: "A first Work section",
+						date: { en: "20 May 2026", fr: "20 mai 2026" },
+						title: { en: "A first Work section", fr: "Une première section Work" },
 						text: {
 							en: "<p>One big image per project, left then right, with placeholders to find the layout.</p><p><em>There we go, the site is starting to look a bit like a portfolio... even if you can tell I have zero appetite for web design haha</em></p>",
 							fr: "<p>Une grande image par projet, à gauche puis à droite, avec des images provisoires pour trouver la mise en page.</p><p><em>Ça y est, le site commence un peu à ressembler à un portfolio... même si on voit que je n'ai aucune appétence pour le web design haha</em></p>",
 						},
-						photo: { image: pfFirstWork, alt: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right" },
+						photo: { image: pfFirstWork, alt: { en: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right", fr: "La première section Work : deux très grandes images PLACE HOLDER, une à gauche, une à droite" } },
 					},
 					{
-						date: "26 May 2026",
-						title: "The Hero takes shape",
+						date: { en: "26 May 2026", fr: "26 mai 2026" },
+						title: { en: "The Hero takes shape", fr: "Le Hero prend forme" },
 						text: {
 							en: "<p>Who I am, what I am learning and what I am looking for, on one screen: an almost perfect Hero!</p><p><em>I have to admit I was super proud of this Hero, I'd put quite a lot of effort into a home page that makes you want to stay, and I was really happy with the result!</em></p>",
 							fr: "<p>Qui je suis, ce que j'apprends et ce que je cherche, sur un seul écran : un Hero presque parfait !</p><p><em>J'avoue que j'étais super fier du Hero, j'avais mis pas mal d'efforts dedans pour avoir une page d'accueil qui donne envie, et j'étais très content du résultat !</em></p>",
 						},
-						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
+						photo: { image: pfFirstHero, alt: { en: "The first finished Hero, on a plain navy background", fr: "Le premier Hero terminé, sur un fond bleu marine uni" } },
 					},
 					{
-						date: "8 Jun 2026",
-						title: "Real projects, staggered",
+						date: { en: "8 Jun 2026", fr: "8 juin 2026" },
+						title: { en: "Real projects, staggered", fr: "De vrais projets, en quinconce" },
 						text: {
 							en: "<p>Real images replace the placeholders, smaller, so the text has room to breathe.</p><p><em>This is where I struggled a lot to size the images properly. On top of that, I wanted a mini presentation GIF for a dynamic look. I found out later that it was killing performance like crazy. Today they're small videos, 5 to 8 times lighter!</em></p>",
 							fr: "<p>Les vraies images remplacent les provisoires, en plus petit, pour laisser respirer le texte.</p><p><em>Ici, j'ai eu beaucoup de mal à dimensionner correctement les images. En plus de ça, je voulais un mini GIF de présentation pour un rendu dynamique. J'ai su par la suite que ça faisait perdre en performance de zinzin. Aujourd'hui, ce sont de petites vidéos, 5 à 8 fois plus légères !</em></p>",
 						},
-						photo: { image: pfStaggered, alt: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right" },
+						photo: { image: pfStaggered, alt: { en: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right", fr: "La liste des projets en quinconce : Stellar Drift avec son image à gauche, Ft_Transcendence avec son image à droite" } },
 					},
 					{
-						date: "9 Jun 2026",
-						title: "Project pages and ficelo.dev",
+						date: { en: "9 Jun 2026", fr: "9 juin 2026" },
+						title: { en: "Project pages and ficelo.dev", fr: "Pages projet et ficelo.dev" },
 						text: {
 							en: "<p>Each project gets its own page, and the site moves to its own <strong>domain name</strong>.</p><p><em>This is where I really felt my start in the professional world: my own domain name! Can you imagine? I was taking my very first step in a world I had built myself!</em></p>",
 							fr: "<p>Chaque projet a sa propre page, et le site passe sur son propre <strong>nom de domaine</strong>.</p><p><em>C'est à partir d'ici que j'ai vraiment ressenti mon départ dans le monde professionnel, mon propre nom de domaine ! Vous imaginez ? Je faisais mon tout premier pas dans un monde que j'avais construit moi-même !</em></p>",
 						},
-						photo: { image: pfFirstProject, alt: "The first project page, for Stellar Drift" },
+						photo: { image: pfFirstProject, alt: { en: "The first project page, for Stellar Drift", fr: "La première page projet, celle de Stellar Drift" } },
 					},
 				],
 			},
 			{
-				title: "With an AI assistant, from my design and direction",
-				period: "September → December 2026",
+				title: { en: "With an AI assistant, from my design and direction", fr: "Avec un agent IA, à partir de mon design et de ma direction" },
+				period: { en: "September → December 2026", fr: "septembre → décembre 2026" },
 				entries: [
 					{
-						date: "30 Sep 2026",
-						title: "The star map",
+						date: { en: "30 Sep 2026", fr: "30 sept. 2026" },
+						title: { en: "The star map", fr: "La star map" },
 						text: {
 							en: "<p>The project list becomes a <strong>space map</strong> you travel through by scrolling.</p><p><em>If I was going to use AI, it might as well be grand! I admit I aimed a bit too big at first, but it was a real pleasure to add loads of beautiful new visual elements.</em></p>",
 							fr: "<p>La liste des projets devient une <strong>carte de l'espace</strong> qu'on parcourt en scrollant.</p><p><em>Quitte à utiliser l'IA, autant que ça soit grandiose ! J'avoue que j'ai vu un peu trop gros au début, mais c'était un réel plaisir de pouvoir ajouter plein de nouveaux éléments visuels super jolis.</em></p>",
 						},
-						photo: { image: pfStarMap, alt: "The first version of the star map, with two systems" },
+						photo: { image: pfStarMap, alt: { en: "The first version of the star map, with two systems", fr: "La première version de la star map, avec deux systèmes" } },
 					},
 					{
-						date: "7 Oct 2026",
-						title: "A planet per project",
+						date: { en: "7 Oct 2026", fr: "7 oct. 2026" },
+						title: { en: "A planet per project", fr: "Une planète par projet" },
 						text: {
 							en: "<p>Project pages become mission files, each one with <strong>its own planet</strong>.</p><p><em>The start of a real visual identity for each project, and all that while I was adding my school projects.</em></p>",
 							fr: "<p>Les pages projet deviennent des dossiers de mission, chacune avec <strong>sa planète</strong>.</p><p><em>C'est le début d'une vraie identité visuelle pour chacun des projets, et tout ça pendant que j'ajoutais mes projets d'école.</em></p>",
 						},
-						photo: { image: pfProjectPage, alt: "The Stellar Drift page with its planet and spec sheet" },
+						photo: { image: pfProjectPage, alt: { en: "The Stellar Drift page with its planet and spec sheet", fr: "La page de Stellar Drift, avec sa planète et sa fiche technique" } },
 					},
 					{
-						date: "16 Oct 2026",
-						title: "Nebulas and planet zoom",
+						date: { en: "16 Oct 2026", fr: "16 oct. 2026" },
+						title: { en: "Nebulas and planet zoom", fr: "Nébuleuses et zoom sur les planètes" },
 						text: {
 							en: "<p>Each system gets its colour and its nebula, and the camera can <strong>dive down to a planet</strong>.</p><p><em>This is where I told myself I was overdoing it: too many animations, too many visual effects, too much time spent polishing tiny details...</em></p>",
 							fr: "<p>Chaque système a sa couleur et sa nébuleuse, et la caméra peut <strong>plonger vers une planète</strong>.</p><p><em>C'est ici que je me suis dit que j'en faisais trop : trop d'animations, trop d'effets visuels, trop de temps passé à améliorer des petits détails...</em></p>",
 						},
-						photo: { image: pfZoom, alt: "The close-up of the Stellar Drift planet, inside a purple nebula" },
+						photo: { image: pfZoom, alt: { en: "The close-up of the Stellar Drift planet, inside a purple nebula", fr: "La vue rapprochée de la planète de Stellar Drift, dans une nébuleuse violette" } },
 					},
 					{
-						date: "11 Dec 2026",
-						title: "Projects first",
+						date: { en: "11 Dec 2026", fr: "11 déc. 2026" },
+						title: { en: "Projects first", fr: "Les projets d'abord" },
 						text: {
 							en: "<p>The projects are back on the home page, and the star map gets <strong>a page of its own</strong>.</p><p><em>The star map was interesting to build, but a friend pointed out that it took too many clicks to see one of my projects. So I put everything on the home page and gave the star map its own page: it was much better that way!</em></p>",
 							fr: "<p>Les projets reviennent sur l'accueil, et la star map a <strong>sa propre page</strong>.</p><p><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
 						},
-						photo: { image: pfProjectList, alt: "The project list on the home page, with Scop and HumanGL in front" },
+						photo: { image: pfProjectList, alt: { en: "The project list on the home page, with Scop and HumanGL in front", fr: "La liste des projets sur l'accueil, avec Scop et HumanGL en avant" } },
 					},
 				],
 			},
@@ -589,7 +655,7 @@ export const projects: ProjectData[] = [
 		planet: { seed: 9, signature: "beacon", rings: 1 },
 		inProgress: true,
 		image: pfCover,
-		alt: "The star map of the portfolio",
+		alt: { en: "The star map of the portfolio", fr: "La star map du portfolio" },
 		links: { github: "https://github.com/ficeloo/ficeloo.github.io" },
 	},
 	{
@@ -626,15 +692,15 @@ export const projects: ProjectData[] = [
 			</p>`,
 		},
 		category: "IRL",
-		tag: "IRL  ·  Radio  ·  Live show",
-		year: "June 2026",
+		tag: { en: "IRL  ·  Radio  ·  Live show", fr: "IRL  ·  Radio  ·  Émission live" },
+		year: { en: "June 2026", fr: "juin 2026" },
 		pitch: {
 			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
 			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant un public, à la Philharmonie de Paris.",
 		},
-		context: "La Balise · Philharmonie de Paris · 7 interviewers",
-		duration: "3 months of training · 62-minute show",
-		stack: ["Interview", "Narration", "Live radio"],
+		context: { en: "La Balise · Philharmonie de Paris · 7 interviewers", fr: "La Balise · Philharmonie de Paris · 7 intervieweurs" },
+		duration: { en: "3 months of training · 62-minute show", fr: "3 mois de formation · 62 minutes d'émission" },
+		stack: ["Interview", "Narration", { en: "Live radio", fr: "Radio en direct" }],
 		planet: { seed: 17, signature: "mic", signs: ["mic", "radio", "onair", "phones", "sine", "clock"] },
 		image: lbInterview,
 		alt: {
@@ -672,17 +738,17 @@ export const projects: ProjectData[] = [
 		},
 		category: "IRL",
 		tag: "IRL  ·  Association  ·  LAN & game jams",
-		year: "Since May 2026",
+		year: { en: "Since May 2026", fr: "Depuis mai 2026" },
 		pitch: {
 			en: "A student association at 42 Paris that brings players together, from LAN parties to game jams.",
 			fr: "Une association étudiante de 42 Paris qui rassemble les joueurs, des LAN aux game jams.",
 		},
-		context: "Student association · 42 Paris · co-founder",
+		context: { en: "Student association · 42 Paris · co-founder", fr: "Association étudiante · 42 Paris · cofondateur" },
 		ongoing: true,
-		stack: ["Partnerships", "Casting", "Stage control", "Front-end"],
+		stack: [{ en: "Partnerships", fr: "Partenariats" }, { en: "Casting", fr: "Cast" }, { en: "Stage control", fr: "Régie" }, "Front-end"],
 		planet: { seed: 41, signature: "joystick", signs: ["joystick", "rj45", "gg", "trophy", "chrono", "pad"] },
 		image: gnlCover,
-		alt: "The home page of the GetNextLan website",
+		alt: { en: "The home page of the GetNextLan website", fr: "La page d'accueil du site de GetNextLan" },
 		links: { site: "https://getnextlan.fr" },
 	},
 ]

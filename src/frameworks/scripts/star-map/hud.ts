@@ -25,7 +25,7 @@ export function createHud(st: MapState, els: MapEls, text: Text) {
 		const hudOp = st.zoomOn ? 0 : clamp(1 - Math.abs(u - U[kN]) * 3, 0, 1);
 		if (hudEl) css(hudEl, 'opacity', hudOp.toFixed(3));
 		const cur = P[ord[kN]];
-		txt(hud.cat, text.selected + ' · ' + cur.num + ' · ' + cur.cat);
+		txt(hud.cat, text.selected + ' · ' + cur.num + ' · ' + (text.names[cur.cat] ?? cur.cat));
 		if (hud.img && hud.img.getAttribute('src') !== cur.img) { hud.img.src = cur.img; hud.img.alt = cur.alt; }
 		txt(hud.title, cur.title);
 		txt(hud.tag, cur.tag);

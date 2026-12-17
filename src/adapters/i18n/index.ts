@@ -25,6 +25,13 @@ export function useTranslations(lang: Lang) {
 		(dictionaries[lang][key] ?? en[key]).replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
+/** Nom affiché d'un système : systemName('fr', 'Graphics') → « Graphique ».
+ *  La catégorie (projects.ts) reste la clé des couleurs et des filtres ; une catégorie sans traduction s'affiche telle quelle. */
+export function systemName(lang: Lang, category: string) {
+	const key = `system.${category}`;
+	return key in en ? useTranslations(lang)(key as UiKey) : category;
+}
+
 /** Ajoute le « / » final d'une page (avant un éventuel #ancre) : c'est l'adresse que sert GitHub Pages,
  *  sans lui chaque lien passe par une redirection 301. '/legal' → '/legal/', '/#work' reste '/#work'. */
 const withSlash = (path: string) => path.replace(/^([^#?]*?)\/?([#?].*)?$/, (_, page: string, rest = '') => `${page}/${rest}`);
