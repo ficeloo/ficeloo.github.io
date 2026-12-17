@@ -454,14 +454,36 @@ export const projects: ProjectData[] = [
 	{
 		slug: "portfolio",
 		title: "ficelo.dev",
-		// TODO (Théophile) : texte à écrire (garder la phrase de transparence sur la refonte).
-		description: "[PLACEHOLDER] This portfolio: a scroll-driven star map built with Astro.",
-		longDescription: `
+		description: {
+			en: "Here's my portfolio: a map of space to explore! I hope you'll enjoy uncovering its secrets...",
+			fr: "Voici mon portfolio : une carte de l'espace à explorer ! J'espère que vous aimerez découvrir ses secrets...",
+		},
+		longDescription: {
+			en: `
 			<p>
-				[PLACEHOLDER] The site you are browsing: projects laid out as a space map you travel through by scrolling, built with Astro. Full write-up coming soon.<br>
+				A little meta moment here: you are browsing the project page of the portfolio itself!<br>
 				<br>
-				<em>I built the first version on my own. The 2026 redesign was developed with an AI coding assistant (Claude Code), from my design and direction.</em><br>
+				I decided to create my portfolio towards the end of my common core at 42. I wanted to start a career in video games, and having my own site to gather all my projects in one place was ideal!<br>
+				<br>
+				I started by following tutorials online, learning Astro, HTML and CSS, and developing my own style: the choice of typeface, colours, visual direction. Overall, the site had to convey my vision and make people dream: space came naturally as the main theme.<br>
+				<br>
+				As the months went by, I learned solid basics in web design, but I wasn't satisfied. I was juggling my projects, school and my personal life, and front-end work was really wearing me out: it didn't make me want to keep working on the site at all.<br>
+				<br>
+				So I decided to use Claude Code to help me develop the portfolio. It wrote the code, and I kept the design, the direction and every decision. It was really interesting to see how an AI agent could work, and a bit scary too: I was shocked by how much it could do.
 			</p>`,
+			fr: `
+			<p>
+				Petite mise en abyme ici : vous êtes en train de parcourir la page projet du portfolio lui-même !<br>
+				<br>
+				J'ai décidé de créer mon portfolio vers la fin de mon tronc commun à l'école 42. Je voulais commencer une carrière dans le jeu vidéo, et avoir mon propre site pour centraliser tous mes projets, c'était l'idéal !<br>
+				<br>
+				J'ai commencé par suivre des tutos sur internet, apprendre Astro, le HTML et le CSS, et développer mon propre style : le choix de la typo, des couleurs, de l'orientation visuelle. Globalement, le site devait transmettre ma vision et faire rêver : c'est tout naturellement que j'ai choisi l'espace comme thème principal.<br>
+				<br>
+				Au fur et à mesure des mois, j'ai appris de bonnes bases en web design, mais je n'étais pas satisfait. Je devais jongler entre mes projets, les cours et ma vie perso, et le front m'épuisait vraiment : ça ne me donnait pas du tout envie de continuer le site.<br>
+				<br>
+				J'ai alors pris la décision d'utiliser Claude Code pour m'aider à développer le portfolio. Lui écrivait le code, et moi je gardais le design, la direction et chaque décision. C'était très intéressant de voir comment un agent IA pouvait travailler, et un peu flippant aussi : j'ai été choqué de l'étendue de ses capacités.
+			</p>`,
+		},
 		category: "Web",
 		tag: "Web  ·  Astro  ·  TypeScript",
 		year: "May 2026",
@@ -478,25 +500,37 @@ export const projects: ProjectData[] = [
 					{
 						date: "11 May 2026",
 						title: "Under construction",
-						text: "<p>[PLACEHOLDER] A header, a colour, two fonts and one line of text: the first page of the site.</p>",
+						text: {
+							en: "<p>A header, a colour, two fonts and one line of text: the first page of the site.<br><br><em>Before that, there were several days of research and thinking about how to show off my famous projects.</em></p>",
+							fr: "<p>Un en-tête, une couleur, deux polices et une ligne de texte : la première page du site.<br><br><em>Avant cela, il y a eu plusieurs jours de recherches et de réflexions sur la manière d'exposer mes fameux projets.</em></p>",
+						},
 						photo: { image: pfConstruction, alt: "The first page of the site: a header and the words « Site en construction »" },
 					},
 					{
 						date: "20 May 2026",
 						title: "A first Work section",
-						text: "<p>[PLACEHOLDER] One big image per project, left then right, with placeholders to find the layout.</p>",
+						text: {
+							en: "<p>One big image per project, left then right, with placeholders to find the layout.<br><br><em>There we go, the site is starting to look a bit like a portfolio... even if you can tell I have zero appetite for web design haha</em></p>",
+							fr: "<p>Une grande image par projet, à gauche puis à droite, avec des images provisoires pour trouver la mise en page.<br><br><em>Ça y est, le site commence un peu à ressembler à un portfolio... même si on voit que je n'ai aucune appétence pour le web design haha</em></p>",
+						},
 						photo: { image: pfFirstWork, alt: "The first Work section: two very large PLACE HOLDER images, one on the left, one on the right" },
 					},
 					{
 						date: "26 May 2026",
 						title: "The Hero takes shape",
-						text: "<p>[PLACEHOLDER] Who I am, what I am learning and what I am looking for, on one screen.</p>",
+						text: {
+							en: "<p>Who I am, what I am learning and what I am looking for, on one screen: an almost perfect Hero!<br><br><em>I have to admit I was super proud of this Hero, I'd put quite a lot of effort into a home page that makes you want to stay, and I was really happy with the result!</em></p>",
+							fr: "<p>Qui je suis, ce que j'apprends et ce que je cherche, sur un seul écran : un Hero presque parfait !<br><br><em>J'avoue que j'étais super fier du Hero, j'avais mis pas mal d'efforts dedans pour avoir une page d'accueil qui donne envie, et j'étais très content du résultat !</em></p>",
+						},
 						photo: { image: pfFirstHero, alt: "The first finished Hero, on a plain navy background" },
 					},
 					{
 						date: "8 Jun 2026",
 						title: "Real projects, staggered",
-						text: "<p>[PLACEHOLDER] Real images replace the placeholders, smaller, so the text has room to breathe.</p>",
+						text: {
+							en: "<p>Real images replace the placeholders, smaller, so the text has room to breathe.<br><br><em>This is where I struggled a lot to size the images properly. On top of that, I wanted a mini presentation GIF for a dynamic look. I found out later that it was killing performance like crazy. Today they're small videos, 5 to 8 times lighter!</em></p>",
+							fr: "<p>Les vraies images remplacent les provisoires, en plus petit, pour laisser respirer le texte.<br><br><em>Ici, j'ai eu beaucoup de mal à dimensionner correctement les images. En plus de ça, je voulais un mini GIF de présentation pour un rendu dynamique. J'ai su par la suite que ça faisait perdre en performance de zinzin. Aujourd'hui, ce sont de petites vidéos, 5 à 8 fois plus légères !</em></p>",
+						},
 						photo: { image: pfStaggered, alt: "The staggered project list: Stellar Drift with its image on the left, Ft_Transcendence with its image on the right" },
 					},
 					{
