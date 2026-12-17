@@ -122,6 +122,7 @@
 .lang a {
 	display: inline-flex;
 	align-items: center;
+	gap: 0.5em; /* drapeau + code de la langue */
 	box-sizing: border-box;
 	min-height: 24px; /* zone cliquable d'au moins 24 px */
 	padding: 0.35em 0.6em;
@@ -167,8 +168,18 @@
 	}
 	.header:has(.lang) nav { gap: 0.5em; }
 	.header:has(.lang) nav a { letter-spacing: 0.12em; }
+	/* Téléphone : le drapeau seul (le lien garde le nom de la langue pour les lecteurs d'écran). */
+	.lang-code { display: none; }
 }
 
 @media(max-width: 400px) {
 	.header:has(.lang) { font-size: 0.75rem; } /* 12 px, le minimum du site */
+	.header:has(.lang) nav a { letter-spacing: 0.1em; }
+	.end:has(.lang) { margin-left: 0.5em; }
+	.lang a { padding-inline: 0.4em; }
+}
+
+/* Très petits écrans (320 px) : sans les « / » entre les liens, tout tient sur la ligne. */
+@media(max-width: 340px) {
+	.header:has(.lang) .sep { display: none; }
 }

@@ -1,0 +1,15 @@
+/* Drapeau du sélecteur de langue : à la hauteur du texte, liseré discret pour se détacher du fond. */
+.flag {
+	display: block;
+	height: 0.95em;
+	width: auto;
+	flex: none;
+	outline: 1px solid rgba(var(--rgb-text), 0.25);
+}
+
+.white { fill: var(--flag-white); }
+.frBlue { fill: var(--flag-fr-blue); }
+.frRed { fill: var(--flag-fr-red); }
+.ukBlue { fill: var(--flag-uk-blue); }
+.whiteStroke { stroke: var(--flag-white); }
+.ukRedStroke { stroke: var(--flag-uk-red); }
