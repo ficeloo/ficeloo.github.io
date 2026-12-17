@@ -104,7 +104,6 @@ export const en = {
 
 	// Page projet
 	'project.file': 'Project file',
-	'project.logged': 'Logged',
 	'project.overview': 'Overview',
 	'project.highlights': 'Highlights',
 	'project.history': 'Build log',
