@@ -16,7 +16,7 @@ const facts = [
 <section class={styles.hero} data-hero>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
-	<h1>{t('hero.greeting')} ficelo, <br /> {t('hero.role')}</h1>
+	<h1>{t('hero.greeting')} <span class={styles.name}>ficelo</span>, <br /> {t('hero.role')}</h1>
 	<p class={styles.lede}>{t('hero.lede')}</p>
 	<div class={styles.cta}>
 		<a href="#work" class={styles.primary}>{t('hero.ctaWork')}</a>
@@ -40,11 +40,14 @@ const facts = [
 	// Étoiles filantes : après le chargement (la première n'arrive de toute façon qu'au bout d'une seconde).
 	if (hero && canvas && !reduce) afterLoad(() => {
 		const ctx = canvas.getContext('2d')!;
-		// Le canvas ne lit pas les variables CSS : on récupère la couleur une fois.
-		const accent = getComputedStyle(document.documentElement).getPropertyValue('--rgb-accent').trim();
-		type Shot = { x: number; y: number; vx: number; vy: number; life: number; max: number; len: number };
+		// Le canvas ne lit pas les variables CSS : on récupère les couleurs une fois.
+		const css = getComputedStyle(document.documentElement);
+		const accent = css.getPropertyValue('--rgb-accent').trim();
+		const white = css.getPropertyValue('--rgb-star').trim();
+		// Départ (x, y), direction (dx, dy), chemin total, longueur de la traînée et demi-largeur de la tête
+		type Shot = { x: number; y: number; dx: number; dy: number; path: number; len: number; w: number; life: number; max: number };
 		let shooting: Shot[] = [];
-		let W = 0, H = 0, dpr = 1, sinceShoot = 0;
+		let W = 0, H = 0, dpr = 1, sinceShoot = 150; // la première arrive vite
 		let dirty = false; // quelque chose est dessiné sur le canvas
 		let visible = true;
 
@@ -55,17 +58,50 @@ const facts = [
 			H = canvas.height = Math.floor(rect.height * dpr);
 		}).observe(hero);
 
+		const between = (a: number, b: number) => a + Math.random() * (b - a);
+
 		function spawn() {
+			// Le milieu du trajet tombe vers le milieu du Hero, un peu à droite : le ciel y est libre
+			const angle = between(0.3, 0.5), path = Math.max(W * between(0.5, 0.62), 380 * dpr);
+			const dx = Math.cos(angle), dy = Math.sin(angle);
 			shooting.push({
-				// Du côté libre du ciel : jamais par-dessus le texte
-				x: W * (0.52 + Math.random() * 0.3),
-				y: H * Math.random() * 0.12,
-				vx: (6 + Math.random() * 3) * dpr,
-				vy: (2.2 + Math.random()) * dpr,
+				x: W * between(0.42, 0.7) - (dx * path) / 2,
+				y: H * between(0.3, 0.52) - (dy * path) / 2,
+				dx, dy, path,
+				len: Math.min(Math.max(W * 0.32, 240 * dpr), 760 * dpr),
+				w: between(1.7, 2.3) * dpr * Math.min(1.5, Math.max(1, W / dpr / 1440)), // plus épaisse sur grand écran
 				life: 0,
-				max: 34 + Math.random() * 16,
-				len: (120 + Math.random() * 80) * dpr,
+				max: between(58, 74),
 			});
+		}
+
+		/** Une traînée effilée, blanche près de la tête puis orange, et une petite lueur sur la tête. */
+		function drawShot({ x, y, dx, dy, path, len, w, life, max }: Shot) {
+			const t = life / max;
+			const gone = path * (1 - (1 - t) ** 1.6); // elle file, puis ralentit en s'éteignant
+			const alpha = Math.min(1, t / 0.1) * Math.min(1, (1 - t) / 0.45);
+			const hx = x + dx * gone, hy = y + dy * gone;
+			const tail = Math.min(len, gone);
+			const tx = hx - dx * tail, ty = hy - dy * tail;
+			const trail = ctx.createLinearGradient(hx, hy, tx, ty);
+			trail.addColorStop(0, `rgba(${white}, ${alpha})`);
+			trail.addColorStop(0.12, `rgba(${accent}, ${0.9 * alpha})`);
+			trail.addColorStop(0.5, `rgba(${accent}, ${0.45 * alpha})`);
+			trail.addColorStop(1, `rgba(${accent}, 0)`);
+			ctx.fillStyle = trail;
+			ctx.beginPath();
+			ctx.moveTo(hx - dy * w, hy + dx * w);
+			ctx.lineTo(tx, ty);
+			ctx.lineTo(hx + dy * w, hy - dx * w);
+			ctx.arc(hx, hy, w, Math.atan2(-dx, dy), Math.atan2(dx, -dy));
+			ctx.fill();
+			const r = w * 7;
+			const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, r);
+			glow.addColorStop(0, `rgba(${white}, ${0.55 * alpha})`);
+			glow.addColorStop(0.3, `rgba(${accent}, ${0.22 * alpha})`);
+			glow.addColorStop(1, `rgba(${accent}, 0)`);
+			ctx.fillStyle = glow;
+			ctx.fillRect(hx - r, hy - r, r * 2, r * 2);
 		}
 
 		// Perf : la boucle s'arrête quand le Hero est invisible et repart quand il revient.
@@ -103,23 +139,8 @@ const facts = [
 			dirty = shooting.length > 0; // ce qui est dessiné ci-dessous sera à effacer
 			for (let i = shooting.length - 1; i >= 0; i--) {
 				const sh = shooting[i];
-				sh.life += k;
-				sh.x += sh.vx * k;
-				sh.y += sh.vy * k;
-				const t = sh.life / sh.max;
-				const alpha = t < 0.15 ? t / 0.15 : 1 - t;
-				const norm = Math.hypot(sh.vx, sh.vy);
-				const tailX = sh.x - (sh.vx / norm) * sh.len;
-				const tailY = sh.y - (sh.vy / norm) * sh.len;
-				const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
-				grad.addColorStop(0, `rgba(${accent}, ${Math.max(0, alpha)})`);
-				grad.addColorStop(1, `rgba(${accent}, 0)`);
-				ctx.strokeStyle = grad;
-				ctx.lineWidth = 1.5 * dpr;
-				ctx.beginPath();
-				ctx.moveTo(sh.x, sh.y);
-				ctx.lineTo(tailX, tailY);
-				ctx.stroke();
+				sh.life = Math.min(sh.max, sh.life + k);
+				drawShot(sh);
 				if (sh.life >= sh.max) shooting.splice(i, 1);
 			}
 		}

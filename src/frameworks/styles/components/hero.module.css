@@ -28,6 +28,22 @@
 	text-wrap: balance;
 }
 
+/* « ficelo » en orange, avec un reflet qui le traverse */
+.name {
+	color: var(--color-accent);
+	background: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent-light) 50%, var(--color-accent) 100%);
+	background-size: 220% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: shimmer 5s linear infinite;
+}
+
+/* 183,33 % = une largeur entière du dégradé : la boucle repart sans saut */
+@keyframes shimmer {
+	to { background-position: 183.33% center; }
+}
+
 .lede {
 	margin: clamp(1.4rem, 2.2vw, 2.4rem) var(--side) 0;
 	font-size: clamp(1.1rem, 1.5vw, 1.5rem);
@@ -41,34 +57,37 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 1rem 2rem;
+	gap: 1rem;
 	margin: clamp(1.8rem, 2.6vw, 2.8rem) var(--side) clamp(2.5rem, 6svh, 4rem);
 	font-size: clamp(1rem, 1.1vw, 1.25rem);
 }
 
-.primary {
-	padding: 0.85em 1.5em;
+.cta a {
+	padding: 0.8em 1.5em;
+	border: 1px solid transparent;
 	border-radius: 6px;
+	text-decoration: none;
+	transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.primary {
 	background: var(--color-accent);
 	color: var(--color-bg-deep);
 	font-weight: 700;
-	text-decoration: none;
-	transition: background 0.2s;
 }
 
 .primary:hover {
 	background: var(--color-accent-light);
 }
 
-.secondary {
-	padding-block: 0.4em;
+/* Encadré, plus discret que le bouton principal */
+.cta .secondary {
+	border-color: rgba(var(--rgb-text), 0.35);
 	color: var(--color-text);
-	text-underline-offset: 0.35em;
-	text-decoration-color: var(--color-accent);
-	transition: color 0.2s;
 }
 
-.secondary:hover {
+.cta .secondary:hover {
+	border-color: var(--color-accent);
 	color: var(--color-accent);
 }
 
@@ -112,6 +131,13 @@
 		padding-top: 8svh;
 		min-height: 0;
 	}
+	/* Les deux boutons tiennent sur une ligne dès 360 px */
+	.cta {
+		gap: 0.6rem;
+	}
+	.cta a {
+		padding-inline: 0.85em;
+	}
 	.facts {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -132,5 +158,9 @@
 @media (prefers-reduced-motion: reduce) {
 	.hero-stars {
 		display: none;
+	}
+	.name {
+		animation: none;
+		-webkit-text-fill-color: var(--color-accent);
 	}
 }
