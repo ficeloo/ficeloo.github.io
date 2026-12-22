@@ -13,6 +13,20 @@
 	background: url('../../../assets/sky.webp') 100% 0 / cover no-repeat;
 }
 
+/* Grand écran, écran vertical ou très fin : le même ciel, deux fois plus détaillé */
+@media (min-width: 1921px), (min-width: 769px) and (min-height: 1081px), (min-width: 769px) and (min-resolution: 1.25dppx) {
+	.painting {
+		background-image: url('../../../assets/sky-large.webp');
+	}
+}
+
+/* Téléphone tenu droit : seule la partie droite se voit, donc seule elle est chargée, en fin */
+@media (max-width: 768px) and (max-aspect-ratio: 5 / 8) {
+	.painting {
+		background-image: url('../../../assets/sky-phone.webp');
+	}
+}
+
 /* La dernière partie du ciel se fond dans la page */
 .sky::after {
 	content: "";
@@ -35,7 +49,7 @@
 	opacity: 1;
 }
 
-/* Quelques étoiles qui scintillent */
+/* Les étoiles qui scintillent (place, taille et rythme : Sky.astro) */
 .sky :global(i) {
 	position: absolute;
 	width: var(--size);
@@ -45,10 +59,23 @@
 	background: rgb(var(--rgb));
 	box-shadow: 0 0 calc(var(--size) * 1.6) rgba(var(--rgb), 0.5);
 	animation: twinkle 5s ease-in-out infinite;
+	will-change: opacity;
+}
+
+.sky[data-brief] :global(i) {
+	animation-name: blink;
+}
+
+@keyframes blink {
+	0%, 82%, 100% { opacity: 1; }
+	91% { opacity: 0.1; }
 }
 
 @keyframes twinkle {
-	50% { opacity: 0.35; }
+	0%, 100% { opacity: 1; }
+	38% { opacity: 0.12; }
+	55% { opacity: 0.7; }
+	72% { opacity: 0.2; }
 }
 
 /* Le ciel est loin : il défile un peu moins vite que la page (navigateurs qui savent le faire) */

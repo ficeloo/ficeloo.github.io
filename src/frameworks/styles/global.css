@@ -22,6 +22,33 @@
 	font-display: swap;
 }
 
+/* Polices de secours, affichées le temps que Syne arrive : une police du système ramenée à la largeur et à
+   la hauteur de Syne, pour que les lignes se coupent au même endroit et que rien ne bouge ensuite. */
+@font-face {
+	font-family: 'Syne Mono Fallback';
+	src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Roboto Mono'), local('Droid Sans Mono'), local('Noto Sans Mono'), local('Menlo'), local('DejaVu Sans Mono');
+	size-adjust: 91.7%;
+	ascent-override: 101.5%;
+	descent-override: 30.5%;
+}
+
+@font-face {
+	font-family: 'Syne Fallback';
+	src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
+	size-adjust: 96.3%;
+	ascent-override: 96.6%;
+	descent-override: 29.1%;
+}
+
+/* Android n'a pas Arial */
+@font-face {
+	font-family: 'Syne Fallback Android';
+	src: local('Roboto'), local('Roboto-Regular');
+	size-adjust: 106.3%;
+	ascent-override: 87.5%;
+	descent-override: 26.3%;
+}
+
 /* Changement de page (navigateurs qui gèrent les View Transitions, sinon navigation normale) :
    en venant de la vue rapprochée de la star map, seule la planète glisse jusqu'à sa place dans
    l'en-tête de la page projet ; le reste de la page change d'un coup. */

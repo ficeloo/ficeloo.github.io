@@ -1,8 +1,10 @@
-// Peint le ciel du site (src/assets/sky.webp) : une Voie lactée dans la palette, avec ses nuages de poussière.
-// À relancer seulement pour changer le ciel : node tools/sky.mjs. Les étoiles, elles, sont dessinées par Sky.astro.
+// Peint le ciel du site : une Voie lactée dans la palette, avec ses nuages de poussière. Trois fichiers, le même
+// ciel : src/assets/sky.webp (écrans courants), sky-large.webp (grands écrans, écrans verticaux ou très fins)
+// et sky-phone.webp (la partie droite, seule visible sur un téléphone).
+// À relancer seulement pour changer le ciel : node tools/sky.mjs, puis node tools/sky.mjs large. Les étoiles, elles, sont dessinées par Sky.astro.
 import sharp from 'sharp';
 
-const W = 1920, H = 1300;
+const [W, H, DUST] = process.argv[2] === 'large' ? [3840, 2600, 900000] : [1920, 1300, 260000];
 // Bruit de valeur lissé, puis plusieurs octaves (fbm)
 const hash = (x, y, s) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -33,11 +35,16 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 }
 // La poussière d'étoiles : des dizaines de milliers de points à peine visibles, serrés dans la bande
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-for (let i = 0; i < 260000; i++) {
+for (let i = 0; i < DUST; i++) {
 	const x = rnd() * (W - 2) | 0, y = rnd() * (H - 2) | 0, b = band(x, y); if (rnd() > .010 * (1 - step(.55, .9, b.v)) + b.glow * .80) continue;
 	const l = 10 + 120 * rnd() ** 9, warm = rnd(), tone = warm < .2 ? [1, .86, .78] : warm < .6 ? [.80, .86, 1] : [1, 1, 1], o = (y * W + x) * 3, near = l > 60 ? .30 : .12;
 	for (const [dx, dy, k] of [[0, 0, 1], [1, 0, near], [0, 1, near], [1, 1, near * .5]]) for (let j = 0; j < 3; j++) sky[o + (dy * W + dx) * 3 + j] += l * k * tone[j];
 }
 for (let i = 0; i < sky.length; i++) out[i] = Math.max(0, Math.min(255, Math.round(sky[i] + (hash(i, 3, 99) - .5) * 1.4)));
-const info = await sharp(out, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 88, smartSubsample: true }).toFile('src/assets/sky.webp');
-console.log(info.width, info.height, Math.round(info.size / 1024) + ' Ko');
+const image = () => sharp(out, { raw: { width: W, height: H, channels: 3 } });
+const save = async (img, file, quality) => { const i = await img.webp({ quality, smartSubsample: true }).toFile(`src/assets/${file}`); console.log(file, i.width, i.height, Math.round(i.size / 1024) + ' Ko'); };
+if (W === 1920) await save(image(), 'sky.webp', 88);
+else {
+	await save(image(), 'sky-large.webp', 80);
+	await save(image().extract({ left: W - H / 2, top: 0, width: H / 2, height: H }), 'sky-phone.webp', 72);
+}
