@@ -185,11 +185,10 @@
 	color: var(--color-accent);
 }
 
-/* Une phrase sur le projet */
-.short {
+.pitch {
 	margin: 0.45rem 0 0;
 	line-height: 1.45;
-	text-wrap: balance; /* pas de mot seul sur la dernière ligne */
+	text-wrap: pretty; /* pas de mot seul sur la dernière ligne */
 	color: rgba(var(--rgb-text), 0.85);
 }
 
@@ -208,7 +207,7 @@
 	color: rgba(var(--rgb-text), 0.68);
 }
 
-.featured .short,
+.featured .pitch,
 .featured .stack,
 .featured .date {
 	font-size: 1.1rem;

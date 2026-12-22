@@ -14,7 +14,6 @@ export function localizeProject(p: ProjectData, lang: Lang): Project {
 		tag: pick(p.tag, lang),
 		year: pick(p.year, lang),
 		pitch: pick(p.pitch, lang),
-		short: pick(p.short, lang),
 		context: pick(p.context, lang),
 		duration: pick(p.duration, lang),
 		playtime: pick(p.playtime, lang),

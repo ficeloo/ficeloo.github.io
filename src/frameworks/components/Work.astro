@@ -10,7 +10,7 @@ import styles from '../styles/components/work.module.css';
 // Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
 // puis un système par colonne. Chaque carte = 2 lignes (image, textes) partagées
 // avec ses voisines (subgrid) : tout s'aligne d'une colonne à l'autre ; --rows = lignes d'un système.
-// Textes : titre, une phrase courte, stack, date ; le reste est sur la page du projet.
+// Textes : titre, pitch, stack, date ; le reste est sur la page du projet.
 // Un projet animé (Clip) joue sa vidéo par-dessus son image : src/frameworks/scripts/card-videos.ts.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -27,7 +27,7 @@ const cards = await Promise.all(projects.map(async (p) => {
 	return {
 		id: `project-${p.slug}`, // cible du « ← Back » d'une page projet
 		title: p.title,
-		short: p.short,
+		pitch: p.pitch,
 		stack: p.stack.join(', '),
 		year: p.year,
 		wip: p.inProgress,
@@ -73,7 +73,7 @@ const groups = systems.map((cat) => ({
 					</div>
 					<div class={styles.text}>
 						<h4 class={styles['card-title']}>{c.title}{c.wip && <small> ({t('badge.inProgress').toLowerCase()})</small>}</h4>
-						<p class={styles.short}>{c.short}</p>
+						<p class={styles.pitch}>{c.pitch}</p>
 						<p class={styles.stack}>{c.stack}</p>
 						<p class={styles.date}>{c.year}</p>
 					</div>

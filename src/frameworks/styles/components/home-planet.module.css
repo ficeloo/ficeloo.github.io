@@ -10,7 +10,7 @@
 .image {
 	position: absolute; /* dans la section */
 	top: 50%;
-	left: calc(var(--side) + 17vw);
+	left: 16vw;
 	width: min(33vw, 38rem);
 	max-width: none;
 	height: auto;

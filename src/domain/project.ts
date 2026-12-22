@@ -47,7 +47,6 @@ export interface ProjectData<T = Localized> {
 	tag: T;
 	year: T;
 	pitch: T; // Une phrase sous le titre de la page projet
-	short: T; // La même idée en quelques mots, sur la carte de l'accueil
 	context: T; // Solo / équipe, cadre (42, jam…), rôle
 	duration?: T;
 	playtime?: T; // Temps de jeu d'une partie complète (jeux)
