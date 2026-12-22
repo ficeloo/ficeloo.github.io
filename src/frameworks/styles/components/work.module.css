@@ -101,26 +101,27 @@
 
 /* ===== Une carte ===== */
 .card {
-	--size: 4.6rem; /* sa planète */
+	--size: 3.6rem; /* sa planète */
 	grid-row: span 2;
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-rows: subgrid;
-	gap: 0 1.5rem;
+	gap: 0 1rem;
+	padding-bottom: 1.4rem;
+	overflow: hidden;
+	border-radius: 6px;
+	background: var(--color-panel);
+	box-shadow: 0 0 0 1px rgba(var(--rgb-secondary), 0.4);
+	transition: box-shadow 0.2s;
 	align-content: start;
 	color: var(--color-text);
 	text-decoration: none;
 	scroll-margin-top: 1rem; /* une ancre (#project-…) laisse un peu d'air au-dessus */
 }
 
-/* Contour au clavier : un peu à l'extérieur de la carte */
-.card:focus-visible {
-	outline-offset: 0.7rem;
-}
-
 /* Deuxième carte d'une colonne : l'écart avec la première */
-.system .card + .card .shot {
-	margin-top: 3rem;
+.system .card + .card {
+	margin-top: 2.5rem;
 }
 
 /* Écran du média. Les noirs des captures prennent la nuit du site (lighten) : elles font partie du décor. */
@@ -130,14 +131,12 @@
 	isolation: isolate;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
-	border-radius: 6px;
 	background: var(--color-panel);
-	box-shadow: 0 0 0 1px rgba(var(--rgb-secondary), 0.4);
-	transition: box-shadow 0.2s;
+	border-bottom: 1px solid rgba(var(--rgb-secondary), 0.4);
 }
 
-.card:hover .shot,
-.card:focus-visible .shot {
+.card:hover,
+.card:focus-visible {
 	box-shadow: 0 0 0 2px var(--color-accent);
 }
 
@@ -162,25 +161,22 @@
 	opacity: 1;
 }
 
-/* La planète du projet, devant le bord de l'image : les textes s'alignent à sa droite */
+/* La planète du projet, à droite de ses textes (l'image reste entière) */
 .planet {
-	grid-column: 1;
+	grid-column: 2;
 	grid-row: 2;
-	margin: calc(var(--size) * -0.42) 0 0 1.3rem;
-	filter: drop-shadow(0 0 0.5rem rgba(var(--rgb-bg-deep), 0.9));
-	transition: transform 0.3s ease;
-}
-
-.card:hover .planet {
-	transform: scale(1.08);
+	align-self: center;
+	margin: 0.8rem 1.8rem 0 0;
 }
 
 .text {
-	grid-column: 2;
+	grid-column: 1;
+	grid-row: 2;
+	padding-left: 1.4rem;
 }
 
 .featured .card {
-	--size: 6rem;
+	--size: 4.6rem;
 }
 
 .card-title {
@@ -239,7 +235,7 @@
 		margin-bottom: 4rem;
 	}
 
-	.system .card + .card .shot {
+	.system .card + .card {
 		margin-top: 0;
 	}
 }
@@ -256,18 +252,12 @@
 		margin-bottom: 3.5rem;
 	}
 
-	.featured .card + .card .shot,
-	.system .card + .card .shot {
-		margin-top: 2.5rem;
+	.featured .card + .card,
+	.system .card + .card {
+		margin-top: 2rem;
 	}
 
 	.featured .card {
-		--size: 4.6rem;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.planet {
-		transition: none;
+		--size: 3.6rem;
 	}
 }

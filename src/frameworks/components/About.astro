@@ -1,7 +1,6 @@
 ---
 import { getMapOrder } from '../../adapters/catalog';
 import { getLang, useTranslations } from '../../adapters/i18n';
-import { planetDna } from '../../adapters/planet-dna';
 import { moonSlots } from '../scripts/home-planet';
 import HomePlanet from './HomePlanet.astro';
 import styles from '../styles/components/about.module.css'
@@ -11,10 +10,10 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 const moons = JSON.stringify(moonSlots(projects.map((p) => p.category)));
-const dna = JSON.stringify(projects.map((p) => Object.fromEntries(Object.entries(planetDna(p)).filter(([, v]) => v !== undefined).map(([k, v]) => [k.slice(5), v])))); // la lune d'un projet est sa planète en petit
+const colors = projects.map((p) => `--planet-${p.slug}`).join(' '); // teinte de chaque lune : celle de la planète du projet
 ---
 
-<section id="about" class={styles.about} data-orbits data-moons={moons} data-dna={dna}>
+<section id="about" class={styles.about} data-orbits data-moons={moons} data-colors={colors}>
 	<canvas class={styles['orbits-back']} aria-hidden="true" data-orbits-back></canvas>
 	<canvas class={styles['orbits-front']} aria-hidden="true" data-orbits-front></canvas>
 	<h2 class={styles.title} >{t('about.title')}</h2>
@@ -26,12 +25,8 @@ const dna = JSON.stringify(projects.map((p) => Object.fromEntries(Object.entries
 
 <script>
 	import { initOrbits } from '../scripts/home-planet';
-	import { createMini, MINI_EXT, turnMinis } from '../scripts/planet/mini';
 
 	const section = document.querySelector<HTMLElement>('[data-orbits]');
-	if (section) {
-		const minis = (JSON.parse(section.dataset.dna ?? '[]') as DOMStringMap[]).map((dna) => createMini(dna, 0));
-		minis.forEach((m) => m.draw(0));
-		initOrbits(section, { images: minis.map((m) => m.cv), ext: MINI_EXT, turn: turnMinis(() => minis) });
-	}
+	const planet = section?.querySelector<HTMLElement>('[data-planet]');
+	if (section && planet) initOrbits(section, JSON.parse(planet.dataset.planet!));
 </script>

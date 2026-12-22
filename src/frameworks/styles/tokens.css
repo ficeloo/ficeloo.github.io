@@ -29,11 +29,6 @@
 	--rgb-star-cold: 190, 206, 255;
 	--rgb-star-warm: 255, 214, 190;
 
-	/* Planète f. (section About) — bandes de la géante gazeuse */
-	--planet-band-dark: #141261;
-	--planet-band-mid: #2a2790;
-	--planet-band-light: #3a37b0;
-
 	/* Planètes des pages projet : une couleur par projet, --planet-<slug> */
 	--planet-stellar-drift: #8d88bd; /* lavande des astéroïdes du jeu */
 	--planet-endgame: #d9963f; /* ocre des murs du niveau */

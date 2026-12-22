@@ -11,7 +11,7 @@ import styles from '../styles/components/work.module.css';
 // Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
 // puis un système par colonne. Chaque carte = 2 lignes (image, textes) partagées
 // avec ses voisines (subgrid) : tout s'aligne d'une colonne à l'autre ; --rows = lignes d'un système.
-// Le reste (pitch, contexte, durée) est sur la page du projet. Sa planète, posée devant l'image, est la même que là-bas.
+// Le reste (pitch, contexte, durée) est sur la page du projet. Sa planète, à côté des textes, est la même que là-bas.
 // Un projet animé (Clip) joue sa vidéo par-dessus son image : src/frameworks/scripts/card-videos.ts.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

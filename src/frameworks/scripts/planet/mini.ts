@@ -1,6 +1,6 @@
 // La planète d'un projet en petit : même graine, même technique et même couleur que sur sa page, sans
-// satellites ni étiquettes. Sert de signe au projet partout sur le site : cartes de l'accueil, lunes de
-// la section À propos (home-planet.ts), mini-carte des pages projet, nœuds et liste de la star map.
+// satellites ni étiquettes. Sert de signe au projet partout sur le site : cartes de l'accueil,
+// mini-carte des pages projet, nœuds et liste de la star map.
 //
 // Dessinée au moins à MIN_R pixels de rayon puis réduite : ses détails se fondent au lieu de fourmiller.
 
