@@ -1,6 +1,5 @@
-/* Planète de la section À propos (HomePlanet.astro) : grande, coupée par le bord gauche de l'écran, son
-   croissant tourné vers le texte. L'image fait 4,8 rayons de large (tools/planet.mjs) ; le reste de la
-   place jusqu'au texte est pour les lunes. */
+/* Planète de la section À propos (HomePlanet.astro) : au loin, son croissant tourné vers le texte.
+   L'image fait 4,8 rayons de large (tools/planet.mjs) ; les orbites des lunes s'étalent sur toute la section. */
 .planet {
 	height: 100%;
 	display: flex;
@@ -11,8 +10,8 @@
 .image {
 	position: absolute; /* dans la section */
 	top: 50%;
-	left: 17vw;
-	width: min(53vw, 62rem);
+	left: calc(var(--side) + 17vw);
+	width: min(33vw, 38rem);
 	max-width: none;
 	height: auto;
 	transform: translate(-50%, -50%);
@@ -27,7 +26,7 @@
 @media (max-width: 768px) {
 	.image {
 		top: 45%;
-		left: 26vw;
-		width: 135vw;
+		left: 50%;
+		width: 64vw;
 	}
 }

@@ -32,7 +32,13 @@ export function moonSlots(categories: string[]): number[] {
 }
 
 /** Vitesse angulaire (rad/s) de l'orbite la plus proche ; les autres suivent Kepler. */
-const INNER_SPEED = 0.3;
+const INNER_SPEED = 0.42;
+/** Première orbite : juste après l'anneau (en rayons d'anneau). */
+const INNER_ORBIT = 1.18;
+/** Dépassement en hauteur de la dernière orbite hors de la section (1 = tient tout juste). */
+const OUTER_REACH = 1.3;
+/** Demi-hauteur à l'écran d'une orbite de rayon 1, une fois aplatie puis inclinée. */
+const HALF_HEIGHT = Math.hypot(Math.sin((TILT * Math.PI) / 180), FLAT * Math.cos((TILT * Math.PI) / 180));
 
 type Moon = {
 	slot: number;
@@ -75,7 +81,7 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 
 	let W = 0, H = 0, dpr = 1;
 	let cx = 0, cy = 0, R = 0; // centre et rayon de la planète dans la section (px)
-	let textLeft = 0; // bord gauche du texte : les lunes s'arrêtent avant lui
+	let text = { l: 0, t: 0, r: 0, b: 0 }; // le texte de la section : lunes et traînées pâlissent derrière lui
 	let fx = 0, fy = 0; // coin du canvas de devant dans la section
 
 	function layout() {
@@ -85,7 +91,7 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 		W = s.width;
 		H = s.height;
 		const w = words?.getBoundingClientRect();
-		textLeft = w ? w.left - s.left : 0;
+		if (w) text = { l: w.left - s.left, t: w.top - s.top, r: w.right - s.left, b: w.bottom - s.top };
 		cx = p.left - s.left + p.width / 2;
 		cy = p.top - s.top + p.height / 2;
 		R = p.width / 2 / hw;
@@ -100,16 +106,18 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 		front!.style.width = front!.style.height = `${2 * R}px`;
 		front!.width = front!.height = Math.round(2 * R * dpr);
 
-		// De juste après l'anneau jusqu'au bord du texte (ou de l'écran quand le texte est dessous)
-		const beside = textLeft > cx + R;
-		const rMin = R * ring * 1.12;
-		const rMax = Math.max(rMin * 1.25, ((beside ? textLeft - 36 : W) - cx) / cos);
+		// Distances relatives : 1re orbite après l'anneau, dernière vers le bord droit de la section (au-delà sur téléphone),
+		// progression géométrique entre les deux (comme les planètes d'un vrai système). La dernière
+		// dépasse un peu en hauteur (OUTER_REACH) : sa lune sort et revient.
+		const rMin = R * ring * INNER_ORBIT;
+		const fitHeight = (Math.min(cy, H - cy) * OUTER_REACH) / HALF_HEIGHT;
+		const rMax = Math.max(rMin * 1.5, Math.min(Math.max(W - cx, W * 0.75) * 1.02, fitHeight));
 		moons.forEach((m, i) => {
-			m.r = rMin + (rMax - rMin) * (lastSlot ? m.slot / lastSlot : 0);
+			m.r = rMin * (rMax / rMin) ** (lastSlot ? m.slot / lastSlot : 0);
 			m.omega = INNER_SPEED * (m.r / rMin) ** -1.5; // 3e loi de Kepler : T² ∝ r³
 			const rank = moons.length > 1 ? i / (moons.length - 1) : 0;
 			m.trail = Math.max(36, m.omega * m.r * 1.2) / m.r; // traînée ∝ vitesse linéaire
-			m.size = 3.6 - 1.4 * rank; // plus loin = plus petite et plus pâle
+			m.size = 3.6 - 1.6 * rank; // plus loin = plus petite et plus pâle
 			m.alpha = 1 - 0.45 * rank;
 		});
 	}
@@ -121,6 +129,12 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 		return [cx + x * cos - y * sin, cy + x * sin + y * cos];
 	}
 
+	/** 1 loin du texte, 0.25 derrière lui (fondu sur 40 px). */
+	function clear(x: number, y: number) {
+		const d = Math.hypot(Math.max(text.l - x, 0, x - text.r), Math.max(text.t - y, 0, y - text.b));
+		return 0.25 + 0.75 * Math.min(1, d / 40);
+	}
+
 	// frontOnly : seulement la moitié avant des orbites (sin > 0, côté spectateur).
 	function drawMoons(ctx: CanvasRenderingContext2D, frontOnly: boolean) {
 		const SEGMENTS = 18;
@@ -128,7 +142,7 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 			ctx.beginPath();
 			ctx.ellipse(cx, cy, m.r, m.r * FLAT, rot, 0, frontOnly ? Math.PI : Math.PI * 2);
 			ctx.setLineDash([3, 6]);
-			ctx.strokeStyle = `rgba(${secondary}, ${0.36 * m.alpha})`;
+			ctx.strokeStyle = `rgba(${secondary}, ${0.4 * m.alpha})`;
 			ctx.lineWidth = 1;
 			ctx.stroke();
 			ctx.setLineDash([]);
@@ -145,13 +159,13 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 				ctx.beginPath();
 				ctx.moveTo(x0, y0);
 				ctx.lineTo(x1, y1);
-				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.7 * ((i + 1) / SEGMENTS) ** 1.6})`;
+				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.7 * clear(x1, y1) * ((i + 1) / SEGMENTS) ** 1.6})`;
 				ctx.stroke();
 			}
 
 			if (frontOnly && Math.sin(m.theta) <= 0) continue;
 			const [x, y] = point(m.r, m.theta);
-			ctx.fillStyle = `rgba(${accent}, ${m.alpha})`;
+			ctx.fillStyle = `rgba(${accent}, ${m.alpha * clear(x, y)})`;
 			ctx.beginPath();
 			ctx.arc(x, y, m.size, 0, Math.PI * 2);
 			ctx.fill();
