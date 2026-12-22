@@ -73,8 +73,8 @@
 	--flag-uk-red: #C8102E;
 
 	/* Typo */
-	--font-display: 'Syne Mono', monospace;
-	--font-body: 'Syne', sans-serif;
+	--font-display: 'Syne Mono', 'Syne Mono Fallback', monospace;
+	--font-body: 'Syne', 'Syne Fallback', 'Syne Fallback Android', sans-serif;
 
 	/* Mise en page — marge des côtés : 6 %, et sur grand écran le contenu ne dépasse pas 80rem (en-tête, Hero, liste, À propos alignés). */
 	--side: max(6%, calc((100% - 80rem) / 2));
