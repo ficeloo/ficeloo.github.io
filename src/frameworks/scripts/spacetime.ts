@@ -1,10 +1,11 @@
-// Quadrillage d'espace-temps derrière les points forts (Highlights.astro) : une toile vue de biais, que
-// chaque étoile creuse selon sa taille. Dessiné une fois, puis seulement quand la case change de taille :
+// Quadrillage d'espace-temps derrière les points forts (Highlights.astro) : une toile en vue
+// isométrique (des losanges, lignes à 30°), que chaque étoile creuse selon sa taille. Dessiné une fois, puis seulement quand la case change de taille :
 // il lit la place réelle des étoiles, donc il les suit sur toutes les largeurs d'écran.
 
-const STEP_X = 30, STEP_Y = 15; // maille, en px : plus serrée en hauteur, la toile est vue de biais
-const SQUASH = 0.5; // même aplatissement pour les creux
-const SEG = 5; // longueur d'un morceau de ligne
+const CELL = 26; // hauteur d'un losange, en px (sa largeur : 1,73 fois plus)
+const SLOPE = Math.tan(Math.PI / 6); // vue isométrique : les deux familles de lignes montent et descendent à 30°
+const SQUASH = SLOPE; // un rond posé sur la toile se voit aplati d'autant : même chose pour les creux
+const SEG = 4.5; // largeur d'un morceau de ligne
 const LEVELS = 6; // paliers d'opacité : un seul tracé par palier
 
 interface Well { x: number; y: number; depth: number; width: number }
@@ -42,11 +43,14 @@ function draw(plate: HTMLElement, cv: HTMLCanvasElement) {
 		}
 	};
 	// Un peu plus haut que la case : le bord de la toile ne se voit pas quand elle descend
-	const top = -5 * STEP_Y;
-	for (let x = (W % STEP_X) / 2; x < W + STEP_X; x += STEP_X) line(Math.ceil((H - top) / SEG), (i) => [x, top + i * SEG]);
-	for (let y = top; y < H + STEP_Y; y += STEP_Y) line(Math.ceil(W / SEG) + 1, (i) => [i * SEG, y]);
+	const top = -4 * CELL, rise = W * SLOPE;
+	for (let y0 = top - Math.ceil(rise / CELL) * CELL; y0 < H + rise; y0 += CELL) for (const dir of [1, -1]) {
+		// La ligne part de y0 au bord gauche ; on ne trace que sa partie visible
+		const a = (top - y0) / (dir * SLOPE), b = (H - y0) / (dir * SLOPE), from = Math.max(-SEG, Math.min(a, b)), to = Math.min(W + SEG, Math.max(a, b));
+		if (to > from) line(Math.ceil((to - from) / SEG), (i) => [from + i * SEG, y0 + dir * SLOPE * (from + i * SEG)]);
+	}
 	// À peine visible au loin (et derrière les textes), plus net au bord des creux
-	paths.forEach((p, i) => { c.globalAlpha = 0.065 + 0.44 * (i / (LEVELS - 1)); c.stroke(p); });
+	paths.forEach((p, i) => { c.globalAlpha = 0.1 + 0.42 * (i / (LEVELS - 1)); c.stroke(p); });
 }
 
 export function mountSpacetime() {

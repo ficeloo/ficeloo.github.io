@@ -77,7 +77,8 @@ export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 	}));
 	const lastSlot = slots[slots.length - 1] ?? 0;
 
-	let W = 0, H = 0, dpr = 1;
+	let W = 0, dpr = 1;
+	let top = 0, tall = 0; // canvas de derrière : son haut dans la section (négatif = il dépasse) et sa hauteur
 	let cx = 0, cy = 0, R = 0; // centre et rayon de la planète dans la section (px)
 	let text = { l: 0, t: 0, r: 0, b: 0 }; // le texte de la section : lunes et traînées pâlissent derrière lui
 	let fx = 0, fy = 0; // coin du canvas de devant dans la section
@@ -87,15 +88,13 @@ export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 		const s = section.getBoundingClientRect();
 		const p = planet!.getBoundingClientRect();
 		W = s.width;
-		H = s.height;
+		const H = s.height;
 		const w = words?.getBoundingClientRect();
 		if (w) text = { l: w.left - s.left, t: w.top - s.top, r: w.right - s.left, b: w.bottom - s.top };
 		cx = p.left - s.left + p.width / 2;
 		cy = p.top - s.top + p.height / 2;
 		R = p.width / 2 / hw;
 
-		back!.width = Math.round(W * dpr);
-		back!.height = Math.round(H * dpr);
 		// Le canvas de devant ne couvre que la planète : seul endroit où un satellite la cache.
 		fx = cx - R;
 		fy = cy - R;
@@ -110,6 +109,15 @@ export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 		const rMin = R * first;
 		const fitHeight = (Math.min(cy, H - cy) * OUTER_REACH) / HALF_HEIGHT;
 		const rMax = Math.max(rMin * 1.5, Math.min(Math.max(W - cx, W * 0.75) * 1.02, fitHeight));
+		// Le canvas de derrière a la hauteur de la plus grande orbite : elle sort de la section sans être
+		// coupée, et passe sous les cartes des projets et sous le pied de page (z-index dans le CSS).
+		const reach = Math.ceil(rMax * HALF_HEIGHT) + 6;
+		top = Math.min(0, Math.floor(cy - reach));
+		tall = Math.max(H, Math.ceil(cy + reach)) - top;
+		back!.style.top = `${top}px`;
+		back!.style.height = `${tall}px`;
+		back!.width = Math.round(W * dpr);
+		back!.height = Math.round(tall * dpr);
 		moons.forEach((m, i) => {
 			m.r = rMin * (rMax / rMin) ** (lastSlot ? m.slot / lastSlot : 0);
 			m.omega = INNER_SPEED * (m.r / rMin) ** -1.5; // 3e loi de Kepler : T² ∝ r³
@@ -171,8 +179,8 @@ export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 	}
 
 	function draw() {
-		bctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-		bctx!.clearRect(0, 0, W, H);
+		bctx!.setTransform(dpr, 0, 0, dpr, 0, -top * dpr);
+		bctx!.clearRect(0, top, W, tall);
 		drawMoons(bctx!, false);
 
 		// Devant la planète : même scène décalée dans le petit canvas, limitée au disque.
@@ -226,5 +234,5 @@ export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 	new IntersectionObserver(([entry]) => {
 		visible = entry.isIntersecting;
 		start();
-	}).observe(section);
+	}).observe(back);
 }
