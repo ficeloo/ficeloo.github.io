@@ -81,3 +81,22 @@
 	/* Hauteur de l'en-tête du site (le Hero et les ancres du téléphone s'y calent). */
 	--band-height: calc(2rem + clamp(1.6rem, 2.2vw, 2.4rem));
 }
+
+/* Ciel peint (tools/sky.mjs), en haut et en bas de page : un seul fichier chargé, selon l'écran */
+:root {
+	--sky-image: url('../../assets/sky.webp');
+}
+
+/* Grand écran, écran vertical ou très fin : le même ciel, deux fois plus détaillé */
+@media (min-width: 1921px), (min-width: 769px) and (min-height: 1081px), (min-width: 769px) and (min-resolution: 1.25dppx) {
+	:root {
+		--sky-image: url('../../assets/sky-large.webp');
+	}
+}
+
+/* Téléphone tenu droit : seule la partie droite se voit, donc seule elle est chargée, en fin */
+@media (max-width: 768px) and (max-aspect-ratio: 5 / 8) {
+	:root {
+		--sky-image: url('../../assets/sky-phone.webp');
+	}
+}

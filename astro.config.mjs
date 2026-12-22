@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import flatScripts from './tools/flat-scripts.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,6 +11,8 @@ export default defineConfig({
 	// CSS écrit dans chaque page plutôt qu'en fichiers à part : le premier affichage n'attend plus de
 	// requête (quelques Ko par page ; GitHub Pages ne garde les fichiers en cache que 10 minutes de toute façon).
 	build: { inlineStylesheets: 'always' },
+	// Scripts de chaque page annoncés d'un coup, plutôt que découverts l'un après l'autre
+	integrations: [flatScripts()],
 	// Anciennes adresses → nouvelles (une page de redirection est générée à l'ancienne adresse)
 	redirects: {
 		'/projects/ft_transcendence/': '/projects/ft-transcendence/',
