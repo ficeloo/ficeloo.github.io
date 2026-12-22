@@ -47,6 +47,14 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'hero.lookingForValue': 'Stage ou alternance, disponible dès maintenant',
 	'hero.ctaWork': 'Voir mes projets',
 	'hero.ctaHi': 'Dites bonjour !',
+	// Les jours d'anniversaire d'un projet : « Cette pluie d'étoiles fête les 2 ans de Scop et la naissance d'Endgame. »
+	'shower.intro': "Cette pluie d'étoiles fête",
+	'shower.birth': 'la naissance',
+	'shower.year': 'les 1 an',
+	'shower.years': 'les {n} ans',
+	'shower.of': 'de',
+	'shower.ofVowel': "d'",
+	'shower.and': 'et',
 
 	// Liste des projets (accueil)
 	'work.label': '{n} projets, {s} systèmes',

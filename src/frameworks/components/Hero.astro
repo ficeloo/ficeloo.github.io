@@ -1,9 +1,10 @@
 ---
 import styles from '../styles/components/hero.module.css'
-import { getLang, useTranslations } from '../../adapters/i18n'
-import { showers } from '../../adapters/catalog'
+import { getLang, localizePath, useTranslations } from '../../adapters/i18n'
+import { getShowers } from '../../adapters/catalog'
 
-const t = useTranslations(getLang(Astro.currentLocale));
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 // Ce qu'un recruteur cherche en premier, sur une ligne
 const facts = [
 	['hero.lookingFor', 'hero.lookingForValue'],
@@ -12,6 +13,12 @@ const facts = [
 	['hero.skilled', 'hero.skilledValue'],
 	['hero.learning', 'hero.learningValue'],
 ] as const;
+// Anniversaires des projets : pluie d'étoiles filantes, et une ligne sous les boutons (scripts/shower-note.ts)
+const showers = getShowers(lang).map((s) => ({ ...s, path: localizePath(s.path, lang) }));
+const words = {
+	intro: t('shower.intro'), birth: t('shower.birth'), year: t('shower.year'), years: t('shower.years'),
+	of: t('shower.of'), ofVowel: t('shower.ofVowel'), and: t('shower.and'),
+};
 ---
 
 <section class={styles.hero} data-hero data-showers={JSON.stringify(showers)}>
@@ -23,6 +30,7 @@ const facts = [
 		<a href="#work" class={styles.primary}>{t('hero.ctaWork')}</a>
 		<a href="#contact" class={styles.secondary}>{t('hero.ctaHi')}</a>
 	</div>
+	<p class={styles.anniversary} data-anniversary={JSON.stringify(words)} hidden></p>
 	<dl class={styles.facts}>
 		{facts.map(([k, v]) => <div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}
 	</dl>
@@ -31,7 +39,8 @@ const facts = [
 <script>
 	import { afterLoad } from '../scripts/after-load';
 	import { initShootingStars } from '../scripts/shooting-stars';
-	import { showersOn } from '../../usecases/showers';
+	import { showNote } from '../scripts/shower-note';
+	import { showersOn, type Shower } from '../../usecases/showers';
 
 	// Étoiles filantes, après le chargement. Les étoiles fixes sont dans Sky.astro.
 	const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -41,6 +50,9 @@ const facts = [
 		// En développement, ?jour=2026-10-18 montre le ciel d'un autre jour
 		const asked = import.meta.env.DEV && new URLSearchParams(location.search).get('jour');
 		const today = asked ? new Date(`${asked}T12:00`) : new Date();
-		initShootingStars(hero, canvas, showersOn(JSON.parse(hero.dataset.showers!), today));
+		const showers = showersOn<Shower>(JSON.parse(hero.dataset.showers!), today);
+		initShootingStars(hero, canvas, showers);
+		const note = hero.querySelector<HTMLElement>('[data-anniversary]');
+		if (note) showNote(note, showers, JSON.parse(note.dataset.anniversary!));
 	});
 </script>

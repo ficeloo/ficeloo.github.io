@@ -4,7 +4,8 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding-top: clamp(2.5rem, 6svh, 4rem); /* comme sous les boutons : le texte est au milieu, entre l'en-tête et le bandeau */
+	--gap: clamp(2.5rem, 6svh, 4rem);
+	padding-top: var(--gap); /* comme sous les boutons : le texte est au milieu, entre l'en-tête et le bandeau */
 	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas.
 	   Écran vertical : la hauteur suit la largeur, sinon le ciel vide prend la moitié de l'écran. */
 	min-height: min(90svh - var(--band-height), 57vw);
@@ -58,7 +59,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 1rem;
-	margin: clamp(1.8rem, 2.6vw, 2.8rem) var(--side) clamp(2.5rem, 6svh, 4rem);
+	margin: clamp(1.8rem, 2.6vw, 2.8rem) var(--side) var(--gap);
 	font-size: clamp(1rem, 1.1vw, 1.25rem);
 }
 
@@ -89,6 +90,26 @@
 .cta .secondary:hover {
 	border-color: var(--color-accent);
 	color: var(--color-accent);
+}
+
+/* Anniversaire d'un projet (scripts/shower-note.ts) : une ligne dans l'espace déjà vide sous les
+   boutons. Hauteur nulle : en apparaissant, elle ne déplace rien. */
+.anniversary {
+	height: 0;
+	margin: calc(1rem - var(--gap)) var(--side) calc(var(--gap) - 1rem);
+	font-size: clamp(1rem, 1.1vw, 1.25rem);
+	line-height: 1.6;
+	color: rgba(var(--rgb-text), 0.8);
+	animation: appear 1.2s ease-out;
+}
+
+.anniversary a {
+	padding-block: 0.2em; /* zone cliquable d'au moins 24 px de haut */
+	text-underline-offset: 0.25em;
+}
+
+@keyframes appear {
+	from { opacity: 0; }
 }
 
 /* Les faits, dans un bandeau sur toute la largeur en bas du Hero (même matière que l'en-tête) */
@@ -138,6 +159,12 @@
 	.cta a {
 		padding-inline: 0.85em;
 	}
+	/* Sur deux ou trois lignes, il lui faut sa place */
+	.anniversary {
+		height: auto;
+		margin-block: calc(1.2rem - var(--gap)) var(--gap);
+		text-wrap: pretty;
+	}
 	.facts {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -156,6 +183,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.anniversary {
+		animation: none;
+	}
 	.hero-stars {
 		display: none;
 	}

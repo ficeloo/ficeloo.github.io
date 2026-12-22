@@ -51,6 +51,13 @@ function shades(hex: string, white: RGB): RGB[] {
 	return [0, 0.15, 0.4].map((t) => base.map((c, i) => c * lift + (white[i] - c * lift) * t));
 }
 
+/** Teinte de la pluie d'un projet, lisible en texte sur le ciel. */
+export function rainColor(slug: string) {
+	const css = getComputedStyle(document.documentElement);
+	const [r, g, b] = shades(css.getPropertyValue(`--planet-${slug}`), css.getPropertyValue('--rgb-star').split(',').map(Number))[1].map(Math.round);
+	return `rgb(${r}, ${g}, ${b})`;
+}
+
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
 /** Éclat de la tête au moment t du trajet (0 à 1). */
