@@ -22,6 +22,7 @@ export interface EventData<T = Localized> {
 	description: T; // balise meta
 	tag: T;
 	date: T;
+	released?: string; // premier jour, AAAA-MM-JJ : même pluie d'étoiles filantes que pour un projet
 	pitch: T; // une phrase sous le titre
 	overview?: T; // HTML, section Overview sous la fiche
 	place: T;

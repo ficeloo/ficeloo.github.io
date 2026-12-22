@@ -7,12 +7,16 @@ import { systemsOf, type Project } from '../domain/project';
 import type { ProjectEvent } from '../domain/event';
 import { inMapOrder, localizeProject } from '../usecases/projects';
 import { eventsOfProject, localizeEvent } from '../usecases/events';
+import { showersOf } from '../usecases/showers';
 
 /** Systèmes de la star map, dans l'ordre d'apparition. */
 export const systems = systemsOf(projects);
 
 /** Slugs des projets (une page chacun). */
 export const slugs = projects.map((p) => p.slug);
+
+/** Pluies d'étoiles filantes de l'année : autour de chaque sortie dont le jour est connu. */
+export const showers = showersOf(projects, events);
 
 /** Les projets dans une langue (dans l'ordre du tableau). */
 export function getProjects(lang: Lang): Project[] {
