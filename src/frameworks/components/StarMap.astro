@@ -62,7 +62,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length
 
 			<div class={chromeStyles.topbar}>
 				<div class={chromeStyles.counter} data-counter>1 / {projects.length}</div>
-				<h2 class={chromeStyles.title} >{t('map.title')}</h2>
+				<h1 class={chromeStyles.title}>{t('map.title')}</h1>
 				<button class={chromeStyles['see-all']} type="button" data-see-all>{t('map.viewAll')}</button>
 			</div>
 
@@ -81,7 +81,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length
 			<div class={chromeStyles.hud} data-hud>
 				<div class={chromeStyles['hud-label']} data-hud-cat></div>
 				<div class={chromeStyles['hud-img']}><img data-hud-img src={data[0].img} alt={data[0].alt} loading="lazy" draggable="false" /></div>
-				<h3 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h3>
+				<h2 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h2>
 				<div class={chromeStyles['hud-meta']}>
 					<span data-hud-tag></span>
 					<span data-hud-year></span>

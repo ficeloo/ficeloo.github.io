@@ -42,7 +42,7 @@ const others = langs.filter((l) => l !== lang && languages[l].live);
 		{others.length > 0 && (
 			<div class={styles.lang} role="group" aria-label={t('lang.aria')}>
 				{others.map((l) => (
-					<a href={switchPath(Astro.url.pathname, l)} hreflang={l} lang={l} title={languages[l].label} aria-label={languages[l].label}>
+					<a href={switchPath(Astro.url.pathname, l)} hreflang={l} lang={l} title={languages[l].label} aria-label={`${languages[l].label} ${languages[l].short}`}>
 						<Flag lang={l} /><span class={styles['lang-code']}>{languages[l].short}</span>
 					</a>
 				))}

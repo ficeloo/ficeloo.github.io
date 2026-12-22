@@ -4,7 +4,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding: clamp(3.5rem, 13svh, 9rem) var(--side) clamp(2rem, 5svh, 4rem);
+	padding-top: clamp(3.5rem, 13svh, 9rem);
 	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas. */
 	min-height: calc(90svh - var(--band-height));
 	box-sizing: border-box;
@@ -21,14 +21,14 @@
 }
 
 .hero h1 {
-	margin: 0;
+	margin: 0 var(--side);
 	font-size: clamp(2.1rem, 4.1vw, 4rem);
 	line-height: 1.12;
 	text-wrap: balance;
 }
 
 .lede {
-	margin: clamp(1.4rem, 2.2vw, 2.4rem) 0 0;
+	margin: clamp(1.4rem, 2.2vw, 2.4rem) var(--side) 0;
 	font-size: clamp(1.1rem, 1.5vw, 1.5rem);
 	line-height: 1.5;
 	max-width: 34em;
@@ -41,7 +41,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 1rem 2rem;
-	margin-top: clamp(1.8rem, 2.6vw, 2.8rem);
+	margin: clamp(1.8rem, 2.6vw, 2.8rem) var(--side) clamp(2.5rem, 6svh, 4rem);
 	font-size: clamp(1rem, 1.1vw, 1.25rem);
 }
 
@@ -71,13 +71,16 @@
 	color: var(--color-accent);
 }
 
-/* Les faits, posés en bas du Hero */
+/* Les faits, dans un bandeau sur toute la largeur en bas du Hero (même matière que l'en-tête) */
 .facts {
+	align-self: stretch;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1.2rem clamp(2rem, 3.6vw, 4.5rem);
+	gap: 1rem clamp(1.5rem, 3.6vw, 4.5rem); /* calé à gauche : la bulle de la star map occupe la droite */
 	margin: auto 0 0;
-	padding-top: 3rem;
+	padding: 1.3rem var(--side) 1.4rem;
+	border-block: 1px solid rgba(var(--rgb-secondary), 0.5);
+	background: rgba(var(--rgb-bg-deep), 0.6);
 	font-size: clamp(1rem, 1.05vw, 1.2rem);
 	line-height: 1.45;
 }
@@ -90,7 +93,24 @@
 	margin: 0;
 }
 
+/* Tablette : deux rangées pleines */
+@media (min-width: 641px) and (max-width: 1000px) {
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, auto);
+		justify-content: start;
+	}
+	.facts > :first-child {
+		grid-column: span 2;
+	}
+}
+
 @media (max-width: 640px) {
+	/* Le bandeau remonte : ses faits restent au-dessus de la bulle de la star map */
+	.hero {
+		padding-top: 8svh;
+		min-height: 0;
+	}
 	.facts {
 		display: grid;
 		grid-template-columns: 1fr 1fr;

@@ -24,7 +24,7 @@ export const en = {
 	'lang.aria': 'Language',
 
 	// Footer
-	'footer.title': 'Let\'s Talk !',
+	'footer.title': 'Let\'s Talk!',
 	'footer.cv': 'CV available on request',
 	'footer.made': 'Made with Astro',
 	'footer.legal': 'Legal Notices',
@@ -38,13 +38,13 @@ export const en = {
 	'hero.based': 'Based',
 	'hero.basedValue': 'Paris',
 	'hero.school': 'School',
-	'hero.schoolValue': '42 (In progress)',
+	'hero.schoolValue': '42 (in progress)',
 	'hero.skilled': 'Skilled in',
 	'hero.skilledValue': 'Rust, C/C++, Godot',
 	'hero.lookingFor': 'Looking for',
 	'hero.lookingForValue': 'Internship or work-study, available now',
 	'hero.ctaWork': 'See my work',
-	'hero.ctaHi': 'Say hi !',
+	'hero.ctaHi': 'Say hi!',
 
 	// Star map
 	// Liste des projets (accueil)

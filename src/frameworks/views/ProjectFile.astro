@@ -57,7 +57,7 @@ const sysStyle = systemStyle(project.category);
 			</section>
 		)}
 
-		{project.highlights && project.highlights.length > 0 && <Highlights highlights={project.highlights} />}
+		{project.highlights && project.highlights.length > 0 && <Highlights highlights={project.highlights} seed={project.slug} />}
 		{project.history && <BuildLog history={project.history} />}
 		{events.length > 0 && <ProjectEvents project={project.slug} events={events} />}
 

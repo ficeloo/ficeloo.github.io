@@ -18,5 +18,8 @@ export function pick(text: Localized, lang: Lang): string;
 export function pick(text: Localized | undefined, lang: Lang): string | undefined;
 export function pick(text: Localized | undefined, lang: Lang) {
 	if (text === undefined || typeof text === 'string') return text;
-	return text[lang] ?? text[contentLang];
+	return typeset(text[lang] ?? text[contentLang], lang);
 }
+
+/** Espaces insécables du français : « : ; ! ? » et les guillemets ne partent jamais seuls à la ligne. */
+export const typeset = (text: string, lang: Lang) => (lang === 'fr' ? text.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : text);

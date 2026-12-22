@@ -6,8 +6,8 @@ import type { PlanetImage } from '../scripts/home-planet';
 import styles from '../styles/components/home-planet.module.css';
 
 // La géante gazeuse de la section À propos : une image dessinée par tools/planet.mjs, autour de laquelle
-// home-planet.ts fait tourner une lune par projet. Mêmes valeurs que dans l'outil : demi-largeur et anneau.
-const planet: PlanetImage = { hw: 2.4, ring: 2.2 };
+// home-planet.ts fait tourner une lune par projet. hw = demi-largeur de l'image (comme dans l'outil), first = première orbite.
+const planet: PlanetImage = { hw: 2.4, first: 3.17 };
 
 const t = useTranslations(getLang(Astro.currentLocale));
 const count = slugs.length;

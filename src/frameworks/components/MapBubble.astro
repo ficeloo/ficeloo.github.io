@@ -64,5 +64,7 @@ const orbits = systems.map((cat, i) => ({
 <script>
 	const bubble = document.querySelector('[data-map-bubble]');
 	const hero = document.querySelector('[data-hero]');
-	if (bubble && hero) new IntersectionObserver(([e]) => bubble.toggleAttribute('data-small', !e.isIntersecting), { rootMargin: '-45% 0px 0px' }).observe(hero);
+	// Au téléphone elle se range dès qu'on descend un peu : elle est vite sur le texte.
+	const top = matchMedia('(max-width: 768px)').matches ? '-85%' : '-45%';
+	if (bubble && hero) new IntersectionObserver(([e]) => bubble.toggleAttribute('data-small', !e.isIntersecting), { rootMargin: `${top} 0px 0px` }).observe(hero);
 </script>

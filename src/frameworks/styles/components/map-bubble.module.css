@@ -141,6 +141,7 @@
 
 	.text {
 		font-size: 21px;
+		letter-spacing: -1px; /* le texte entier tient sur l'arc */
 	}
 
 	/* Bas de page : la dernière ligne du pied de page passe au-dessus de la bulle, jamais dessous. */

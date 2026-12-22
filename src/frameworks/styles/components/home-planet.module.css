@@ -11,7 +11,7 @@
 	position: absolute; /* dans la section */
 	top: 50%;
 	left: 16vw;
-	width: min(33vw, 38rem);
+	width: min(27vw, 31rem);
 	max-width: none;
 	height: auto;
 	transform: translate(-50%, -50%);
@@ -27,6 +27,6 @@
 	.image {
 		top: 45%;
 		left: 50%;
-		width: 64vw;
+		width: 52vw;
 	}
 }

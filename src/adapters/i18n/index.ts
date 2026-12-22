@@ -1,6 +1,6 @@
 import { en, type UiKey } from './en';
 import { fr } from './fr';
-import { defaultLang, langs, type Lang } from '../../domain/language';
+import { defaultLang, langs, typeset, type Lang } from '../../domain/language';
 
 export { defaultLang, langs, pick, type Lang, type Localized } from '../../domain/language';
 
@@ -22,7 +22,7 @@ export function getLang(locale: string | undefined): Lang {
 /** t('map.system', { name: 'Game' }) → « Game system ». Clé non traduite → texte anglais. */
 export function useTranslations(lang: Lang) {
 	return (key: UiKey, vars: Record<string, string | number> = {}) =>
-		(dictionaries[lang][key] ?? en[key]).replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+		typeset(dictionaries[lang][key] ?? en[key], lang).replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
 /** Nom affiché d'un système : systemName('fr', 'Graphics') → « Graphique ».

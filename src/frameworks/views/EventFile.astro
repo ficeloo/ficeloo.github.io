@@ -53,7 +53,7 @@ const sysStyle = systemStyle(project.category);
 		{event.games.length > 0 && <GameLineup games={event.games} />}
 		<EventDays days={event.days} />
 
-		{event.difficulties && event.difficulties.length > 0 && <Highlights highlights={event.difficulties} title={t('event.behind')} />}
+		{event.difficulties && event.difficulties.length > 0 && <Highlights highlights={event.difficulties} seed={event.slug} title={t('event.behind')} />}
 		{event.backstage && event.backstage.length > 0 && <Backstage photos={event.backstage} />}
 		{(event.crew || event.thanks) && <Crew photo={event.crew} thanks={event.thanks} />}
 

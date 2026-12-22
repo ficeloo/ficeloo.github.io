@@ -8,8 +8,8 @@ export const TILT = -13;
 /** Aplatissement du plan vu en perspective : un cercle de rayon r devient une ellipse r × r·FLAT. */
 export const FLAT = 0.27;
 
-/** Image de la planète (tools/planet.mjs) : demi-largeur et rayon de l'anneau, en rayons de planète. */
-export type PlanetImage = { hw: number; ring: number };
+/** Image de la planète (tools/planet.mjs) : demi-largeur, et distance de la première lune, en rayons de planète. */
+export type PlanetImage = { hw: number; first: number };
 
 // ---- Satellites : un par projet ---------------------------------------------------------------
 
@@ -33,8 +33,6 @@ export function moonSlots(categories: string[]): number[] {
 
 /** Vitesse angulaire (rad/s) de l'orbite la plus proche ; les autres suivent Kepler. */
 const INNER_SPEED = 0.42;
-/** Première orbite : juste après l'anneau (en rayons d'anneau). */
-const INNER_ORBIT = 1.18;
 /** Dépassement en hauteur de la dernière orbite hors de la section (1 = tient tout juste). */
 const OUTER_REACH = 1.3;
 /** Demi-hauteur à l'écran d'une orbite de rayon 1, une fois aplatie puis inclinée. */
@@ -54,7 +52,7 @@ type Moon = {
  * Anime les lunes sur deux canvas : un derrière la planète, un posé sur son disque pour celles
  * qui passent devant.
  */
-export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
+export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 	const back = section.querySelector<HTMLCanvasElement>('[data-orbits-back]');
 	const front = section.querySelector<HTMLCanvasElement>('[data-orbits-front]');
 	const planet = section.querySelector<HTMLElement>('[data-planet]');
@@ -106,10 +104,10 @@ export function initOrbits(section: HTMLElement, { hw, ring }: PlanetImage) {
 		front!.style.width = front!.style.height = `${2 * R}px`;
 		front!.width = front!.height = Math.round(2 * R * dpr);
 
-		// Distances relatives : 1re orbite après l'anneau, dernière vers le bord droit de la section (au-delà sur téléphone),
+		// Distances relatives : 1re orbite un peu après l'anneau, dernière vers le bord droit de la section (au-delà sur téléphone),
 		// progression géométrique entre les deux (comme les planètes d'un vrai système). La dernière
 		// dépasse un peu en hauteur (OUTER_REACH) : sa lune sort et revient.
-		const rMin = R * ring * INNER_ORBIT;
+		const rMin = R * first;
 		const fitHeight = (Math.min(cy, H - cy) * OUTER_REACH) / HALF_HEIGHT;
 		const rMax = Math.max(rMin * 1.5, Math.min(Math.max(W - cx, W * 0.75) * 1.02, fitHeight));
 		moons.forEach((m, i) => {
