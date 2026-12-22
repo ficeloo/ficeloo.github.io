@@ -1,6 +1,8 @@
 // Outils communs des planètes : couleurs (tokens), repère de la sphère, scène, outils de dessin.
 // Toutes les couleurs viennent de tokens.css (lus au démarrage) ou en sont dérivées.
 
+import { smoothstep } from '../../../domain/math';
+
 export type Vec3 = [number, number, number];
 export type RGB = [number, number, number];
 export type LatLon = [number, number];
@@ -10,9 +12,9 @@ export const TILT = (-13 * Math.PI) / 180;
 export const FLAT = 0.3;
 const PITCH = Math.asin(FLAT); // l'équateur de la planète est dans le plan des orbites
 export const cT = Math.cos(TILT), sT = Math.sin(TILT);
-const cP = Math.cos(PITCH), sP = Math.sin(PITCH);
-const LN = Math.hypot(0.5, 0.55, 0.67);
-const LIGHT: Vec3 = [-0.5 / LN, -0.55 / LN, 0.67 / LN]; // lumière en haut à gauche
+export const cP = Math.cos(PITCH), sP = Math.sin(PITCH);
+const SN = Math.hypot(0.74, 0.5, 0.34);
+export const SUN: Vec3 = [0.74 / SN, -0.5 / SN, 0.34 / SN]; // soleil en haut à droite, un peu derrière : la même lumière que la planète d'À propos
 export const TAU = Math.PI * 2;
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +47,10 @@ export const WHITE: RGB = [255, 255, 255];
 // ---------- Géométrie ----------
 
 export const seeded = (n: number) => () => (n = (n * 16807) % 2147483647) / 2147483647;
-export const lit = ([x, y, z]: Vec3) => Math.max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2]);
+export const sunOn = ([x, y, z]: Vec3) => x * SUN[0] + y * SUN[1] + z * SUN[2];
+/** Lumière en paliers nets, de 0 (nuit) à 1 (plein jour) ; soft = demi-largeur du passage d'un palier à l'autre. */
+const STEPS = [[-0.12, 0.22], [0.04, 0.26], [0.2, 0.28], [0.4, 0.24]];
+export const dayAt = (d: number, soft = 1e-6) => STEPS.reduce((sum, [at, k]) => sum + k * smoothstep(at - soft, at + soft, d), 0);
 export const sphere = (lat: number, lon: number): Vec3 => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
 
 /** Point du repère monde (y = axe des pôles) → repère écran unitaire [x droite, y bas, z vers nous]. */
@@ -62,7 +67,7 @@ export const fromLatLon = (lat: number, lon: number, spin: number) => view(...sp
 /** Rendu d'un système de la star map (catégorie) : chaque système a son fichier. */
 export interface PlanetSystem {
 	spin: number; // vitesse de rotation
-	disc: boolean; // surface pleine : découpée au disque, avec bord teinté et liseré (le low-poly n'en a pas)
+	disc: boolean; // surface pleine : découpée au disque, éclairée par la couche de nuit (le low-poly éclaire ses facettes)
 	init?(s: Scene, data: DOMStringMap): void; // tirages propres au système (graine du projet), au montage
 	draw(s: Scene, time: number): void; // la surface
 	// In progress : drone bâtisseur (builder) ou drone libre qui vise (aim), tire fireDur s puis termine (weld)
@@ -72,7 +77,10 @@ export interface PlanetSystem {
 	weld?(s: Scene, time: number): void;
 }
 
+interface Layer { cv: HTMLCanvasElement; half: number }
+
 // État propre à chaque système (rempli par son init)
+export interface Face { pts: Vec3[]; at: LatLon; color: RGB }
 export interface Panel { a: number; b: number; l0: number; l1: number; v: number; rust: boolean; hole: boolean }
 export interface Ring { roll: number; flat: number; k: number; dir: number; speed: number }
 export interface Crack { t: number; pts: LatLon[] }
@@ -94,8 +102,9 @@ export interface Scene {
 	sys: PlanetSystem;
 	color: RGB;
 	ringColor: RGB;
-	atmo: RGB; // couleur du système : atmosphère et liseré de la planète (vert-gris du site si en construction)
-	halo?: HTMLCanvasElement; // atmosphère pré-dessinée (refaite seulement au redimensionnement)
+	atmo: RGB; // couleur du système : liseré de la planète, côté soleil
+	layers?: { size: number; night: Layer; bands?: Layer }; // couches fixes, refaites seulement au redimensionnement (atmosphere.ts)
+	bands?: { to: number; color: RGB }[]; // bandes de couleur, du pôle sud au pôle nord (to = sinus de la latitude)
 	wip: boolean;
 	rnd: () => number;
 	W: number; H: number; R: number;
@@ -109,7 +118,7 @@ export interface Scene {
 	craters?: { lat: number; lon: number; size: number }[];
 	maria?: { lat: number; lon: number; size: number }[];
 	cracks?: Crack[];
-	jitter?: number[];
+	faces?: Face[];
 	rows?: { a: number; b: number; off: number; n: number }[];
 	trench?: number;
 	panels?: Panel[];
@@ -139,17 +148,6 @@ export function pickFront(s: Scene, time: number): LatLon {
 
 // ---------- Outils de dessin ----------
 
-export function shade(c: CanvasRenderingContext2D, cx: number, cy: number, R: number) {
-	const g = c.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.15, cx, cy, R * 1.02);
-	g.addColorStop(0, rgba(C.text, 0.12)); g.addColorStop(0.55, rgba(C.deep, 0)); g.addColorStop(1, rgba(C.deep, 0.88));
-	c.fillStyle = g; c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-}
-export function baseFill(s: Scene, c: CanvasRenderingContext2D, color = s.color) {
-	const { cx, cy, R } = s;
-	const g = c.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
-	g.addColorStop(0, rgba(color)); g.addColorStop(0.55, rgba(mix(color, C.bg, 0.5))); g.addColorStop(1, rgba(mix(color, C.deep, 0.8)));
-	c.fillStyle = g; c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-}
 export function poly(s: Scene, pts: Vec3[]) {
 	const c = s.ctx;
 	c.beginPath();

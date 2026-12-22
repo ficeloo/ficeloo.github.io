@@ -1,4 +1,5 @@
 ---
+import MiniPlanet from '../MiniPlanet.astro';
 import { getMapOrder } from '../../../adapters/catalog';
 import type { Project } from '../../../domain/project';
 import { getLang, localizePath, useTranslations } from '../../../adapters/i18n';
@@ -21,14 +22,14 @@ const next = mapOrder[i + 1];
 {(prev || next) && (
 	<nav class={styles.pager} aria-label={t('pager.aria')}>
 		{prev && (
-			<a class={styles.prev} href={localizePath(`/projects/${prev.slug}`, lang)} data-pager-prev aria-keyshortcuts="ArrowLeft" style={`--c: var(--planet-${prev.slug})`}>
-				<span class={styles.planet}></span>
+			<a class={styles.prev} href={localizePath(`/projects/${prev.slug}`, lang)} data-pager-prev aria-keyshortcuts="ArrowLeft">
+				<MiniPlanet project={prev} class={styles.planet} />
 				<span><span class={styles.label}>{t('pager.prev')}</span><br /><span class={styles.title}>{prev.title}</span></span>
 			</a>
 		)}
 		{next && (
-			<a class={styles.next} href={localizePath(`/projects/${next.slug}`, lang)} data-pager-next aria-keyshortcuts="ArrowRight" style={`--c: var(--planet-${next.slug})`}>
-				<span class={styles.planet}></span>
+			<a class={styles.next} href={localizePath(`/projects/${next.slug}`, lang)} data-pager-next aria-keyshortcuts="ArrowRight">
+				<MiniPlanet project={next} class={styles.planet} />
 				<span><span class={styles.label}>{t('pager.next')}</span><br /><span class={styles.title}>{next.title}</span></span>
 			</a>
 		)}

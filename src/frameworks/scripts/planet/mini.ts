@@ -4,7 +4,7 @@
 // Dessinée au moins à MIN_R pixels de rayon puis réduite : ses détails se fondent au lieu de fourmiller.
 
 import { newScene } from './index';
-import { atmoEdge, rim } from './atmosphere';
+import { buildLayers } from './atmosphere';
 import { drawBelt } from './orbit';
 import { drawRings } from './plated';
 import { TAU, reduce, type Scene } from './kit';
@@ -22,6 +22,7 @@ export function createMini(dna: DOMStringMap, r: number, cv = document.createEle
 	s.R = Math.max(MIN_R, r);
 	cv.width = cv.height = Math.ceil(s.R * MINI_EXT * 2);
 	s.cx = s.cy = cv.width / 2;
+	buildLayers(s, 1);
 	return {
 		cv,
 		draw(ms) {
@@ -33,7 +34,6 @@ export function createMini(dna: DOMStringMap, r: number, cv = document.createEle
 			if (s.sys.disc) { c.beginPath(); c.arc(s.cx, s.cy, s.R, 0, TAU); c.clip(); }
 			s.sys.draw(s, time);
 			c.restore();
-			if (s.sys.disc) { if (!s.wip) atmoEdge(s); rim(s); }
 			if (s.rings) drawRings(s, time, true);
 			if (s.belt) drawBelt(s, time, true);
 		},

@@ -13,7 +13,7 @@
 	position: absolute;
 	inset: 0;
 	border-radius: 50%;
-	background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--c) 85%, white), color-mix(in srgb, var(--c) 30%, var(--color-bg-deep)) 75%);
+	background: radial-gradient(circle at 70% 30%, var(--c) 45%, color-mix(in srgb, var(--c) 35%, var(--color-bg-deep)) 75%);
 }
 
 .mini:has([data-on])::before {

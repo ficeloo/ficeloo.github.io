@@ -1,8 +1,10 @@
-// Système Game : astre rocheux (mers sombres, cratères).
+// Système Game : astre rocheux, en teintes à plat. Un monde à ceinture d'astéroïdes est criblé de cratères et
+// taché de mers sombres ; les autres ont des strates, comme des dunes ou une falaise, et peu de cratères.
 // In progress : protoplanète, la croûte n'a pas fini de refroidir ; le drone trace au laser
 // des fissures de lave qui pulsent.
 
-import { C, TAU, WHITE, baseFill, fromLatLon, mix, pickFront, reduce, rgba, shade, spinOf, surfLine, type LatLon, type PlanetSystem, type Scene } from './kit';
+import { C, SUN, TAU, WHITE, fromLatLon, mix, pickFront, reduce, rgba, scale, spinOf, surfLine, type LatLon, type PlanetSystem, type Scene } from './kit';
+import { ground, night } from './atmosphere';
 
 function randomPath(r: () => number, lat: number, lon: number, n: number, dLat: number, dLon: number, turn: number): LatLon[] {
 	let h = r() * TAU;
@@ -38,27 +40,38 @@ export const rocky: PlanetSystem = {
 	spin: 0.06,
 	disc: true,
 	fireDur: 0.75,
-	init(s) {
-		const r = s.rnd;
-		s.craters = Array.from({ length: 30 }, () => ({ lat: (r() - 0.5) * 2.6, lon: r() * TAU, size: 0.05 + r() ** 2 * 0.16 }));
-		s.maria = Array.from({ length: 5 }, () => ({ lat: (r() - 0.5) * 2, lon: r() * TAU, size: 0.3 + r() * 0.25 }));
+	init(s, data) {
+		const r = s.rnd, rugged = 'belt' in data;
+		s.craters = Array.from({ length: rugged ? 34 : 12 }, () => ({ lat: (r() - 0.5) * 2.6, lon: r() * TAU, size: 0.045 + r() ** 2 * (rugged ? 0.17 : 0.1) }));
+		if (rugged) { // une mer = quelques taches rondes qui se touchent
+			s.maria = Array.from({ length: 6 }, () => ({ lat: (r() - 0.5) * 2, lon: r() * TAU })).flatMap((m) =>
+				Array.from({ length: 5 }, () => ({ lat: m.lat + (r() - 0.5) * 0.5, lon: m.lon + (r() - 0.5) * 0.8, size: 0.12 + r() * 0.2 })));
+		} else {
+			const tones = [scale(s.color, 0.62), scale(s.color, 0.8), s.color, mix(s.color, WHITE, 0.24), mix(s.color, WHITE, 0.42)];
+			s.bands = [];
+			for (let h = -0.93, k = 0; h < 1; h += 0.05 + r() * 0.17) {
+				k = (k + 1 + Math.floor(r() * (tones.length - 1))) % tones.length; // jamais deux fois la même de suite
+				s.bands.push({ to: h, color: tones[k] });
+			}
+			s.bands.push({ to: 9, color: tones[0] });
+		}
 		if (s.wip) s.cracks = Array.from({ length: 6 }, () => ({ t: -1e9, pts: randomPath(r, (r() - 0.5) * 2.4, r() * TAU, 9, 0.13, 0.17, 1.2) }));
 	},
 	draw(s, time) {
 		const c = s.ctx, { cx, cy, R } = s, spin = spinOf(s, time);
-		baseFill(s, c);
-		const dark = mix(s.color, C.deep, 0.75), light = mix(s.color, WHITE, 0.45);
-		const spot = (f: { lat: number; lon: number; size: number }, fill: string, ring?: string) => {
+		ground(s);
+		const spot = (f: { lat: number; lon: number; size: number }, k = 1, shift = 0) => {
 			const [x, y, z] = fromLatLon(f.lat, f.lon, spin);
 			if (z < 0.08) return;
-			const rr = f.size * R;
-			c.beginPath(); c.ellipse(cx + x * R, cy + y * R, rr * z, rr, Math.atan2(y, x), 0, TAU);
-			c.fillStyle = fill; c.fill();
-			if (ring) { c.strokeStyle = ring; c.lineWidth = 1; c.stroke(); }
+			const rr = f.size * R, a = Math.atan2(y, x), px = cx + x * R + SUN[0] * rr * shift * z, py = cy + y * R + SUN[1] * rr * shift * z;
+			c.moveTo(px + Math.cos(a) * rr * k * z, py + Math.sin(a) * rr * k * z);
+			c.ellipse(px, py, rr * k * z, rr * k, a, 0, TAU);
 		};
-		s.maria!.forEach((m) => spot(m, rgba(dark, 0.3)));
-		s.craters!.forEach((k) => spot(k, rgba(dark, 0.45), rgba(light, 0.28)));
-		shade(c, cx, cy, R);
+		if (s.maria) { c.beginPath(); s.maria.forEach((m) => spot(m)); c.fillStyle = rgba(scale(s.color, 0.8)); c.fill(); }
+		// Cratère : la paroi en face du soleil est claire, le fond et l'autre paroi sont dans l'ombre
+		c.beginPath(); s.craters!.forEach((k) => spot(k)); c.fillStyle = rgba(mix(s.color, WHITE, 0.4)); c.fill();
+		c.beginPath(); s.craters!.forEach((k) => spot(k, 0.86, 0.16)); c.fillStyle = rgba(scale(s.color, 0.58)); c.fill();
+		night(s);
 		if (s.cracks) drawLava(s, time, spin);
 	},
 	// Le drone part d'un point visible et balaie un tracé courbe…
