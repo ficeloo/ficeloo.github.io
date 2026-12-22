@@ -4,7 +4,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding-top: clamp(3.5rem, min(13svh, 9vw), 9rem);
+	padding-top: clamp(2.5rem, 6svh, 4rem); /* comme sous les boutons : le texte est au milieu, entre l'en-tête et le bandeau */
 	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas.
 	   Écran vertical : la hauteur suit la largeur, sinon le ciel vide prend la moitié de l'écran. */
 	min-height: min(90svh - var(--band-height), 57vw);
@@ -22,7 +22,7 @@
 }
 
 .hero h1 {
-	margin: 0 var(--side);
+	margin: auto var(--side) 0;
 	font-size: clamp(2.1rem, 4.1vw, 4rem);
 	line-height: 1.12;
 	text-wrap: balance;
