@@ -24,3 +24,10 @@ export const hash = (a: number, b = 1) => {
 	const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
 	return x - Math.floor(x);
 };
+
+/** Couleur « #rrggbb » ou « #rgb » (le build raccourcit les tokens) en canaux 0 à 255. */
+export function hexToRgb(value: string): [number, number, number] {
+	const v = value.trim().replace('#', '');
+	const n = v.length === 3 ? v.split('').map((c) => c + c).join('') : v;
+	return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)) as [number, number, number];
+}

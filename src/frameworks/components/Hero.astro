@@ -1,6 +1,7 @@
 ---
 import styles from '../styles/components/hero.module.css'
 import { getLang, useTranslations } from '../../adapters/i18n'
+import { showers } from '../../adapters/catalog'
 
 const t = useTranslations(getLang(Astro.currentLocale));
 // Ce qu'un recruteur cherche en premier, sur une ligne
@@ -13,7 +14,7 @@ const facts = [
 ] as const;
 ---
 
-<section class={styles.hero} data-hero>
+<section class={styles.hero} data-hero data-showers={JSON.stringify(showers)}>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
 	<h1>{t('hero.greeting')} <span class={styles.name}>ficelo</span>, <br /> {t('hero.role')}</h1>
@@ -30,10 +31,16 @@ const facts = [
 <script>
 	import { afterLoad } from '../scripts/after-load';
 	import { initShootingStars } from '../scripts/shooting-stars';
+	import { showersOn } from '../../usecases/showers';
 
 	// Étoiles filantes, après le chargement. Les étoiles fixes sont dans Sky.astro.
 	const hero = document.querySelector<HTMLElement>('[data-hero]');
 	const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-stars]');
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	if (hero && canvas && !reduce) afterLoad(() => initShootingStars(hero, canvas));
+	if (hero && canvas && !reduce) afterLoad(() => {
+		// En développement, ?jour=2026-10-18 montre le ciel d'un autre jour
+		const asked = import.meta.env.DEV && new URLSearchParams(location.search).get('jour');
+		const today = asked ? new Date(`${asked}T12:00`) : new Date();
+		initShootingStars(hero, canvas, showersOn(JSON.parse(hero.dataset.showers!), today));
+	});
 </script>

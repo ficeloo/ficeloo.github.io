@@ -7,8 +7,10 @@
 // - toutes les tailles, de l'étincelle à la grande traversée (les petites sont les plus nombreuses),
 //   partout dans le ciel du Hero et à intervalles irréguliers ;
 // - très rarement, un bolide : il traverse tout le ciel, son éclat palpite, des étincelles s'en
-//   détachent et son sillage met plusieurs secondes à s'effacer.
+//   détachent et son sillage met plusieurs secondes à s'effacer ;
+// - autour de la sortie d'un projet, une pluie : bien plus nombreuses, et aux teintes de sa planète.
 
+import { hexToRgb } from '../../domain/math';
 import { frameGap } from './frame-pace';
 
 type Meteor = {
@@ -23,6 +25,7 @@ type Meteor = {
 	fade: number; // refroidissement du sillage (s)
 	samples: number; // points calculés le long de la traînée
 	sparks: Spark[] | null; // bolide seulement
+	tint: RGB; // couleur une fois refroidie
 	age: number; // s
 };
 
@@ -38,6 +41,16 @@ const PEAK = 0.74;
 /** Un passage sur FIREBALL_ODDS est un bolide : environ un toutes les cinq minutes. */
 const FIREBALL_ODDS = 60;
 
+type RGB = number[];
+
+/** Teintes d'une pluie, de la couleur de la planète à une version pâle. Les couleurs sombres sont
+ *  éclaircies d'abord : elles se perdraient dans le bleu du ciel. */
+function shades(hex: string, white: RGB): RGB[] {
+	const base = hexToRgb(hex);
+	const lift = Math.max(1, 235 / Math.max(...base));
+	return [0, 0.15, 0.4].map((t) => base.map((c, i) => c * lift + (white[i] - c * lift) * t));
+}
+
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
 /** Éclat de la tête au moment t du trajet (0 à 1). */
@@ -47,17 +60,23 @@ const light = (t: number) => (t < PEAK ? t / PEAK : Math.max(0, (1 - t) / (1 - P
 const blaze = (t: number) =>
 	Math.min(1, t / 0.22) * Math.min(1, Math.max(0, (1 - t) / 0.14)) ** 0.6 * (0.88 + 0.16 * Math.sin(t * 41) * Math.sin(t * 17 + 1));
 
-/** Lance la pluie dans le canvas, qui couvre `area` ; en pause quand `area` est hors de l'écran. */
-export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) {
+/**
+ * Lance les étoiles filantes dans le canvas, qui couvre `area` ; en pause quand `area` est hors de l'écran.
+ * `showers` : les pluies du jour (usecases/showers.ts), aucune la plupart du temps.
+ */
+export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, showers: { slug: string; peak: boolean }[] = []) {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return;
 	// Le canvas ne lit pas les variables CSS : on récupère les couleurs une fois.
 	const css = getComputedStyle(document.documentElement);
 	const rgb = (name: string) => css.getPropertyValue(name).split(',').map(Number);
 	const hot = rgb('--rgb-star');
-	const cold = rgb('--rgb-accent');
-	const color = (heat: number, alpha: number) =>
-		`rgba(${cold.map((c, i) => Math.round(c + (hot[i] - c) * heat)).join(', ')}, ${alpha.toFixed(3)})`;
+	const planets = showers.map((s) => css.getPropertyValue(`--planet-${s.slug}`).trim()).filter(Boolean);
+	const tints = planets.length ? planets.flatMap((hex) => shades(hex, hot)) : [rgb('--rgb-accent')];
+	// Attente moyenne entre deux étoiles (s) : une pluie culmine le jour même de la sortie
+	const [least, mean] = !planets.length ? [1.4, 4] : showers.some((s) => s.peak) ? [0.2, 0.8] : [0.4, 1.6];
+	const tone = (tint: RGB, heat: number, alpha: number) =>
+		`rgba(${tint.map((c, i) => Math.round(c + (hot[i] - c) * heat)).join(', ')}, ${alpha.toFixed(3)})`;
 
 	let W = 0, H = 0, dpr = 1;
 	let meteors: Meteor[] = [];
@@ -73,6 +92,8 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) 
 		W = canvas.width = Math.floor(rect.width * dpr);
 		H = canvas.height = Math.floor(rect.height * dpr);
 	}).observe(area);
+
+	const anyTint = () => tints[Math.floor(Math.random() * tints.length)];
 
 	/** Vrai si c'est un bolide. */
 	function spawn() {
@@ -100,7 +121,7 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) 
 			w: (0.7 + 2.1 * size) * scale,
 			power: 0.45 + 0.55 * Math.sqrt(size),
 			wake: 0.24 * size,
-			cool: 0.2, fade: 0.75, samples: 26, sparks: null, age: 0,
+			cool: 0.2, fade: 0.75, samples: 26, sparks: null, tint: anyTint(), age: 0,
 		});
 		return false;
 	}
@@ -115,7 +136,7 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) 
 		const w = 4.2 * dpr * Math.min(1.5, Math.max(0.8, W / dpr / 1440));
 		meteors.push({
 			x: mx - (dx * path) / 2, y: my - (dy * path) / 2, dx, dy, path,
-			time: between(2.1, 2.5), w, power: 1, wake: 0.34, cool: 0.34, fade: 1.6, samples: 80, age: 0,
+			time: between(2.1, 2.5), w, power: 1, wake: 0.34, cool: 0.34, fade: 1.6, samples: 80, tint: anyTint(), age: 0,
 			sparks: Array.from({ length: 34 }, () => ({
 				at: between(0.2, 0.9), side: between(-1, 1) * w * 9, push: between(0.02, 0.07) * path,
 				w: w * between(0.2, 0.48), life: between(0.6, 1.3),
@@ -124,7 +145,8 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) 
 	}
 
 	/** Dessine un météore à son âge actuel ; faux quand il n'en reste rien. */
-	function draw({ x, y, dx, dy, path, time, w, power, wake, cool, fade, samples, sparks, age }: Meteor) {
+	function draw({ x, y, dx, dy, path, time, w, power, wake, cool, fade, samples, sparks, tint, age }: Meteor) {
+		const color = (heat: number, alpha: number) => tone(tint, heat, alpha);
 		const shape = sparks ? blaze : light;
 		const t = Math.min(1, age / time);
 		const head = 1 - (1 - t) ** BRAKE; // part du trajet déjà parcourue
@@ -218,7 +240,7 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement) 
 		if (wait <= 0) {
 			const fireball = spawn();
 			// Après un bolide, le ciel lui est laissé un moment
-			wait = (fireball ? 6 : 1.4) + Math.min(11, -Math.log(1 - Math.random()) * 4); // hasard sans mémoire : parfois deux de suite
+			wait = (fireball ? 6 : least) + Math.min(11, -Math.log(1 - Math.random()) * mean); // hasard sans mémoire : parfois deux de suite
 		}
 		// Effacer un canvas plein écran coûte : seulement s'il y a quelque chose dessus.
 		if (dirty) ctx!.clearRect(0, 0, W, H);

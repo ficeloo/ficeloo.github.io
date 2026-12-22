@@ -27,6 +27,7 @@ export const events: EventData[] = [
 		},
 		tag: { en: "IRL, Event, Multigaming LAN", fr: "IRL, Événement, LAN multigaming" },
 		date: { en: "18–19 Oct 2026", fr: "18–19 oct. 2026" },
+		released: "2026-10-18",
 		pitch: {
 			en: "The biggest multigaming LAN party at École 42 Paris!",
 			fr: "La plus grande LAN multigaming de l'école 42 Paris !",

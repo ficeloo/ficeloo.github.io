@@ -704,6 +704,7 @@ export const projects: ProjectData[] = [
 		category: "IRL",
 		tag: { en: "IRL, Radio, Live show", fr: "IRL, Radio, Émission live" },
 		year: { en: "June 2026", fr: "juin 2026" },
+		released: "2026-06-17",
 		pitch: {
 			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
 			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant un public, à la Philharmonie de Paris.",

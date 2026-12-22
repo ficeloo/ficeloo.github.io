@@ -1,7 +1,7 @@
 // Outils communs des planètes : couleurs (tokens), repère de la sphère, scène, outils de dessin.
 // Toutes les couleurs viennent de tokens.css (lus au démarrage) ou en sont dérivées.
 
-import { smoothstep } from '../../../domain/math';
+import { hexToRgb, smoothstep } from '../../../domain/math';
 
 export type Vec3 = [number, number, number];
 export type RGB = [number, number, number];
@@ -21,13 +21,8 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- Couleurs (tokens) ----------
 
-function hex(value: string): RGB {
-	const v = value.trim().replace('#', '');
-	const n = v.length === 3 ? v.split('').map((c) => c + c).join('') : v;
-	return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)) as RGB;
-}
 export const rootStyle = getComputedStyle(document.documentElement);
-export const token = (name: string) => hex(rootStyle.getPropertyValue(name) || rootStyle.getPropertyValue('--color-text'));
+export const token = (name: string): RGB => hexToRgb(rootStyle.getPropertyValue(name) || rootStyle.getPropertyValue('--color-text'));
 /** Couleur d'un token facultatif (projet ou système sans couleur) : fallback s'il n'existe pas. */
 export const tokenOr = (name: string, fallback: RGB) => (rootStyle.getPropertyValue(name) ? token(name) : fallback);
 export const C = {
