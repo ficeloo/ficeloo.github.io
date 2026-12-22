@@ -2,10 +2,10 @@
 // éléments du saut hyperspace à partir de l'image calculée (frame.ts) ; au redimensionnement, refait
 // ce qui ne dépend que de la taille d'écran (relayout). Le chrome (HUD…) est dans hud.ts.
 import { clamp, hash } from '../../../domain/math';
-import { f1, pad } from '../../../domain/format';
+import { f1 } from '../../../domain/format';
 import { systemColor, systemRgb } from '../../../adapters/system-colors';
 import { attr, css, txt } from './dom-writes';
-import { ACCENT, TEXT, TEXT_DIM, mixRgb } from './colors';
+import { ACCENT, TEXT_DIM, mixRgb } from './colors';
 import { computeFrame, type Frame } from './frame';
 import { legPoint, type Pt } from './layout';
 import { metrics, type MapState } from './state';
@@ -29,7 +29,7 @@ type Deps = {
 
 export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text, white, pastels }: Deps) {
 	const { svg, pathsG, sysPath, legPath, sysTPath, legTPath, groupEls, nodeEls, dustEls, labelEm } = els;
-	const { probeEl, pulseEl, arrivalEl, arrTitle, arrNum, arrName, arrCount } = els;
+	const { probeEl, pulseEl, arrivalEl, arrTitle, arrName, arrCount } = els;
 	const sysName = (c: string) => text.system.replace('{name}', text.names[c] ?? c);
 	const nodePos: Pt[] = []; // position écran des nœuds au dernier rendu (ordre de la carte)
 	// Tracé SVG d'une suite de points ; point du trajet entre le projet q et le suivant.
@@ -69,7 +69,7 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			du.wy = g0.gy + Math.sin(a) * rr * (st.vertical ? 1.1 : 0.8);
 		});
 
-		G.forEach((g0, gi) => txt(groupEls[gi].label, pad(g0.g + 1) + ' · ' + sysName(g0.c)));
+		G.forEach((g0, gi) => txt(groupEls[gi].label, sysName(g0.c)));
 	}
 
 	function render() {
@@ -160,16 +160,15 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			if (!on) return;
 			const act = Math.max(0, 1 - Math.abs(u - U[q]) * 1.4);
 			const hi = act > 0.5;
-			const w = 8 + 8 * act; // diamètre : 16px de base (CSS) mis à l'échelle
+			const w = 18 + 14 * act; // diamètre : 32px de base (CSS) mis à l'échelle
 			const op = clamp(1.25 - Math.hypot(s.x - st.vw / 2, s.y - st.vh / 2) / (Math.max(st.vw, st.vh) * 0.6), 0.15, 1) * dim;
-			css(dot, 'transform', `${at(s.x, s.y)} translate(-50%,-50%) scale(${(w / 16).toFixed(3)})`);
-			css(dot, 'background', hi ? ACCENT : TEXT);
-			css(dot, 'box-shadow', hi ? '0 0 0 6px rgba(var(--rgb-accent), 0.18), 0 0 24px rgba(var(--rgb-accent), 0.5)' : 'none');
+			css(dot, 'transform', `${at(s.x, s.y)} translate(-50%,-50%) scale(${(w / 32).toFixed(3)})`);
+			css(dot, 'box-shadow', hi ? '0 0 0 7px rgba(var(--rgb-bg-deep), 0.7), 0 0 0 9px var(--color-accent)' : 'none');
 			css(dot, 'opacity', op.toFixed(3));
 			css(dot, 'z-index', hi ? '5' : '2');
 			// Côté de l'étiquette : celui du nœud dans son système, sauf si elle n'y tient pas ;
 			// si elle ne tient d'aucun côté (titre long sur téléphone), deux lignes du côté le plus large.
-			const lw = labelEm[q] * (hi ? 15 : 12), gap = 16 + 6 * act;
+			const lw = labelEm[q] * (hi ? 18 : 15), gap = 20 + 14 * act;
 			const roomR = st.vw - navW - 16 - (s.x + gap), roomL = s.x - gap - 16;
 			const wrap = lw > roomR && lw > roomL;
 			const flip = wrap ? roomL > roomR : W[q].x < W[q].gx - 1 ? lw <= roomL || lw > roomR : lw > roomR;
@@ -180,7 +179,7 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			css(label, 'text-align', flip ? 'right' : 'left');
 			css(label, 'opacity', op.toFixed(3));
 			css(label, 'z-index', hi ? '5' : '2');
-			css(label, 'font-size', (hi ? 15 : 12) + 'px');
+			css(label, 'font-size', (hi ? 18 : 15) + 'px');
 			css(label, 'color', hi ? ACCENT : TEXT_DIM);
 		});
 	}
@@ -212,10 +211,9 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			css(pulseEl, 'height', f1(pr * 2) + 'px');
 			css(pulseEl, 'transform', at(ds.x - pr, ds.y - pr));
 			css(pulseEl, 'opacity', (qp > 0 ? (1 - qp) * 0.8 : 0).toFixed(3));
-			txt(arrNum, pad(dg.g + 1));
-			txt(arrName, ' ' + sysName(dg.c));
+			txt(arrName, sysName(dg.c));
 			css(arrTitle, 'color', systemColor(dg.c));
-			txt(arrCount, (dg.mem.length > 1 ? text.projects : text.project).replace('{n}', pad(dg.mem.length)));
+			txt(arrCount, (dg.mem.length > 1 ? text.projects : text.project).replace('{n}', String(dg.mem.length)));
 			css(arrivalEl, 'opacity', arrOp.toFixed(3));
 		} else {
 			css(pulseEl, 'opacity', '0');

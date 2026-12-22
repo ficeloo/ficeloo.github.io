@@ -1,101 +1,32 @@
+/* Planète de la section À propos (HomePlanet.astro) : au loin, son croissant tourné vers le texte.
+   L'image fait 4,8 rayons de large (tools/planet.mjs) ; les orbites des lunes s'étalent sur toute la section. */
 .planet {
+	height: 100%;
 	display: flex;
 	flex-direction: column;
-	gap: 0.6rem;
-	width: min(100%, 360px);
-	margin-top: 1.5rem;
+	justify-content: flex-end;
 }
 
-.planet svg {
-	display: block;
-	width: 100%;
+.image {
+	position: absolute; /* dans la section */
+	top: 50%;
+	left: 16vw;
+	width: min(27vw, 31rem);
+	max-width: none;
 	height: auto;
-	overflow: visible;
+	transform: translate(-50%, -50%);
 }
 
-/* Géante gazeuse */
-.base {
-	fill: var(--color-bg-hi);
+.caption {
+	position: relative;
+	margin: 0;
+	color: var(--color-label);
 }
 
-/* Bandes : parallèles tracés en traits épais, arrondis aux bouts (au bord de la planète) */
-.stripe-dark,
-.stripe-mid,
-.stripe-light,
-.stripe-dust {
-	fill: none;
-	stroke-linecap: round;
-}
-
-.stripe-dark {
-	stroke: var(--planet-band-dark);
-}
-
-.stripe-mid {
-	stroke: var(--planet-band-mid);
-}
-
-.stripe-light {
-	stroke: var(--planet-band-light);
-}
-
-.stripe-dust {
-	stroke: var(--color-secondary);
-}
-
-.storm {
-	fill: rgba(var(--rgb-secondary), 0.55);
-}
-
-.storm-eye {
-	fill: rgba(var(--rgb-text), 0.25);
-}
-
-/* Ombrage : lumière en haut à gauche, nuit en bas à droite */
-.shade-light {
-	stop-color: rgba(var(--rgb-text), 0.1);
-}
-
-.shade-clear {
-	stop-color: rgba(var(--rgb-bg-deep), 0);
-}
-
-.shade-dark {
-	stop-color: rgba(var(--rgb-bg-deep), 0.8);
-}
-
-/* Anneau : bandes de poussière et de glace */
-.dust {
-	fill: none;
-	stroke: var(--color-secondary);
-}
-
-.ice {
-	fill: none;
-	stroke: var(--color-text);
-}
-
-.ring-back {
-	opacity: 0.7;
-}
-
-.ring-front {
-	opacity: 0.85;
-}
-
-/* Légende sous la planète, deux lignes HUD : libellés atténués, chiffres en clair. */
-.hud {
-	display: flex;
-	flex-direction: column;
-	gap: 0.4rem;
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-text-dim);
-}
-
-.hud b {
-	font-weight: 400;
-	color: var(--color-text);
+@media (max-width: 768px) {
+	.image {
+		top: 45%;
+		left: 50%;
+		width: 52vw;
+	}
 }

@@ -7,11 +7,8 @@
 	bottom: 3rem;
 	z-index: 43; /* au-dessus de la vue rapprochée */
 	transform: translateX(-50%);
-	font-family: var(--font-display);
-	font-size: 0.8rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-text-muted);
+	font-size: 1rem;
+	color: rgba(var(--rgb-text), 0.68);
 	white-space: nowrap;
 	pointer-events: none;
 }
@@ -27,14 +24,12 @@
 	padding: 0 0.6em;
 	vertical-align: middle;
 	border: 1px solid rgba(var(--rgb-secondary), 0.7);
-	border-radius: 4px;
+	border-radius: 6px;
 	/* Police système : les flèches de Syne Mono sont minuscules. */
 	font-family: system-ui, sans-serif;
 	font-size: 1.15rem;
-	letter-spacing: 0;
 	text-align: center;
-	color: var(--color-text);
-	text-transform: uppercase; /* un bouton n'hérite pas de la casse de la barre */
+	color: var(--color-text); /* un bouton n'hérite pas de la casse de la barre */
 	background: none;
 	cursor: pointer;
 	pointer-events: auto; /* la barre laisse passer les clics, pas ses touches */
@@ -55,7 +50,6 @@
 /* Touche avec un mot (« esc ») : plus petite que les symboles. */
 .keys .key-word {
 	font-size: 0.75rem;
-	letter-spacing: 0.08em;
 }
 
 .keys .key:first-child {

@@ -6,7 +6,8 @@
 // voitures. Le drone retrace une enseigne au laser, elle s'allume en grésillant ; pour que le
 // chantier continue, une enseigne de la face cachée s'éteint.
 
-import { C, TAU, WHITE, baseFill, fromLatLon, mix, pickFront, reduce, rgba, shade, sphere, spinOf, surfLine, token, view, type LatLon, type NeonSign, type PlanetSystem, type RGB, type Vec3 } from './kit';
+import { C, TAU, WHITE, fromLatLon, mix, pickFront, reduce, rgba, sphere, spinOf, surfLine, token, view, type LatLon, type NeonSign, type PlanetSystem, type RGB, type Vec3 } from './kit';
+import { ground, night } from './atmosphere';
 import { SIGNS, TEXT_SIGNS } from './neon-signs';
 import { clamp, hash } from '../../../domain/math'; // hash : bruit stable (bégaiement des néons)
 
@@ -84,17 +85,18 @@ export const neon: PlanetSystem = {
 		};
 	},
 	draw(s, t) {
-		const c = s.ctx, city = s.neon!, spin = spinOf(s, t), k = s.R / 150, dark = mix(s.color, C.deep, 0.62);
-		// Sol de nuit
-		baseFill(s, c, dark);
+		const c = s.ctx, city = s.neon!, spin = spinOf(s, t), k = s.R / 150, tint = s.color[1] > s.color[2] ? 0.13 : 0.34, soil = mix(C.bg, s.color, tint); // un jaune ou un vert mêlé au bleu nuit vire vite au gris : il en faut moins
+		// Le sol et ses quartiers plus sombres, puis la nuit : les lumières de la ville passent par-dessus
+		ground(s, soil);
+		c.fillStyle = rgba(mix(C.bg, s.color, tint * 0.5));
 		city.maria.forEach((m) => {
 			const [x, y, z] = fromLatLon(m.lat, m.lon, spin);
 			if (z < 0.06) return;
 			const rr = m.size * s.R;
 			c.beginPath(); c.ellipse(s.cx + x * s.R, s.cy + y * s.R, rr * z, rr, Math.atan2(y, x), 0, TAU);
-			c.fillStyle = rgba(mix(dark, C.deep, 0.6), 0.4); c.fill();
+			c.fill();
 		});
-		shade(c, s.cx, s.cy, s.R);
+		night(s);
 		// Courant de chaque enseigne (ses rues s'éteignent avec elle)
 		const power = city.signs.map((g) => (g.on ? clamp((t - g.ignite) / 1.6, 0, 1) : 0));
 		// Petites rues

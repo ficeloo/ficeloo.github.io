@@ -66,7 +66,7 @@ const alternates = langs.filter((l) => languages[l].live).map((l) => ({ lang: l,
 		{alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(switchPath(Astro.url.pathname, defaultLang), Astro.site)} />}
 	</head>
 	<body>
-		<Background />
+		<Background sky={pinHeader} />
 		<div class={styles.page}>
 			<Header crumb={crumb} back={back} pinned={pinHeader} />
 			<slot />

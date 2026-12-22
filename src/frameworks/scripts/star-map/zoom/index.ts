@@ -110,11 +110,11 @@ export function createZoom(root: HTMLElement, host: ZoomHost, text: { targeting:
 		anim.chain([
 			[LOCK, (t) => {
 				const e = easeOutCubic(t);
-				showReticle(P.x, P.y, lerp(130, 34, e), Math.min(1, t * 3), t > 0.6 ? `${text.lock} · ${name}` : text.targeting);
+				showReticle(P.x, P.y, lerp(130, 34, e), Math.min(1, t * 3), t > 0.6 ? `${text.lock}, ${name}` : text.targeting);
 			}],
 			[DIVE, (t) => {
 				const { cx, cy, Z } = cam.cameraAt(i, P, Q, easeInOutCubic(t));
-				showReticle(cx, cy, Math.max(34, NODE_R * Z * 2.9), 1 - smoothstep(0.7, 1, t), `${text.lock} · ${name}`);
+				showReticle(cx, cy, Math.max(34, NODE_R * Z * 2.9), 1 - smoothstep(0.7, 1, t), `${text.lock}, ${name}`);
 			}],
 		], () => {
 			root.setAttribute('data-ready', '');

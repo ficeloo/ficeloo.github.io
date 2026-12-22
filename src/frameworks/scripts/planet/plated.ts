@@ -1,8 +1,9 @@
-// Système Web : plaques métalliques (nuances différentes, quelques rouillées) + anneaux de tirets,
-// un anneau par couche du projet (front, back, BDD…), 3 au plus.
+// Système Web : plaques métalliques en teintes à plat (quelques-unes rouillées) + anneaux où circulent des
+// paquets de données, un anneau par couche du projet (front, back, BDD…), 3 au plus.
 // In progress : la moitié des plaques manque ; le drone soudeur les remet une à une.
 
-import { C, TAU, baseFill, fromLatLon, mix, pickFront, poly, reduce, rgba, shade, spinOf, surfLine, toScreen, type LatLon, type Panel, type PlanetSystem, type Scene, type Vec3 } from './kit';
+import { C, TAU, WHITE, fromLatLon, mix, pickFront, poly, reduce, rgba, scale, spinOf, surfLine, toScreen, type LatLon, type Panel, type PlanetSystem, type Scene, type Vec3 } from './kit';
+import { ground, night } from './atmosphere';
 
 const panelCenter = (p: Panel): LatLon => [(p.a + p.b) / 2, (p.l0 + p.l1) / 2];
 function panelOutline(p: Panel, spin: number): Vec3[] {
@@ -14,7 +15,7 @@ function panelOutline(p: Panel, spin: number): Vec3[] {
 	return pts.map(([a, b]) => fromLatLon(a, b, spin));
 }
 
-/** Anneaux de tirets, en deux moitiés (derrière / devant la planète). */
+/** Anneaux et leurs paquets, en deux moitiés (derrière / devant la planète). */
 export function drawRings(s: Scene, time: number, front: boolean) {
 	const c = s.ctx, t0 = reduce ? 0 : time;
 	s.rings!.forEach((g) => {
@@ -29,9 +30,11 @@ export function drawRings(s: Scene, time: number, front: boolean) {
 			if (ok && prev) c.lineTo(x, y); else c.moveTo(x, y);
 			prev = ok;
 		}
-		c.setLineDash([16, 9]); c.lineDashOffset = -g.dir * t0 * g.speed;
-		c.strokeStyle = rgba(s.ringColor, front ? 0.85 : 0.25); c.lineWidth = 2.2; c.stroke();
-		c.setLineDash([]);
+		const w = Math.max(1, s.R * 0.016);
+		c.strokeStyle = rgba(s.ringColor, front ? 0.42 : 0.16); c.lineWidth = w; c.stroke();
+		c.setLineDash([s.R * 0.16, s.R * 0.62]); c.lineDashOffset = -g.dir * t0 * g.speed * 1.6; c.lineCap = 'round';
+		c.strokeStyle = rgba(s.ringColor, front ? 1 : 0.3); c.lineWidth = w * 1.9; c.stroke();
+		c.setLineDash([]); c.lineCap = 'butt';
 	});
 }
 
@@ -77,17 +80,18 @@ export const plated: PlanetSystem = {
 			holes.forEach((q) => q.forEach(([x, y], k) => (k ? c.lineTo(s.cx + x * s.R, s.cy + y * s.R) : c.moveTo(s.cx + x * s.R, s.cy + y * s.R))));
 			c.clip('evenodd');
 		}
-		baseFill(s, c);
+		ground(s);
+		const tones = [scale(s.color, 0.66), scale(s.color, 0.84), s.color, mix(s.color, WHITE, 0.2)], rust = mix(s.color, C.accent, 0.55);
 		s.panels!.forEach((p) => {
 			if (!visible(p)) return;
 			poly(s, panelOutline(p, spin));
-			c.fillStyle = p.rust ? rgba(C.accent, 0.12) : p.v > 0 ? rgba(C.text, p.v * 0.09) : rgba(C.deep, -p.v * 0.22);
+			c.fillStyle = rgba(p.rust ? rust : tones[Math.min(3, Math.floor((p.v + 1) * 2))]);
 			c.fill();
 		});
-		const seam = mix(s.color, C.deep, 0.6);
-		c.strokeStyle = rgba(mix(s.color, C.deep, 0.7), 0.85); c.lineWidth = Math.max(2, s.R * 0.05);
+		const seam = scale(s.color, 0.4);
+		c.strokeStyle = rgba(seam); c.lineWidth = Math.max(2, s.R * 0.05);
 		surfLine(s, Array.from({ length: 73 }, (_, i) => [s.trench!, (i * Math.PI) / 36] as LatLon), spin);
-		c.strokeStyle = rgba(seam, 0.6); c.lineWidth = 0.8;
+		c.strokeStyle = rgba(seam); c.lineWidth = Math.max(0.8, s.R * 0.009);
 		s.rows!.forEach((row) => {
 			surfLine(s, Array.from({ length: 73 }, (_, i) => [row.a, (i * Math.PI) / 36] as LatLon), spin);
 			for (let k = 0; k < row.n; k++) {
@@ -95,7 +99,7 @@ export const plated: PlanetSystem = {
 				surfLine(s, [0, 1, 2, 3].map((t) => [row.a + ((row.b - row.a) * t) / 3, lon] as LatLon), spin);
 			}
 		});
-		shade(c, s.cx, s.cy, s.R);
+		night(s);
 		if (!holes.length) return;
 		c.restore();
 		// Bord de chaque trou + échafaudage en croix

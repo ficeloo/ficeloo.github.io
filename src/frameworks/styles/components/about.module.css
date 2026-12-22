@@ -3,16 +3,17 @@
 	z-index: 1;
 	overflow: hidden; /* les orbites lointaines s'arrêtent aux bords de la section */
 	display: grid;
-	/* Le texte commence juste sous le titre, à hauteur de la planète. */
 	grid-template-columns: 1fr 1fr;
 	grid-template-areas:
-		"label ."
-		"title ."
+		"planet title"
 		"planet body";
-	gap: 1rem 3rem;
+	grid-template-rows: auto 1fr;
+	gap: 1rem clamp(3rem, 7vw, 8rem);
 	align-items: start;
-	padding: 6rem 6%;
-	border-top: 1px solid rgba(var(--rgb-secondary), 0.4);
+	align-content: center;
+	box-sizing: border-box;
+	min-height: min(92svh, 46rem);
+	padding: 6rem var(--side);
 }
 
 /* Satellites (voir src/frameworks/scripts/home-planet.ts) : un canvas derrière tout le contenu, un
@@ -34,33 +35,26 @@
 	z-index: 2;
 }
 
-.label,
 .title,
-.planet,
 .body {
 	position: relative;
 	z-index: 1;
 }
 
-.label {
-	grid-area: label;
-	font-family: var(--font-display);
-	font-size: 0.95rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-text-dim);
-}
 
 .title {
 	grid-area: title;
 	margin: 0;
 	font-family: var(--font-display);
 	font-weight: 400;
-	font-size: clamp(2rem, 3vw, 4rem);
+	font-size: clamp(2rem, 3.4vw, 3.2rem);
 }
 
+/* Colonne de la planète : elle se cale sur la section entière (home-planet.module.css) */
 .planet {
 	grid-area: planet;
+	align-self: stretch;
+	z-index: 1;
 }
 
 .body {
@@ -78,21 +72,26 @@
 	margin: 0;
 }
 
-/* Infos clés en blanc et en gras : l'orange est réservé aux liens et aux titres */
+/* Infos clés en blanc plein, sans gras : l'orange est réservé aux actions */
 .body :global(.accent) {
 	color: var(--color-text);
-	font-weight: 700;
+	font-weight: 400;
 }
 
 @media (max-width: 768px) {
 	.about {
 		grid-template-columns: 1fr;
 		grid-template-rows: auto;
+		min-height: 0;
 		grid-template-areas:
-			"label"
 			"title"
 			"planet"
 			"body";
+	}
+
+	.planet {
+		position: relative;
+		height: 58vw;
 	}
 
 	.body {

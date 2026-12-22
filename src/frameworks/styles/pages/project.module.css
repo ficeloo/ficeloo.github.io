@@ -8,26 +8,15 @@
 	overflow-x: clip; /* les orbites de la planète peuvent dépasser sur téléphone */
 	/* Lueur de la couleur du système (--sys-rgb, posée sur la page) derrière la planète.
 	   closest-side : elle s'éteint avant les bords de la colonne, donc jamais de bord net. */
-	background: radial-gradient(closest-side at 76% 18rem, rgba(var(--sys-rgb), 0.12), transparent);
+	background: radial-gradient(closest-side at 76% 18rem, rgba(var(--sys-rgb), 0.08), transparent);
 }
 
-/* Nom du système dans la ligne du haut. */
+/* Nom du système, au-dessus du titre. */
 .system {
-	color: var(--sys);
-}
-
-.topline {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 0.5rem 1.5rem;
-	padding-bottom: 0.9rem;
-	border-bottom: 1px solid rgba(var(--rgb-secondary), 0.35);
+	margin: 0;
 	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-label);
+	font-size: 1.3rem;
+	color: var(--sys);
 }
 
 .head {
@@ -45,26 +34,22 @@
 	container-type: inline-size; /* le titre se dimensionne sur la largeur de sa colonne */
 }
 
-.tag {
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--color-label);
-	white-space: pre; /* garde les espaces autour des « · » du tag */
-}
-
 .title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.4rem 1rem;
-	margin: 0.4rem 0 0.6rem;
+	margin: 0.3rem 0 0.9rem;
 	font-weight: 400;
-	font-size: min(4.6rem, 9cqi); /* un titre long (Ft_Transcendence) tient sur une ligne */
+	font-size: min(4.8rem, 9.4cqi); /* un titre long (Ft_Transcendence) tient sur une ligne */
 	line-height: 1;
-	letter-spacing: 0.06em;
 	text-wrap: balance;
+}
+
+.title small {
+	font-family: var(--font-body);
+	font-size: max(0.32em, 1rem);
+	color: rgba(var(--rgb-text), 0.68);
 }
 
 .pitch {
@@ -88,7 +73,8 @@
 /* Texte de l'Overview (HTML de longDescription), en une colonne de lecture */
 .overview {
 	max-width: 70ch;
-	color: var(--color-text-dim);
+	color: rgba(var(--rgb-text), 0.85);
+	font-size: 1.1rem;
 	line-height: 1.6;
 }
 
@@ -97,19 +83,18 @@
 }
 
 .overview :global(p:first-child) {
-	font-size: 1.15rem;
 	color: var(--color-text);
 }
 
 .overview :global(strong) {
 	color: var(--color-text);
-	font-weight: 700;
+	font-weight: 400;
 }
 
 /* Infos clés dans la teinte du système, comme sur une page événement : l'orange reste aux liens */
 .overview :global(.accent) {
 	color: var(--sys, var(--color-text));
-	font-weight: 700;
+	font-weight: 400;
 }
 
 /* Lien dans le texte (ex. profil d'un coéquipier) : orange = action */

@@ -1,0 +1,22 @@
+---
+import type { Project } from '../../domain/project';
+import { planetDna } from '../../adapters/planet-dna';
+import styles from '../styles/components/mini-planet.module.css';
+
+// La planète d'un projet en petit (src/frameworks/scripts/planet/mini.ts). Sa taille vient du parent
+// (--size = diamètre de l'astre, sans ses anneaux) ; sans JS, un simple astre de la même couleur.
+interface Props {
+	project: Project;
+	class?: string;
+}
+const { project, class: className } = Astro.props;
+---
+
+<span class:list={[styles.mini, className]} style={`--c: var(--planet-${project.slug}, var(--color-secondary))`} aria-hidden="true">
+	<canvas class={styles.canvas} data-mini-planet {...planetDna(project)}></canvas>
+</span>
+
+<script>
+	import { mountMinis } from '../scripts/planet/mini';
+	mountMinis();
+</script>

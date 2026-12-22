@@ -1,5 +1,4 @@
 ---
-import { pad } from '../../domain/format';
 import { isAnimated, webSrc } from '../../adapters/images';
 import { isClip, stillOf, type Project } from '../../domain/project';
 import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
@@ -50,19 +49,17 @@ const cards = await Promise.all(projects.map(async (p) => ({
 		{cards.map(({ p, shots }, i) => (
 			<article class={cardStyles.card} data-zoom-card={i} aria-labelledby={`zoom-title-${i}`} hidden>
 				<div class={cardStyles.media}>
-					<span class={cardStyles.corner}></span><span class={cardStyles.corner}></span>
-					<span class={cardStyles.corner}></span><span class={cardStyles.corner}></span>
 					<div class={cardStyles.screen}>
 						{shots.map((s) => s.video
 							? <video data-src={s.video} data-poster={s.src} data-animated aria-label={s.alt} muted loop playsinline preload="none"></video>
 							: <img data-src={s.src} data-animated={s.animated ? '' : undefined} alt={s.alt} draggable="false" />)}
 					</div>
 				</div>
-				<div class={cardStyles.meta}>{pad(i + 1)} / {pad(projects.length)} · {t('map.system', { name: systemName(lang, p.category) })}</div>
-				<h3 class={cardStyles.title} id={`zoom-title-${i}`}><span class={cardStyles['title-text']}>{p.title}</span>{p.inProgress && <InProgressBadge />}</h3>
+				<div class={cardStyles.meta}>{t('map.system', { name: systemName(lang, p.category) })}</div>
+				<h2 class={cardStyles.title} id={`zoom-title-${i}`}><span class={cardStyles['title-text']}>{p.title}</span>{p.inProgress && <InProgressBadge />}</h2>
 				<p class={cardStyles.desc}>{p.description}</p>
-				<div class={cardStyles.tagyear}><span>{p.tag}</span><span class={cardStyles.sep}>-</span><span>{p.year}</span></div>
-				<a class={cardStyles.link} href={localizePath(`/projects/${p.slug}`, lang)} data-zoom-link>{t('map.viewProject')} →</a>
+				<div class={cardStyles.tagyear}><span>{p.tag}</span><span>{p.year}</span></div>
+				<a class={cardStyles.link} href={localizePath(`/projects/${p.slug}`, lang)} data-zoom-link>{t('map.viewProject')}</a>
 			</article>
 		))}
 		<div class={cardStyles.controls}>

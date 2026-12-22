@@ -36,8 +36,9 @@
 }
 
 .legal a {
-	text-decoration: none;
-	color: var(--color-label);
+	color: var(--color-text);
+	text-underline-offset: 0.3em;
+	text-decoration-color: var(--color-accent);
 	transition: color 0.2s ease;
 }
 

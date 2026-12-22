@@ -1,6 +1,5 @@
-// Planète f. de la section About : une géante gazeuse à anneau, et un satellite par projet.
-// Ce fichier est la source unique du « plan » partagé par l'anneau (SVG, généré au build
-// par HomePlanet.astro) et les orbites (canvas, animées ici) : les deux restent alignés.
+// Section À propos : une géante gazeuse dessinée à plat (tools/planet.mjs) et une lune par projet autour d'elle.
+// L'anneau de l'image et les orbites des lunes partagent le même plan (TILT, FLAT).
 
 import { frameGap } from './frame-pace';
 
@@ -9,53 +8,8 @@ export const TILT = -13;
 /** Aplatissement du plan vu en perspective : un cercle de rayon r devient une ellipse r × r·FLAT. */
 export const FLAT = 0.27;
 
-/** Repère du SVG : la planète est centrée en (0, 0). */
-export const VIEWBOX = { x: -170, y: -100, width: 340, height: 200 };
-export const PLANET_R = 58;
-
-/** Bandes de l'anneau, de l'intérieur vers l'extérieur. tone : couleur (poussière ou glace). */
-export const RING_BANDS: { r: number; tone: 'dust' | 'ice'; opacity: number; width: number }[] = [
-	{ r: 76, tone: 'dust', opacity: 0.35, width: 2 },
-	{ r: 84, tone: 'ice', opacity: 0.16, width: 5 },
-	{ r: 94, tone: 'dust', opacity: 0.55, width: 9 },
-	{ r: 104, tone: 'ice', opacity: 0.12, width: 2 },
-	{ r: 114, tone: 'dust', opacity: 0.4, width: 12 },
-	{ r: 128, tone: 'ice', opacity: 0.2, width: 4 },
-	{ r: 138, tone: 'dust', opacity: 0.3, width: 7 },
-	{ r: 150, tone: 'ice', opacity: 0.1, width: 1.5 },
-];
-export const RING_OUTER = RING_BANDS[RING_BANDS.length - 1].r;
-
-// On regarde le plan de l'anneau d'un peu au-dessus : sin(élévation) = FLAT.
-const SIN_VIEW = FLAT;
-const COS_VIEW = Math.sqrt(1 - FLAT * FLAT);
-
-/**
- * Point de la surface de la planète (latitude, longitude en radians ; longitude π/2 = face
- * au spectateur), projeté dans le repère du plan (avant inclinaison).
- * Renvoie [x, y vers le bas, profondeur] ; profondeur > 0 = face visible.
- */
-export function projectSphere(lat: number, lon: number): [number, number, number] {
-	const x = PLANET_R * Math.cos(lat) * Math.cos(lon);
-	const toViewer = PLANET_R * Math.cos(lat) * Math.sin(lon);
-	const up = PLANET_R * Math.sin(lat);
-	return [x, -up * COS_VIEW + toViewer * SIN_VIEW, toViewer * COS_VIEW + up * SIN_VIEW];
-}
-
-/** Tracé SVG de la partie visible d'un parallèle (latitude en degrés). */
-export function latitudePath(latDeg: number): string {
-	const lat = (latDeg * Math.PI) / 180;
-	let d = '';
-	let pen = false;
-	for (let i = 0; i <= 120; i++) {
-		const [x, y, depth] = projectSphere(lat, (i * Math.PI) / 60);
-		if (depth > 0) {
-			d += `${pen ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)} `;
-			pen = true;
-		} else pen = false;
-	}
-	return d.trim();
-}
+/** Image de la planète (tools/planet.mjs) : demi-largeur, et distance de la première lune, en rayons de planète. */
+export type PlanetImage = { hw: number; first: number };
 
 // ---- Satellites : un par projet ---------------------------------------------------------------
 
@@ -79,8 +33,6 @@ export function moonSlots(categories: string[]): number[] {
 
 /** Vitesse angulaire (rad/s) de l'orbite la plus proche ; les autres suivent Kepler. */
 const INNER_SPEED = 0.42;
-/** Première orbite : juste après l'anneau (en rayons d'anneau). */
-const INNER_ORBIT = 1.18;
 /** Dépassement en hauteur de la dernière orbite hors de la section (1 = tient tout juste). */
 const OUTER_REACH = 1.3;
 /** Demi-hauteur à l'écran d'une orbite de rayon 1, une fois aplatie puis inclinée. */
@@ -97,13 +49,14 @@ type Moon = {
 };
 
 /**
- * Anime les satellites de la section About sur deux canvas : un derrière tout (orbites,
- * satellites, traînées), un posé sur la planète pour ce qui passe devant elle.
+ * Anime les lunes sur deux canvas : un derrière la planète, un posé sur son disque pour celles
+ * qui passent devant.
  */
-export function initOrbits(section: HTMLElement) {
+export function initOrbits(section: HTMLElement, { hw, first }: PlanetImage) {
 	const back = section.querySelector<HTMLCanvasElement>('[data-orbits-back]');
 	const front = section.querySelector<HTMLCanvasElement>('[data-orbits-front]');
-	const planet = section.querySelector<SVGSVGElement>('[data-planet]');
+	const planet = section.querySelector<HTMLElement>('[data-planet]');
+	const words = section.querySelector<HTMLElement>('[data-orbits-text]');
 	const bctx = back?.getContext('2d');
 	const fctx = front?.getContext('2d');
 	if (!back || !front || !planet || !bctx || !fctx) return;
@@ -120,12 +73,13 @@ export function initOrbits(section: HTMLElement) {
 	const slots: number[] = JSON.parse(section.dataset.moons ?? '[]');
 	// Départs répartis à l'angle d'or, pour que les satellites ne partent pas groupés.
 	const moons: Moon[] = slots.map((slot, i) => ({
-		slot, theta: (i * 2.399) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
+		slot, theta: (i * 2.399 + 0.5) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
 	}));
 	const lastSlot = slots[slots.length - 1] ?? 0;
 
 	let W = 0, H = 0, dpr = 1;
 	let cx = 0, cy = 0, R = 0; // centre et rayon de la planète dans la section (px)
+	let text = { l: 0, t: 0, r: 0, b: 0 }; // le texte de la section : lunes et traînées pâlissent derrière lui
 	let fx = 0, fy = 0; // coin du canvas de devant dans la section
 
 	function layout() {
@@ -134,10 +88,11 @@ export function initOrbits(section: HTMLElement) {
 		const p = planet!.getBoundingClientRect();
 		W = s.width;
 		H = s.height;
-		const scale = p.width / VIEWBOX.width;
-		cx = p.left - s.left - VIEWBOX.x * scale;
-		cy = p.top - s.top - VIEWBOX.y * scale;
-		R = PLANET_R * scale;
+		const w = words?.getBoundingClientRect();
+		if (w) text = { l: w.left - s.left, t: w.top - s.top, r: w.right - s.left, b: w.bottom - s.top };
+		cx = p.left - s.left + p.width / 2;
+		cy = p.top - s.top + p.height / 2;
+		R = p.width / 2 / hw;
 
 		back!.width = Math.round(W * dpr);
 		back!.height = Math.round(H * dpr);
@@ -149,20 +104,19 @@ export function initOrbits(section: HTMLElement) {
 		front!.style.width = front!.style.height = `${2 * R}px`;
 		front!.width = front!.height = Math.round(2 * R * dpr);
 
-		// Distances relatives : 1re orbite après l'anneau, dernière vers le bord droit de la
-		// section, progression géométrique entre les deux (comme les planètes d'un vrai système).
-		// La dernière dépasse un peu de la section en hauteur (OUTER_REACH) : son satellite sort
-		// et revient. Pas plus, sinon on ne voit qu'un morceau d'ellipse qui ne suit plus le plan.
-		const rMin = RING_OUTER * scale * INNER_ORBIT;
+		// Distances relatives : 1re orbite un peu après l'anneau, dernière vers le bord droit de la section (au-delà sur téléphone),
+		// progression géométrique entre les deux (comme les planètes d'un vrai système). La dernière
+		// dépasse un peu en hauteur (OUTER_REACH) : sa lune sort et revient.
+		const rMin = R * first;
 		const fitHeight = (Math.min(cy, H - cy) * OUTER_REACH) / HALF_HEIGHT;
-		const rMax = Math.max(rMin * 1.5, Math.min((W - cx) * 1.02, fitHeight));
+		const rMax = Math.max(rMin * 1.5, Math.min(Math.max(W - cx, W * 0.75) * 1.02, fitHeight));
 		moons.forEach((m, i) => {
-			const rank = moons.length > 1 ? i / (moons.length - 1) : 0;
 			m.r = rMin * (rMax / rMin) ** (lastSlot ? m.slot / lastSlot : 0);
 			m.omega = INNER_SPEED * (m.r / rMin) ** -1.5; // 3e loi de Kepler : T² ∝ r³
+			const rank = moons.length > 1 ? i / (moons.length - 1) : 0;
 			m.trail = Math.max(36, m.omega * m.r * 1.2) / m.r; // traînée ∝ vitesse linéaire
-			m.size = 3.8 - 1.8 * rank; // plus loin = plus petit et plus pâle (lisibilité du texte)
-			m.alpha = 1 - 0.62 * rank;
+			m.size = 3.6 - 1.6 * rank; // plus loin = plus petite et plus pâle
+			m.alpha = 1 - 0.45 * rank;
 		});
 	}
 
@@ -173,6 +127,12 @@ export function initOrbits(section: HTMLElement) {
 		return [cx + x * cos - y * sin, cy + x * sin + y * cos];
 	}
 
+	/** 1 loin du texte, 0.25 derrière lui (fondu sur 40 px). */
+	function clear(x: number, y: number) {
+		const d = Math.hypot(Math.max(text.l - x, 0, x - text.r), Math.max(text.t - y, 0, y - text.b));
+		return 0.25 + 0.75 * Math.min(1, d / 40);
+	}
+
 	// frontOnly : seulement la moitié avant des orbites (sin > 0, côté spectateur).
 	function drawMoons(ctx: CanvasRenderingContext2D, frontOnly: boolean) {
 		const SEGMENTS = 18;
@@ -180,12 +140,12 @@ export function initOrbits(section: HTMLElement) {
 			ctx.beginPath();
 			ctx.ellipse(cx, cy, m.r, m.r * FLAT, rot, 0, frontOnly ? Math.PI : Math.PI * 2);
 			ctx.setLineDash([3, 6]);
-			ctx.strokeStyle = `rgba(${secondary}, ${0.42 * m.alpha})`;
+			ctx.strokeStyle = `rgba(${secondary}, ${0.4 * m.alpha})`;
 			ctx.lineWidth = 1;
 			ctx.stroke();
 			ctx.setLineDash([]);
 
-			// Traînée : petits segments de plus en plus opaques vers le satellite.
+			// Traînée : petits segments de plus en plus opaques vers la lune.
 			ctx.lineCap = 'round';
 			ctx.lineWidth = m.size * 0.75;
 			for (let i = 0; i < SEGMENTS; i++) {
@@ -197,17 +157,13 @@ export function initOrbits(section: HTMLElement) {
 				ctx.beginPath();
 				ctx.moveTo(x0, y0);
 				ctx.lineTo(x1, y1);
-				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.7 * ((i + 1) / SEGMENTS) ** 1.6})`;
+				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.7 * clear(x1, y1) * ((i + 1) / SEGMENTS) ** 1.6})`;
 				ctx.stroke();
 			}
 
 			if (frontOnly && Math.sin(m.theta) <= 0) continue;
 			const [x, y] = point(m.r, m.theta);
-			ctx.fillStyle = `rgba(${accent}, ${m.alpha * 0.22})`; // halo
-			ctx.beginPath();
-			ctx.arc(x, y, m.size * 2.6, 0, Math.PI * 2);
-			ctx.fill();
-			ctx.fillStyle = `rgba(${accent}, ${m.alpha})`;
+			ctx.fillStyle = `rgba(${accent}, ${m.alpha * clear(x, y)})`;
 			ctx.beginPath();
 			ctx.arc(x, y, m.size, 0, Math.PI * 2);
 			ctx.fill();

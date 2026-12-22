@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HomeSky from '../components/HomeSky.astro'
 import Hero from '../components/Hero.astro'
 import MapBubble from '../components/MapBubble.astro'
 import Work from '../components/Work.astro'
@@ -13,11 +12,10 @@ const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <Layout title={t('meta.home.title')} description={t('meta.home.description')}>
-	<HomeSky />
 	<main>
 		<Hero />
 		<Work />
 		<About />
+		<MapBubble />
 	</main>
-	<MapBubble />
 </Layout>

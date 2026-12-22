@@ -1,17 +1,20 @@
 ---
 import SectionHead from './SectionHead.astro';
 import type { Project } from '../../../domain/project';
+import { hash } from '../../../domain/math';
 import styles from '../../styles/components/project/highlights.module.css';
 import { getLang, useTranslations } from '../../../adapters/i18n';
 
 interface Props {
 	highlights: NonNullable<Project['highlights']>;
+	seed: string; // slug de la page : dessine sa constellation
 	title?: string; // titre de la section (« Highlights » par défaut)
 }
 
-// Cartes sur une grille de 6 colonnes : 3 par rangée, et la dernière rangée s'élargit
-// pour ne jamais laisser une carte seule (5 → 3 + 2, 4 → 2 + 2, 7 → 3 + 2 + 2).
-const { highlights, title } = Astro.props;
+// Une constellation sur une planche d'atlas : chaque point fort est une étoile qui porte son nom (label),
+// reliée à la suivante de sa rangée. Grille de 6 colonnes : 3 par rangée, et la dernière s'élargit pour ne
+// jamais laisser une étoile seule (5 → 3 + 2, 4 → 2 + 2, 7 → 3 + 2 + 2).
+const { highlights, seed, title } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
 const n = highlights.length;
 const span = (i: number) => {
@@ -21,17 +24,57 @@ const span = (i: number) => {
 	if (n % 3 === 1 && i >= n - 4) return 3;
 	return 2;
 };
+
+// Dernière de sa rangée : pas de trait après elle
+const ends = highlights.map((_, i) => highlights.slice(0, i + 1).reduce((s, _h, k) => s + span(k), 0) % 6 === 0);
+
+// Chaque page a sa constellation, tirée de son slug : place de l'étoile dans sa bande de ciel (en %) et taille (px).
+// Toujours la même d'un build à l'autre et d'une langue à l'autre.
+const key = [...seed].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7);
+const rnd = (a: number, b: number) => hash(key + a * 17, b);
+const stars: { x: number; y: number; size: number }[] = [];
+highlights.forEach((_, i) => {
+	const prev = stars[i - 1]?.y;
+	let y = 28 + rnd(i, 2) * 44;
+	// Deux voisines à la même hauteur feraient un trait plat
+	if (prev !== undefined && Math.abs(y - prev) < 14) y = prev < 50 ? prev + 18 : prev - 18;
+	stars.push({ x: 6 + rnd(i, 1) * 34, y, size: 7 + rnd(i, 3) * 7 });
+});
+// Le trait part vers le bas : le nom se met au-dessus, sinon il le couperait
+const above = (i: number) => stars[i + 1]?.y > stars[i].y;
+
+// Les autres étoiles, seulement dans les bandes de ciel : jamais derrière un texte
+const field = (i: number) => Array.from({ length: 7 * span(i) }, (_, k) => ({ x: rnd(k + 20, i + 5) * 100, y: rnd(k + 60, i + 5) * 100, r: 0.5 + rnd(k + 100, i + 5) ** 4 * 0.9, o: 0.25 + rnd(k + 140, i + 5) * 0.4 }));
 ---
 
 <section class={styles.section}>
 	<SectionHead title={title ?? t('project.highlights')} />
-	<ul class={styles.grid}>
-		{highlights.map((h, i) => (
-			<li class={styles.card} style={`--span: ${span(i)}`}>
-				<span class={styles.label}>{h.label}</span>
-				<h3 class={styles.title}>{h.title}</h3>
-				<p class={styles.text}>{h.text}</p>
-			</li>
-		))}
-	</ul>
+	<div class={styles.plate}>
+		<canvas class={styles.spacetime} data-spacetime aria-hidden="true"></canvas>
+		<ul class={styles.grid}>
+			{highlights.map((h, i) => (
+				<li class:list={[styles.point, ends[i] && styles.end]} style={`--span: ${span(i)}; --x: ${stars[i].x.toFixed(1)}%; --y: ${stars[i].y.toFixed(1)}%; --s: ${stars[i].size.toFixed(1)}px`}>
+					<div class={styles.sky}>
+						<svg class={styles.field} aria-hidden="true">
+							{field(i).map((s) => <circle cx={`${s.x.toFixed(1)}%`} cy={`${s.y.toFixed(1)}%`} r={s.r.toFixed(2)} opacity={s.o.toFixed(2)} />)}
+						</svg>
+						{i < n - 1 && (
+							<svg class={styles.link} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+								<line x1={stars[i].x.toFixed(1)} y1={stars[i].y.toFixed(1)} x2={(100 + stars[i + 1].x).toFixed(1)} y2={stars[i + 1].y.toFixed(1)} />
+							</svg>
+						)}
+						<span class={styles.star} data-mass aria-hidden="true"></span>
+						<span class:list={[styles.name, above(i) && styles.above]}>{h.label}</span>
+					</div>
+					<h3 class={styles.title}>{h.title}</h3>
+					<p class={styles.text}>{h.text}</p>
+				</li>
+			))}
+		</ul>
+	</div>
 </section>
+
+<script>
+	import { mountSpacetime } from '../../scripts/spacetime';
+	mountSpacetime();
+</script>

@@ -1,0 +1,84 @@
+---
+import styles from '../styles/components/sky.module.css';
+
+// Ciel en haut de chaque page : la Voie lactée peinte par tools/sky.mjs (une image), et par-dessus les
+// étoiles les plus brillantes. Il défile avec la page et s'éteint avant le contenu, qui se lit sur un
+// fond calme. Aucune étoile ne passe derrière un texte : elle se lirait comme un point.
+---
+
+<div class={styles.sky} data-sky aria-hidden="true">
+	<div class={styles.painting}></div>
+	<canvas class={styles.stars}></canvas>
+</div>
+
+<script>
+	import { afterLoad } from '../scripts/after-load';
+
+	const sky = document.querySelector<HTMLElement>('[data-sky]');
+	const canvas = sky?.querySelector('canvas');
+	if (sky && canvas) afterLoad(async () => {
+		await document.fonts.ready;
+		const css = getComputedStyle(document.documentElement);
+		const tints = ['--rgb-star', '--rgb-star-cold', '--rgb-star-warm'].map((n) => css.getPropertyValue(n).trim());
+		const TEXTS = 'header a, main :is(h1, h2, h3, p, dt, dd, li, a, button, small)';
+
+		/** Place de chaque ligne de texte dans le ciel, avec un peu d'air autour. */
+		const lines = (box: DOMRect) => [...document.querySelectorAll(TEXTS)].flatMap((e) => {
+			if (e.getBoundingClientRect().top > box.bottom) return [];
+			const range = document.createRange();
+			range.selectNodeContents(e);
+			return [...range.getClientRects()].map((r) => [r.left - box.left - 7, r.top - box.top - 4, r.right - box.left + 7, r.bottom - box.top + 4]);
+		});
+
+		let drawnW = 0;
+		const draw = () => {
+			const w = sky.clientWidth;
+			const h = sky.clientHeight;
+			if (w === drawnW) return; // téléphone : la barre d'adresse ne change que la hauteur
+			drawnW = w;
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			canvas.width = Math.round(w * dpr);
+			canvas.height = Math.round(h * dpr);
+			const ctx = canvas.getContext('2d')!;
+			ctx.scale(dpr, dpr);
+			const texts = lines(sky.getBoundingClientRect());
+			sky.querySelectorAll('i').forEach((e) => e.remove());
+
+			// Même tirage à chaque fois (graine fixe). Beaucoup d'étoiles faibles, très peu de brillantes.
+			let s = 11;
+			const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+			const n = Math.round((w * h) / 5200);
+			let twinkling = 0;
+			for (let i = 0; i < n; i++) {
+				const x = r() * w, y = h * r() ** 1.35, m = r() ** 5, q = r();
+				const fade = Math.min(1, Math.max(0, (h * 0.92 - y) / (h * 0.35)));
+				if (texts.some(([l, t, rr, b]) => x > l && x < rr && y > t && y < b)) continue;
+				const size = 0.45 + m * 1.35;
+				const alpha = (0.3 + 0.65 * r()) * fade;
+				const rgb = tints[q < 0.62 ? 0 : q < 0.86 ? 1 : 2];
+				// Les plus brillantes ont un petit halo, et quelques-unes scintillent (des éléments à part, en CSS)
+				if (m > 0.45) {
+					const halo = ctx.createRadialGradient(x, y, 0, x, y, size * 4.5);
+					halo.addColorStop(0, `rgba(${rgb}, ${0.2 * fade})`);
+					halo.addColorStop(0.4, `rgba(${rgb}, ${0.05 * fade})`);
+					halo.addColorStop(1, `rgba(${rgb}, 0)`);
+					ctx.fillStyle = halo;
+					ctx.fillRect(x - size * 5, y - size * 5, size * 10, size * 10);
+					if (twinkling < 9 && fade > 0.6) {
+						const star = document.createElement('i');
+						star.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--size:${(size * 2).toFixed(1)}px;--rgb:${rgb};animation-duration:${(3.5 + r() * 4).toFixed(1)}s;animation-delay:${(-r() * 6).toFixed(1)}s`;
+						sky.append(star);
+						twinkling++;
+						continue;
+					}
+				}
+				ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+				ctx.beginPath();
+				ctx.arc(x, y, size, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			sky.setAttribute('data-ready', '');
+		};
+		new ResizeObserver(draw).observe(sky);
+	});
+</script>

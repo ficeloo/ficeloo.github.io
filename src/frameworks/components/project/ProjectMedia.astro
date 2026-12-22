@@ -1,5 +1,4 @@
 ---
-import { pad } from '../../../domain/format';
 import { isAnimated, webSrc } from '../../../adapters/images';
 import { isClip, stillOf, type Project } from '../../../domain/project';
 import type { Photo } from '../../../domain/log';
@@ -11,7 +10,7 @@ interface Props {
 	photos?: Photo<string>[]; // photos des événements du projet : à partir de 2, elles remplacent ses images
 }
 
-// Média principal dans un cadre HUD + vignettes. Le défilement (façon Steam) est géré
+// Média principal et ses vignettes. Le défilement (façon Steam) est géré
 // par src/frameworks/scripts/project-gallery.ts ; flèches et compteur restent masqués sans JS.
 // Un média vidéo (Clip) se joue dans le <video> de l'écran (muet, en boucle) ; sa vignette est son poster.
 // Projet à événements (association) : PICKED photos tirées au hasard à chaque visite, par le petit
@@ -20,7 +19,6 @@ interface Props {
 const PICKED = 4;
 const { project, photos = [] } = Astro.props;
 const random = photos.length > 1;
-const animated = !random && (isClip(project.image) || isAnimated(project.image));
 const t = useTranslations(getLang(Astro.currentLocale));
 
 const shots = random ? photos.map((p) => p.image) : [project.image, ...(project.screenshots ?? [])];
@@ -36,23 +34,18 @@ const slides = await Promise.all(shots.map(async (m, i) => {
 }));
 const first = slides[0];
 const { width, height } = stillOf(shots[0]);
-const shown = random ? Math.min(PICKED, slides.length) : slides.length;
 ---
 
 <div class:list={[styles.media, random && styles.photos]} data-gallery data-pick={random ? PICKED : undefined}>
-	<div class={styles.frame}>
-		<span class={styles.corner}></span><span class={styles.corner}></span>
-		<span class={styles.corner}></span><span class={styles.corner}></span>
+	<div>
 		<div class={styles.screen}>
 			<img data-main src={random ? undefined : first.src} alt={first.alt} width={width} height={height} loading="eager" hidden={random || !!first.video} />
 			{random && <noscript><img src={first.src} alt={first.alt} width={width} height={height} /></noscript>}
 			<video data-main-video src={first.video} poster={random ? undefined : first.src} width={width} height={height} muted loop playsinline preload={first.video ? 'auto' : 'none'} aria-label={first.alt} hidden={!first.video}></video>
-			<span class={styles.rec}>{animated ? t(project.category === 'Game' ? 'media.rec' : 'media.recRender') : t('media.preview')}</span>
 			{slides.length > 1 && (
 				<>
 					<button type="button" class:list={[styles.nav, styles.prev]} data-prev hidden aria-label={t('media.prev')}>‹</button>
 					<button type="button" class:list={[styles.nav, styles.next]} data-next hidden aria-label={t('media.next')}>›</button>
-					<span class={styles.count} data-count hidden>01 / {pad(shown)}</span>
 				</>
 			)}
 		</div>

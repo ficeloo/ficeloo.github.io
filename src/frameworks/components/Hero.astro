@@ -3,43 +3,36 @@ import styles from '../styles/components/hero.module.css'
 import { getLang, useTranslations } from '../../adapters/i18n'
 
 const t = useTranslations(getLang(Astro.currentLocale));
+// Ce qu'un recruteur cherche en premier, sur une ligne
+const facts = [
+	['hero.lookingFor', 'hero.lookingForValue'],
+	['hero.based', 'hero.basedValue'],
+	['hero.school', 'hero.schoolValue'],
+	['hero.skilled', 'hero.skilledValue'],
+	['hero.learning', 'hero.learningValue'],
+] as const;
 ---
 
 <section class={styles.hero} data-hero>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
-	<div class={`${styles["status-pill"]} ${styles.reveal}`} style="--i:0">
-		<span class={styles.dot}></span>{t('hero.learning')}
-	</div>
-
-	<h1 class={styles.reveal} style="--i:1">{t('hero.greeting')} <span class={styles.name}>ficelo</span>, <br /> {t('hero.role')}</h1>
-
-	<p class={`${styles.lede} ${styles.reveal}`} style="--i:2">{t('hero.lede')}</p>
-
-	<div class={`${styles["hero-meta"]} ${styles.reveal}`} style="--i:3">
-		<span><span class={styles.label}>{t('hero.based')}</span><strong>{t('hero.basedValue')}</strong></span>
-		<span class={styles.sep}>/</span>
-		<span><span class={styles.label}>{t('hero.school')}</span><strong>{t('hero.schoolValue')}</strong></span>
-		<span class={styles.sep}>/</span>
-		<span><span class={styles.label}>{t('hero.skilled')}</span><strong>{t('hero.skilledValue')}</strong></span>
-		<span class={styles.sep}>/</span>
-		<span><span class={styles.label}>{t('hero.lookingFor')}</span><strong>{t('hero.lookingForValue')}</strong></span>
-	</div>
-
-	<div class={`${styles["hero-cta"]} ${styles.reveal}`} style="--i:4">
+	<h1>{t('hero.greeting')} ficelo, <br /> {t('hero.role')}</h1>
+	<p class={styles.lede}>{t('hero.lede')}</p>
+	<div class={styles.cta}>
 		<a href="#work" class={styles.primary}>{t('hero.ctaWork')}</a>
 		<a href="#contact" class={styles.secondary}>{t('hero.ctaHi')}</a>
 	</div>
+	<dl class={styles.facts}>
+		{facts.map(([k, v]) => <div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}
+	</dl>
 </section>
 
 <script>
 	import { frameGap } from '../scripts/frame-pace';
 	import { afterLoad } from '../scripts/after-load';
 
-	// Entrée en cascade au chargement et étoiles filantes (boucle en pause quand le Hero est hors de
-	// l'écran). Les étoiles fixes sont celles du ciel de l'accueil (HomeSky.astro).
+	// Étoiles filantes (boucle en pause quand le Hero est hors de l'écran). Les étoiles fixes sont dans Sky.astro.
 	const hero = document.querySelector('[data-hero]') as HTMLElement | null;
-	hero?.setAttribute('data-ready', '');
 
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const canvas = document.querySelector('[data-hero-stars]') as HTMLCanvasElement | null;
@@ -64,12 +57,13 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
 		function spawn() {
 			shooting.push({
-				x: Math.random() * W * 0.7,
-				y: Math.random() * H * 0.45,
-				vx: (6 + Math.random() * 4) * dpr,
-				vy: (3 + Math.random() * 2) * dpr,
+				// Du côté libre du ciel : jamais par-dessus le texte
+				x: W * (0.52 + Math.random() * 0.3),
+				y: H * Math.random() * 0.12,
+				vx: (6 + Math.random() * 3) * dpr,
+				vy: (2.2 + Math.random()) * dpr,
 				life: 0,
-				max: 60 + Math.random() * 30,
+				max: 34 + Math.random() * 16,
 				len: (120 + Math.random() * 80) * dpr,
 			});
 		}
@@ -102,7 +96,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 			if (dirty) ctx.clearRect(0, 0, W, H);
 			dirty = false;
 			sinceShoot += k;
-			if (sinceShoot > 70 && Math.random() < 0.035 * k) {
+			if (sinceShoot > 240 && Math.random() < 0.012 * k) {
 				spawn();
 				sinceShoot = 0;
 			}
@@ -121,7 +115,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
 				grad.addColorStop(0, `rgba(${accent}, ${Math.max(0, alpha)})`);
 				grad.addColorStop(1, `rgba(${accent}, 0)`);
 				ctx.strokeStyle = grad;
-				ctx.lineWidth = 2 * dpr;
+				ctx.lineWidth = 1.5 * dpr;
 				ctx.beginPath();
 				ctx.moveTo(sh.x, sh.y);
 				ctx.lineTo(tailX, tailY);

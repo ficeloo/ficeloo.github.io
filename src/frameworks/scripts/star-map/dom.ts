@@ -4,6 +4,7 @@
 // les déplacer (render.ts).
 import { hash } from '../../../domain/math';
 import { nebulaRgb, systemRgb } from '../../../adapters/system-colors';
+import { createMini } from '../planet/mini';
 import { ACCENT } from './colors';
 import type { Proj, Text } from './types';
 
@@ -53,12 +54,12 @@ export function buildMap(root: HTMLElement, mapLayer: HTMLElement, styles: Recor
 	const nodeEls = projects.map((pr, idx) => {
 		const dot = document.createElement('div');
 		dot.className = styles.node;
+		const planet = createMini(pr.planet, 0); // la planète du projet, dessinée une fois
+		planet.draw(0);
+		dot.append(planet.cv);
 		const label = document.createElement('div');
 		label.className = styles['node-label'];
-		const numSpan = document.createElement('span');
-		numSpan.className = styles.num;
-		numSpan.textContent = pr.num;
-		label.append(numSpan, document.createTextNode('  ' + pr.title));
+		label.textContent = pr.title;
 		const onClick = () => onNode(idx);
 		dot.addEventListener('click', onClick);
 		label.addEventListener('click', onClick);
@@ -111,10 +112,8 @@ export function buildMap(root: HTMLElement, mapLayer: HTMLElement, styles: Recor
 	arrLabel.textContent = text.entering;
 	const arrTitle = document.createElement('div');
 	arrTitle.className = styles['arrival-title'];
-	const arrNum = document.createElement('span');
-	arrNum.className = styles.num;
 	const arrName = document.createTextNode('');
-	arrTitle.append(arrNum, arrName);
+	arrTitle.append(arrName);
 	const arrCount = document.createElement('div');
 	arrCount.className = styles['arrival-count'];
 	arrivalEl.append(arrLabel, arrTitle, arrCount);
@@ -144,7 +143,7 @@ export function buildMap(root: HTMLElement, mapLayer: HTMLElement, styles: Recor
 		groupEls, nodeEls, dustEls,
 		labelEm, // largeur des étiquettes des nœuds pour 1 px de police (measureLabels)
 		measureLabels,
-		probeEl, pulseEl, arrivalEl, arrTitle, arrNum, arrName, arrCount,
+		probeEl, pulseEl, arrivalEl, arrTitle, arrName, arrCount,
 		counterEl, hudEl, hud, navRows, navBars, keysEl, keyEnds, goPrev, goNext,
 	};
 }

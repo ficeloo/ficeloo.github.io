@@ -5,7 +5,6 @@
 // Hors écran : pause (la vidéo aussi). Animations réduites : pas de défilement automatique, vidéo
 // arrêtée sur son poster.
 
-import { pad } from '../../domain/format';
 
 const HOLD_MS = 8000;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +13,6 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 	const main = gallery.querySelector<HTMLImageElement>('[data-main]');
 	const video = gallery.querySelector<HTMLVideoElement>('[data-main-video]');
 	const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-slide]')];
-	const count = gallery.querySelector('[data-count]');
 	if (!main || !video) return;
 
 	let visible = true;
@@ -30,7 +28,7 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 	}).observe(gallery);
 	if (thumbs.length < 2) return;
 
-	gallery.querySelectorAll<HTMLElement>('[data-prev], [data-next], [data-count]').forEach((el) => { el.hidden = false; });
+	gallery.querySelectorAll<HTMLElement>('[data-prev], [data-next]').forEach((el) => { el.hidden = false; });
 	const duration = (thumb: HTMLElement) => ('animated' in thumb.dataset ? '10s' : '6s');
 	let current = 0;
 	let holdTimer = 0;
@@ -62,7 +60,6 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 		thumb.style.setProperty('--slide', duration(thumb));
 		void thumb.offsetWidth; // relance l'animation de la barre
 		thumb.setAttribute('aria-current', 'true');
-		if (count) count.textContent = `${pad(current + 1)} / ${pad(thumbs.length)}`;
 	}
 
 	// Après une action de l'utilisateur, la barre reste figée un moment
@@ -85,3 +82,5 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
 
 	thumbs[0].style.setProperty('--slide', duration(thumbs[0]));
 });
+
+export {}; // module : ses variables restent à lui

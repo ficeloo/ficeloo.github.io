@@ -21,7 +21,6 @@ const cover = await webSrc(stillOf(coverImg), 960);
 {(embedUrl || links.itch) && (
 	<section class={styles.landing} id="play">
 		<div class={styles.text}>
-			<span class={styles.label}>{t('landing.label')}</span>
 			<h2 class={styles.title}>{t('landing.title')}</h2>
 			<p>{t(embedUrl ? 'landing.browser' : 'landing.itch', { title })}</p>
 			{embedUrl && <p class={styles.small}>{t('landing.best')}</p>}
@@ -30,10 +29,7 @@ const cover = await webSrc(stillOf(coverImg), 960);
 		{embedUrl && (
 			<div class={styles.launch}>
 				<img src={cover} alt="" loading="lazy" />
-				<div class={styles['launch-inner']}>
-					<button type="button" class={styles['launch-btn']} data-launch aria-label={t('landing.play', { title })}>▷</button>
-					<span>{t('landing.play', { title })}</span>
-				</div>
+				<button type="button" class={styles['launch-btn']} data-launch>{t('landing.play', { title })}</button>
 			</div>
 			<dialog class={styles.dialog} data-game-dialog aria-label={t('landing.dialog', { title })}>
 				<div class={styles['dialog-bar']}>

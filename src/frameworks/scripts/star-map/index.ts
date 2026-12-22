@@ -23,7 +23,6 @@ import { bindInput } from './input';
 import { bindScrollLoop } from './scroll-loop';
 import { rgbOf, tokenRgb } from './colors';
 import type { Proj, Raw, Text } from './types';
-import { pad } from '../../../domain/format';
 import { systemKey } from '../../../adapters/system-colors';
 
 export function initStarMap(styles: Record<string, string>) {
@@ -40,7 +39,6 @@ export function initStarMap(styles: Record<string, string>) {
 	const projects: Proj[] = raw.map((p, i) => ({
 		...p,
 		i,
-		num: pad(i + 1),
 	}));
 	const text = JSON.parse(document.getElementById('starmap-text')?.textContent || '{}') as Text;
 	if (!projects.length) return;
@@ -88,7 +86,7 @@ export function initStarMap(styles: Record<string, string>) {
 			render();
 			return renderer.nodePos[st.L.ord.indexOf(i)] ?? { x: st.vw / 2, y: st.vh / 2 };
 		},
-		label: (i) => `${projects[i].num} ${projects[i].title}`,
+		label: (i) => `${projects[i].title}`,
 		camera: (map, opacity, nebula, stars) => {
 			css(mapLayer, 'transform', map);
 			css(nebulas.layer, 'transform', map);
@@ -105,7 +103,7 @@ export function initStarMap(styles: Record<string, string>) {
 		neighbor: (i, d) => {
 			const q = st.L.ord.indexOf(i), n = q + d;
 			if (q < 0 || n < 0 || n >= st.L.N) return null;
-			return { dx: st.L.W[n].x - st.L.W[q].x, dy: st.L.W[n].y - st.L.W[q].y, label: `${projects[st.L.ord[n]].num} ${projects[st.L.ord[n]].title}` };
+			return { dx: st.L.W[n].x - st.L.W[q].x, dy: st.L.W[n].y - st.L.W[q].y, label: `${projects[st.L.ord[n]].title}` };
 		},
 		lock: (on) => {
 			st.zoomOn = on;

@@ -8,26 +8,22 @@ interface Props {
 	image: ImageMetadata;
 	alt: string;
 	ratio?: string; // format du cadre (« 16 / 9 » par défaut), la photo est recadrée dedans
-	badge?: string; // étiquette en haut à gauche, comme le « REC » des pages projet
 	eager?: boolean; // photo visible dès l'arrivée sur la page
 	sizes?: string; // largeur affichée (attribut sizes), pour choisir la bonne taille d'image
 	zoom?: string; // légende : l'image s'ouvre en grand au clic, dans la visionneuse de sa section (Lightbox.astro)
 	focus?: string; // partie de la photo gardée au recadrage (object-position, « 50% 50% » par défaut)
 }
 
-// Photo dans le cadre HUD à coins orange des pages projet.
-const { image, alt, ratio = '16 / 9', badge, eager, sizes = '(max-width: 960px) 100vw, 50rem', zoom, focus } = Astro.props;
+// Une photo dans son cadre.
+const { image, alt, ratio = '16 / 9', eager, sizes = '(max-width: 960px) 100vw, 50rem', zoom, focus } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
 const full = zoom && (await getImage({ src: image, width: Math.min(image.width, 1920), format: 'webp' })).src;
 const Screen = (full ? 'button' : 'div') as 'div'; // même balisage, typé comme un <div>
 const button = full ? { type: 'button', 'data-full': full, 'data-alt': alt, 'data-caption': zoom, 'aria-label': t('lightbox.enlarge', { alt }) } : {};
 ---
 
-<div class={styles.frame}>
-	<span class={styles.corner}></span><span class={styles.corner}></span>
-	<span class={styles.corner}></span><span class={styles.corner}></span>
+<div>
 	<Screen class:list={[styles.screen, full && styles.zoom]} style={`aspect-ratio: ${ratio}`} {...button}>
 		<Image src={image} alt={full ? '' : alt} widths={[640, 1280]} sizes={sizes} format="webp" loading={eager ? 'eager' : 'lazy'} style={focus && `object-position: ${focus}`} />
-		{badge && <span class={styles.badge}>{badge}</span>}
 	</Screen>
 </div>

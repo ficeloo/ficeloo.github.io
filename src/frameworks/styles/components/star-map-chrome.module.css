@@ -20,9 +20,7 @@
 .counter {
 	font-family: var(--font-display);
 	font-size: 0.95rem;
-	letter-spacing: 0.16em;
 	color: var(--color-text-dim);
-	text-transform: uppercase;
 	padding-top: 0.6rem;
 }
 
@@ -38,12 +36,11 @@
 .see-all {
 	background: transparent;
 	color: var(--color-text);
-	border: 1px solid;
-	padding: 0.5rem 0.9rem;
-	font-family: var(--font-display);
-	font-size: 0.95rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	border: 1px solid rgba(var(--rgb-secondary), 0.7);
+	border-radius: 6px;
+	padding: 0.5rem 1rem;
+	font-family: var(--font-body);
+	font-size: 1rem;
 	cursor: pointer;
 	transition: all 0.2s ease;
 }
@@ -64,15 +61,13 @@
 	flex-direction: column;
 	gap: 0.1rem; /* l'air entre les lignes est dans leur zone cliquable */
 	padding: 14px 16px calc(14px - 0.5rem);
-	background: rgba(var(--rgb-panel), 0.75);
+	background: rgba(var(--rgb-panel), 0.9);
 	border: 1px solid rgba(var(--rgb-secondary), 0.35);
+	border-radius: 6px;
 }
 
 .nav-heading {
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
+	font-size: 1rem;
 	text-align: right;
 	margin-bottom: 0.5rem;
 	color: var(--color-label);
@@ -89,20 +84,18 @@
 	padding: 0.5rem 0;
 	cursor: pointer;
 	font-family: var(--font-display);
-	font-size: 0.9rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-size: 1rem;
 }
 .nav-row:hover {
 	color: var(--color-accent);
 }
 
-/* Pastille de la couleur du système. */
+/* Le système, en petit astre éclairé par la gauche (comme en tête de la liste de l'accueil) */
 .nav-dot {
-	width: 7px;
-	height: 7px;
+	width: 0.75rem;
+	height: 0.75rem;
 	border-radius: 50%;
-	background: var(--c);
+	background: radial-gradient(circle at 32% 34%, color-mix(in srgb, var(--c) 80%, white), var(--c) 45%, color-mix(in srgb, var(--c) 25%, var(--color-bg-deep)) 100%);
 	flex: none;
 }
 
@@ -117,7 +110,7 @@
 	transition: width 0.3s ease;
 }
 
-/* Sous 1200px : la nav ne montre que numéros + barres (cf. navW dans le moteur). */
+/* Sous 1200px : la nav ne montre que l'astre de chaque système et sa barre (cf. navW dans le moteur). */
 @media (max-width: 1200px) {
 	.nav-name,
 	.nav-count {
@@ -139,8 +132,9 @@
 	bottom: 5.5rem;
 	width: min(340px, 48vw);
 	padding: 14px;
-	background: rgba(var(--rgb-panel), 0.75);
+	background: rgba(var(--rgb-panel), 0.9);
 	border: 1px solid rgba(var(--rgb-secondary), 0.35);
+	border-radius: 6px;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
@@ -150,24 +144,22 @@
 }
 
 .hud-label {
-	font-family: var(--font-display);
-	font-size: 12px;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 	color: var(--color-label);
 }
 
 .hud-img {
 	aspect-ratio: 16/9;
 	border: 1px solid rgba(var(--rgb-secondary), 0.5);
-	border-radius: 5px;
+	border-radius: 6px;
 	overflow: hidden;
-	background: var(--color-screen);
+	isolation: isolate; /* les noirs des captures prennent la nuit du site */
+	background: var(--color-panel);
 }
 .hud-img img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain; /* image entière, même hors 16:9 */
+	mix-blend-mode: lighten;
 	display: block;
 }
 
@@ -176,7 +168,6 @@
 	font-family: var(--font-display);
 	font-weight: 400;
 	font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-	letter-spacing: 0.1em;
 }
 
 /* Titre du HUD : le texte, puis le badge « In progress » éventuel. */
@@ -197,9 +188,6 @@
 	opacity: 0.6;
 	font-size: 0.95rem;
 }
-.hud-meta .sep {
-	color: var(--color-accent);
-}
 
 /* ===== ← Back to projects (retour à la liste de l'accueil) ===== */
 .back-link {
@@ -207,14 +195,13 @@
 	right: 3%;
 	bottom: 1.6rem;
 	z-index: 30;
-	font-family: var(--font-display);
-	font-size: 0.95rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 1rem;
 	color: var(--color-text);
 	text-decoration: none;
-	padding: 0.5rem 0.9rem;
+	padding: 0.5rem 1rem;
+	background: rgba(var(--rgb-panel), 0.9);
 	border: 1px solid rgba(var(--rgb-secondary), 0.7);
+	border-radius: 6px;
 	transition: all 0.2s ease;
 }
 .back-link:hover {
@@ -310,15 +297,13 @@
 	min-width: 44px;
 	height: 44px;
 	padding: 0 0.9rem;
-	font-family: var(--font-display);
-	font-size: 0.8rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-family: var(--font-body);
+	font-size: 1rem;
 	white-space: nowrap;
 	color: var(--color-text);
 	background: rgba(var(--rgb-panel), 0.75);
 	border: 1px solid rgba(var(--rgb-secondary), 0.7);
-	border-radius: 4px;
+	border-radius: 6px;
 }
 
 .touch-nav button:active {

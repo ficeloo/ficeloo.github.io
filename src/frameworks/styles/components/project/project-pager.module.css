@@ -10,6 +10,8 @@
 	align-items: center;
 	gap: 1rem;
 	padding: 1.1rem 1.3rem;
+	border-radius: 6px;
+	background: rgba(var(--rgb-panel), 0.55);
 	border: 1px solid rgba(var(--rgb-secondary), 0.35);
 	color: var(--color-text);
 	text-decoration: none;
@@ -42,28 +44,27 @@
 	text-align: right;
 }
 
-/* Mini-planète teintée par la couleur du projet (--c = var(--planet-<slug>)) */
+/* La planète du projet (MiniPlanet.astro) ; la place d'un événement à venir reste un astre lisse */
 .planet {
+	--size: 2.6rem;
+	margin-inline: 0.4rem; /* ses anneaux débordent */
+}
+
+.soon .planet {
 	flex: none;
-	width: 2.6rem;
-	height: 2.6rem;
+	width: var(--size);
+	height: var(--size);
 	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 85%, white), color-mix(in srgb, var(--c) 30%, var(--color-bg-deep)) 75%);
-	box-shadow: 0 0 14px rgba(var(--rgb-secondary), 0.35);
+	background: radial-gradient(circle at 70% 30%, var(--c) 45%, color-mix(in srgb, var(--c) 35%, var(--color-bg-deep)) 75%);
 }
 
 .label {
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 	color: var(--color-label);
 }
 
 .title {
 	font-family: var(--font-display);
 	font-size: 1.25rem;
-	letter-spacing: 0.05em;
 }
 
 @media (max-width: 640px) {

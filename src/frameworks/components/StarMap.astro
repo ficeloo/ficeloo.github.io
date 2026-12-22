@@ -1,11 +1,12 @@
 ---
-import { pad } from '../../domain/format';
 import { systemColor } from '../../adapters/system-colors';
 import { getMapOrder, systems as cats } from '../../adapters/catalog';
 import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
+import { planetDna } from '../../adapters/planet-dna';
 import { webSrc } from '../../adapters/images';
 import { stillOf } from '../../domain/project';
 import InProgressBadge from './InProgressBadge.astro';
+import MiniPlanet from './MiniPlanet.astro';
 import MapZoom from './MapZoom.astro';
 import styles from '../styles/components/star-map.module.css';
 import chromeStyles from '../styles/components/star-map-chrome.module.css';
@@ -17,7 +18,7 @@ const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 
 // Projets dans l'ordre de parcours de la carte (système par système, voir projects.ts) :
-// c'est celui des numéros 01, 02…
+// c'est celui du compteur.
 
 const data = await Promise.all(projects.map(async (p) => ({
 	slug: p.slug,
@@ -30,13 +31,13 @@ const data = await Promise.all(projects.map(async (p) => ({
 	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page légère)
 	alt: p.alt,
 	link: localizePath(`/projects/${p.slug}`, lang),
+	planet: Object.fromEntries(Object.entries(planetDna(p)).filter(([, v]) => v !== undefined).map(([k, v]) => [k.slice(5), v])),
 })));
 
 // Textes écrits par le moteur de la carte (src/frameworks/scripts/star-map/) : {name} et {n} y sont remplacés.
 const text = {
 	entering: t('map.entering'),
 	system: t('map.system'),
-	selected: t('map.selected'),
 	project: t('map.project'),
 	projects: t('map.projects'),
 	targeting: t('map.targeting'),
@@ -44,13 +45,12 @@ const text = {
 	names: Object.fromEntries(cats.map((c) => [c, systemName(lang, c)])), // nom affiché de chaque système
 };
 
-const systems = cats.map((c, g) => ({
-	num: pad(g + 1),
+const systems = cats.map((c) => ({
 	key: c,
 	label: systemName(lang, c),
-	count: pad(projects.filter((p) => p.category === c).length),
+	count: projects.filter((p) => p.category === c).length,
 }));
-const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.length) }, ...systems.map((s) => ({ key: s.key, label: s.label, count: s.count }))];
+const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length }, ...systems.map((s) => ({ key: s.key, label: s.label, count: s.count }))];
 ---
 
 <section class={styles.stage} data-starmap>
@@ -61,9 +61,9 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 			<div class={styles['map-layer']} data-map></div>
 
 			<div class={chromeStyles.topbar}>
-				<div class={chromeStyles.counter} data-counter>01 / {pad(projects.length)}</div>
-				<h2 class={chromeStyles.title} set:html={t('map.title')} />
-				<button class={chromeStyles['see-all']} type="button" data-see-all>{t('map.viewAll')} ☰</button>
+				<div class={chromeStyles.counter} data-counter>1 / {projects.length}</div>
+				<h1 class={chromeStyles.title}>{t('map.title')}</h1>
+				<button class={chromeStyles['see-all']} type="button" data-see-all>{t('map.viewAll')}</button>
 			</div>
 
 			<div class={chromeStyles.nav}>
@@ -71,7 +71,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 				{systems.map((sys) => (
 					<button class={chromeStyles['nav-row']} type="button" data-nav-row>
 						<span class={chromeStyles['nav-dot']} style={`--c: ${systemColor(sys.key)}`}></span>
-						<span>{sys.num}<span class={chromeStyles['nav-name']}>. {t('map.system', { name: sys.label })}</span></span>
+						<span class={chromeStyles['nav-name']}>{t('map.system', { name: sys.label })}</span>
 						<span class={chromeStyles['nav-count']}>{sys.count}</span>
 						<span class={chromeStyles['nav-bar']} data-nav-bar></span>
 					</button>
@@ -79,17 +79,16 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 			</div>
 
 			<div class={chromeStyles.hud} data-hud>
-				<div class={chromeStyles['hud-label']} data-hud-cat>{t('map.selected')}</div>
+				<div class={chromeStyles['hud-label']} data-hud-cat></div>
 				<div class={chromeStyles['hud-img']}><img data-hud-img src={data[0].img} alt={data[0].alt} loading="lazy" draggable="false" /></div>
-				<h3 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h3>
+				<h2 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h2>
 				<div class={chromeStyles['hud-meta']}>
 					<span data-hud-tag></span>
-					<span class={chromeStyles.sep}>-</span>
 					<span data-hud-year></span>
 				</div>
 			</div>
 
-			<a class={chromeStyles['back-link']} href={localizePath('/#work', lang)}>← {t('map.backToList')}</a>
+			<a class={chromeStyles['back-link']} href={localizePath('/#work', lang)}>{t('map.backToList')}</a>
 
 			<!-- Tactile : remplace le swipe dans la carte (affiché seulement sur écran tactile). -->
 			<nav class={chromeStyles['touch-nav']} aria-label={t('map.touchAria')}>
@@ -126,8 +125,8 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 	<div class={listStyles.overlay} data-overlay role="dialog" aria-modal="true" aria-labelledby="overlay-title" inert>
 		<div class={listStyles['overlay-inner']}>
 			<div class={listStyles['overlay-head']}>
-				<h2 class={listStyles['overlay-title']} id="overlay-title" set:html={t('map.allProjects')} />
-				<button class={listStyles['overlay-close']} type="button" data-list-close>{t('map.close')} ✕</button>
+				<h2 class={listStyles['overlay-title']} id="overlay-title" >{t('map.allProjects')}</h2>
+				<button class={listStyles['overlay-close']} type="button" data-list-close>{t('map.close')}</button>
 			</div>
 			<div class={listStyles['overlay-filters']}>
 				{filters.map((fl) => (
@@ -140,12 +139,12 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 				<div class={listStyles['overlay-rows']}>
 					{projects.map((p, i) => (
 						<button type="button" class={listStyles.row} data-row-idx={i} data-cat={p.category}>
-							<span class={listStyles['row-num']}>{pad(i + 1)}</span>
+							<MiniPlanet project={p} class={listStyles['row-planet']} />
 							<span class={listStyles['row-main']}>
 								<span class={listStyles['row-title']}>{p.title}{p.inProgress && <InProgressBadge />}</span>
 								<span class={listStyles['row-tag']}>{p.tag}</span>
 							</span>
-							<span class={listStyles['row-year']}>{p.year} →</span>
+							<span class={listStyles['row-year']}>{p.year}</span>
 						</button>
 					))}
 				</div>
@@ -158,11 +157,12 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: pad(projects.le
 	</div>
 
 	<!-- Repli sémantique : visible sans JS / reduced-motion, masqué quand la carte est active. -->
+	<h1 class={styles['fallback-title']}>{t('crumb.map')}</h1>
 	<ul class={styles.fallback}>
-		{projects.map((p, i) => (
+		{projects.map((p) => (
 			<li>
 				<a href={localizePath(`/projects/${p.slug}`, lang)}>
-					<span class={styles['f-num']}>{pad(i + 1)}</span>
+					<MiniPlanet project={p} class={styles['f-planet']} />
 					<span>{p.title} {p.inProgress && <InProgressBadge />}</span>
 					<span class={styles['f-tag']}>{p.tag}</span>
 				</a>
