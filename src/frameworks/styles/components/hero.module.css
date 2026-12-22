@@ -4,9 +4,10 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding-top: clamp(3.5rem, 13svh, 9rem);
-	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas. */
-	min-height: calc(90svh - var(--band-height));
+	padding-top: clamp(3.5rem, min(13svh, 9vw), 9rem);
+	/* Un peu moins qu'un écran sous l'en-tête : le haut de la liste des projets dépasse en bas.
+	   Écran vertical : la hauteur suit la largeur, sinon le ciel vide prend la moitié de l'écran. */
+	min-height: min(90svh - var(--band-height), 57vw);
 	box-sizing: border-box;
 }
 
