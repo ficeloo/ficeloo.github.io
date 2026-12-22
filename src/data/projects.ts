@@ -92,6 +92,7 @@ export const projects: ProjectData[] = [
 		category: "Graphics",
 		tag: { en: "Graphics, Rust, Vulkan", fr: "Graphique, Rust, Vulkan" },
 		year: { en: "November 2026", fr: "novembre 2026" },
+		short: { en: "A home-made introduction to 3D rendering.", fr: "Une initiation à la 3D faite maison." },
 		pitch: { en: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.", fr: "Une initiation à la 3D faite maison : lire un modèle .obj, le texturer et le faire bouger en temps réel, sur Vulkan avec Rust." },
 		context: { en: "Solo, 42 curriculum", fr: "Solo, cursus 42" },
 		duration: { en: "5 months", fr: "5 mois" },
@@ -160,6 +161,7 @@ export const projects: ProjectData[] = [
 		category: "Graphics",
 		tag: { en: "Graphics, Rust, Vulkan", fr: "Graphique, Rust, Vulkan" },
 		year: { en: "December 2026", fr: "décembre 2026" },
+		short: { en: "A human that walks, jumps and dances.", fr: "Un humain qui marche, saute et danse." },
 		pitch: { en: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.", fr: "Une animation squelettique construite sur notre propre pile de matrices : un humain qui marche, saute et danse, sur Vulkan avec Rust." },
 		context: { en: "42, team of 2", fr: "42, équipe de 2" },
 		duration: { en: "6 weeks", fr: "6 semaines" },
@@ -245,6 +247,7 @@ export const projects: ProjectData[] = [
 		category: "Game",
 		tag: { en: "Game, Rust, Arcade", fr: "Jeu, Rust, Arcade" },
 		year: { en: "June 2026", fr: "juin 2026" },
+		short: { en: "A minimalist remake of Atari's Asteroids.", fr: "Une reprise minimaliste d'Asteroids d'Atari." },
 		pitch: {
 			en: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy: my first game made from start to finish.",
 			fr: "Une reprise minimaliste d'Asteroids d'Atari, en Rust avec Bevy : mon premier jeu fait de A à Z.",
@@ -361,6 +364,7 @@ export const projects: ProjectData[] = [
 		category: "Game",
 		tag: { en: "Game, Godot, Game Jam", fr: "Jeu, Godot, Game jam" },
 		year: { en: "July 2026", fr: "juillet 2026" },
+		short: { en: "A platformer where the game itself talks to you.", fr: "Un jeu de plateforme où le jeu lui-même vous parle." },
 		pitch: {
 			en: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, on the theme “Count Down”, where the game itself talks to you.",
 			fr: "Un jeu de plateforme fait en moins de 96 heures pour la GMTK Game Jam 2026, sur le thème « Count Down », où le jeu lui-même vous parle.",
@@ -462,6 +466,7 @@ export const projects: ProjectData[] = [
 		category: "Web",
 		tag: "Web, TypeScript, Full-stack",
 		year: { en: "May 2026", fr: "mai 2026" },
+		short: { en: "A multiplayer web platform built around our own game.", fr: "Une plateforme web multijoueur autour de notre propre jeu." },
 		pitch: {
 			en: "A real-time multiplayer web platform built around our own game, Pixel Fight: I was the Product Owner, and I made the game.",
 			fr: "Une plateforme web multijoueur en temps réel, construite autour de notre propre jeu, Pixel Fight : j'en étais le Product Owner, et j'ai fait le jeu.",
@@ -553,6 +558,7 @@ export const projects: ProjectData[] = [
 		category: "Web",
 		tag: "Web, Astro, TypeScript",
 		year: { en: "May 2026", fr: "mai 2026" },
+		short: { en: "A young developer's dreams, as a small universe.", fr: "Les rêves d'un jeune développeur, dans un petit univers." },
 		pitch: { en: "A young developer's dreams, laid out as a small universe to explore.", fr: "Les rêves d'un jeune développeur, réunis dans un petit univers à explorer." },
 		context: { en: "Solo, personal project", fr: "Solo, projet perso" },
 		duration: { en: "Alongside my studies", fr: "En parallèle de mes études" },
@@ -694,6 +700,7 @@ export const projects: ProjectData[] = [
 		category: "IRL",
 		tag: { en: "IRL, Radio, Live show", fr: "IRL, Radio, Émission live" },
 		year: { en: "June 2026", fr: "juin 2026" },
+		short: { en: "A live radio show about video game music.", fr: "Une émission de radio live sur la musique de jeu vidéo." },
 		pitch: {
 			en: "A 62-minute live radio show about video game music, performed on stage in front of an audience at the Philharmonie de Paris.",
 			fr: "Une émission de radio live de 62 minutes sur la musique de jeu vidéo, jouée sur scène devant un public, à la Philharmonie de Paris.",
@@ -739,6 +746,7 @@ export const projects: ProjectData[] = [
 		category: "IRL",
 		tag: "IRL, Association, LAN & game jams",
 		year: { en: "Since May 2026", fr: "Depuis mai 2026" },
+		short: { en: "A student association that brings players together.", fr: "Une association étudiante qui rassemble les joueurs." },
 		pitch: {
 			en: "A student association at 42 Paris that brings players together, from LAN parties to game jams.",
 			fr: "Une association étudiante de 42 Paris qui rassemble les joueurs, des LAN aux game jams.",

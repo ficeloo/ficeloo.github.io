@@ -10,10 +10,9 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 const moons = JSON.stringify(moonSlots(projects.map((p) => p.category)));
-const colors = projects.map((p) => `--planet-${p.slug}`).join(' '); // teinte de chaque lune : celle de la planète du projet
 ---
 
-<section id="about" class={styles.about} data-orbits data-moons={moons} data-colors={colors}>
+<section id="about" class={styles.about} data-orbits data-moons={moons}>
 	<canvas class={styles['orbits-back']} aria-hidden="true" data-orbits-back></canvas>
 	<canvas class={styles['orbits-front']} aria-hidden="true" data-orbits-front></canvas>
 	<h2 class={styles.title} >{t('about.title')}</h2>

@@ -1,13 +1,13 @@
 ---
-import geante from '../../assets/planet-geante.webp';
+import image from '../../assets/planet.webp';
 import { slugs } from '../../adapters/catalog';
 import { getLang, useTranslations } from '../../adapters/i18n';
 import type { PlanetImage } from '../scripts/home-planet';
 import styles from '../styles/components/home-planet.module.css';
 
-// La géante gazeuse de la section À propos : une image peinte (tools/planet.mjs), autour de laquelle
-// home-planet.ts fait tourner une lune par projet. Mêmes valeurs que dans l'outil : hw, anneau, soleil.
-const planet: PlanetImage = { hw: 2.4, ring: 2.2, sun: [-0.62, 0.5, 0.6] };
+// La géante gazeuse de la section À propos : une image dessinée par tools/planet.mjs, autour de laquelle
+// home-planet.ts fait tourner une lune par projet. Mêmes valeurs que dans l'outil : demi-largeur et anneau.
+const planet: PlanetImage = { hw: 2.4, ring: 2.2 };
 
 const t = useTranslations(getLang(Astro.currentLocale));
 const count = slugs.length;
@@ -15,6 +15,6 @@ const many = count > 1;
 ---
 
 <div class={styles.planet}>
-	<img class={styles.image} src={geante.src} width={geante.width} height={geante.height} alt="" loading="lazy" decoding="async" data-planet={JSON.stringify(planet)} />
+	<img class={styles.image} src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" data-planet={JSON.stringify(planet)} />
 	<p class={styles.caption}>{count} {t(many ? 'about.moons' : 'about.moon')}, {count} {t(many ? 'about.projectsWord' : 'about.projectWord')}</p>
 </div>

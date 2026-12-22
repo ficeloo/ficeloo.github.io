@@ -101,12 +101,11 @@
 
 /* ===== Une carte ===== */
 .card {
-	--size: 3.6rem; /* sa planète */
 	grid-row: span 2;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: subgrid;
-	gap: 0 1rem;
+	row-gap: 0;
 	padding-bottom: 1.4rem;
 	overflow: hidden;
 	border-radius: 6px;
@@ -126,7 +125,6 @@
 
 /* Écran du média. Les noirs des captures prennent la nuit du site (lighten) : elles font partie du décor. */
 .shot {
-	grid-column: 1 / -1;
 	position: relative;
 	isolation: isolate;
 	aspect-ratio: 16 / 9;
@@ -161,22 +159,8 @@
 	opacity: 1;
 }
 
-/* La planète du projet, à droite de ses textes (l'image reste entière) */
-.planet {
-	grid-column: 2;
-	grid-row: 2;
-	align-self: center;
-	margin: 0.8rem 1.8rem 0 0;
-}
-
 .text {
-	grid-column: 1;
-	grid-row: 2;
-	padding-left: 1.4rem;
-}
-
-.featured .card {
-	--size: 4.6rem;
+	padding-inline: 1.4rem;
 }
 
 .card-title {
@@ -201,9 +185,17 @@
 	color: var(--color-accent);
 }
 
+/* Une phrase sur le projet */
+.short {
+	margin: 0.45rem 0 0;
+	line-height: 1.45;
+	text-wrap: balance; /* pas de mot seul sur la dernière ligne */
+	color: rgba(var(--rgb-text), 0.85);
+}
+
 .stack,
 .date {
-	margin: 0.4rem 0 0;
+	margin: 0.7rem 0 0;
 	line-height: 1.4;
 }
 
@@ -216,6 +208,7 @@
 	color: rgba(var(--rgb-text), 0.68);
 }
 
+.featured .short,
 .featured .stack,
 .featured .date {
 	font-size: 1.1rem;
@@ -255,9 +248,5 @@
 	.featured .card + .card,
 	.system .card + .card {
 		margin-top: 2rem;
-	}
-
-	.featured .card {
-		--size: 3.6rem;
 	}
 }

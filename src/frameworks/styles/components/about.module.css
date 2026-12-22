@@ -3,13 +3,16 @@
 	z-index: 1;
 	overflow: hidden; /* les orbites lointaines s'arrêtent aux bords de la section */
 	display: grid;
-	/* Le texte commence juste sous le titre, à hauteur de la planète. */
 	grid-template-columns: 1fr 1fr;
 	grid-template-areas:
-		"title ."
+		"planet title"
 		"planet body";
+	grid-template-rows: auto 1fr;
 	gap: 1rem clamp(3rem, 7vw, 8rem);
 	align-items: start;
+	align-content: center;
+	box-sizing: border-box;
+	min-height: min(92svh, 46rem);
 	padding: 6rem var(--side);
 }
 
@@ -33,7 +36,6 @@
 }
 
 .title,
-.planet,
 .body {
 	position: relative;
 	z-index: 1;
@@ -48,8 +50,11 @@
 	font-size: clamp(2rem, 3.4vw, 3.2rem);
 }
 
+/* Colonne de la planète : elle se cale sur la section entière (home-planet.module.css) */
 .planet {
 	grid-area: planet;
+	align-self: stretch;
+	z-index: 1;
 }
 
 .body {
@@ -77,10 +82,16 @@
 	.about {
 		grid-template-columns: 1fr;
 		grid-template-rows: auto;
+		min-height: 0;
 		grid-template-areas:
 			"title"
 			"planet"
 			"body";
+	}
+
+	.planet {
+		position: relative;
+		height: 72vw;
 	}
 
 	.body {
