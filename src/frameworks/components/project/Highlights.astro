@@ -50,6 +50,7 @@ const field = (i: number) => Array.from({ length: 7 * span(i) }, (_, k) => ({ x:
 <section class={styles.section}>
 	<SectionHead title={title ?? t('project.highlights')} />
 	<div class={styles.plate}>
+		<canvas class={styles.spacetime} data-spacetime aria-hidden="true"></canvas>
 		<ul class={styles.grid}>
 			{highlights.map((h, i) => (
 				<li class:list={[styles.point, ends[i] && styles.end]} style={`--span: ${span(i)}; --x: ${stars[i].x.toFixed(1)}%; --y: ${stars[i].y.toFixed(1)}%; --s: ${stars[i].size.toFixed(1)}px`}>
@@ -62,7 +63,7 @@ const field = (i: number) => Array.from({ length: 7 * span(i) }, (_, k) => ({ x:
 								<line x1={stars[i].x.toFixed(1)} y1={stars[i].y.toFixed(1)} x2={(100 + stars[i + 1].x).toFixed(1)} y2={stars[i + 1].y.toFixed(1)} />
 							</svg>
 						)}
-						<span class={styles.star} aria-hidden="true"></span>
+						<span class={styles.star} data-mass aria-hidden="true"></span>
 						<span class:list={[styles.name, above(i) && styles.above]}>{h.label}</span>
 					</div>
 					<h3 class={styles.title}>{h.title}</h3>
@@ -72,3 +73,8 @@ const field = (i: number) => Array.from({ length: 7 * span(i) }, (_, k) => ({ x:
 		</ul>
 	</div>
 </section>
+
+<script>
+	import { mountSpacetime } from '../../scripts/spacetime';
+	mountSpacetime();
+</script>
