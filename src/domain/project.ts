@@ -46,7 +46,7 @@ export interface ProjectData<T = Localized> {
 	category: string; // Système de la star map : les projets y sont regroupés par catégorie (clé, non traduite)
 	tag: T;
 	year: T;
-	released?: string; // jour exact de sortie, AAAA-MM-JJ : pluie d'étoiles filantes à sa couleur chaque année (usecases/showers.ts)
+	released?: string; // jour fêté, AAAA-MM-JJ (sortie, ou premier commit) : pluie d'étoiles filantes à sa couleur chaque année (usecases/showers.ts)
 	pitch: T; // Une phrase sous le titre de la page projet
 	context: T; // Solo / équipe, cadre (42, jam…), rôle
 	duration?: T;

@@ -93,6 +93,7 @@ export const projects: ProjectData[] = [
 		category: "Graphics",
 		tag: { en: "Graphics, Rust, Vulkan", fr: "Graphique, Rust, Vulkan" },
 		year: { en: "November 2026", fr: "novembre 2026" },
+		released: "2026-06-16", // premier commit
 		pitch: { en: "A home-made introduction to 3D rendering: reading a .obj model, texturing it and moving it in real time, on Vulkan with Rust.", fr: "Une initiation à la 3D faite maison : lire un modèle .obj, le texturer et le faire bouger en temps réel, sur Vulkan avec Rust." },
 		context: { en: "Solo, 42 curriculum", fr: "Solo, cursus 42" },
 		duration: { en: "5 months", fr: "5 mois" },
@@ -161,6 +162,7 @@ export const projects: ProjectData[] = [
 		category: "Graphics",
 		tag: { en: "Graphics, Rust, Vulkan", fr: "Graphique, Rust, Vulkan" },
 		year: { en: "December 2026", fr: "décembre 2026" },
+		released: "2026-10-27", // premier commit
 		pitch: { en: "A skeletal animation built on our own matrix stack: a human that walks, jumps and dances, on Vulkan with Rust.", fr: "Une animation squelettique construite sur notre propre pile de matrices : un humain qui marche, saute et danse, sur Vulkan avec Rust." },
 		context: { en: "42, team of 2", fr: "42, équipe de 2" },
 		duration: { en: "6 weeks", fr: "6 semaines" },
@@ -246,6 +248,7 @@ export const projects: ProjectData[] = [
 		category: "Game",
 		tag: { en: "Game, Rust, Arcade", fr: "Jeu, Rust, Arcade" },
 		year: { en: "June 2026", fr: "juin 2026" },
+		released: "2026-02-23", // premier commit
 		pitch: {
 			en: "A minimalist remake of Atari's Asteroids, built in Rust with Bevy: my first game made from start to finish.",
 			fr: "Une reprise minimaliste d'Asteroids d'Atari, en Rust avec Bevy : mon premier jeu fait de A à Z.",
@@ -362,6 +365,7 @@ export const projects: ProjectData[] = [
 		category: "Game",
 		tag: { en: "Game, Godot, Game Jam", fr: "Jeu, Godot, Game jam" },
 		year: { en: "July 2026", fr: "juillet 2026" },
+		released: "2026-07-22", // premier commit
 		pitch: {
 			en: "A platformer made in less than 96 hours for the GMTK Game Jam 2026, on the theme “Count Down”, where the game itself talks to you.",
 			fr: "Un jeu de plateforme fait en moins de 96 heures pour la GMTK Game Jam 2026, sur le thème « Count Down », où le jeu lui-même vous parle.",
@@ -463,6 +467,7 @@ export const projects: ProjectData[] = [
 		category: "Web",
 		tag: "Web, TypeScript, Full-stack",
 		year: { en: "May 2026", fr: "mai 2026" },
+		released: "2026-03-10", // premier commit
 		pitch: {
 			en: "A real-time multiplayer web platform built around our own game, Pixel Fight: I was the Product Owner, and I made the game.",
 			fr: "Une plateforme web multijoueur en temps réel, construite autour de notre propre jeu, Pixel Fight : j'en étais le Product Owner, et j'ai fait le jeu.",
