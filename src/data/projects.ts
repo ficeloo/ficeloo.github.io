@@ -47,6 +47,7 @@ import pfStarMap from '../assets/portfolio/history/2026-09-30-star-map.webp'
 import pfProjectPage from '../assets/portfolio/history/2026-10-07-project-page.webp'
 import pfZoom from '../assets/portfolio/history/2026-10-16-planet-zoom.webp'
 import pfProjectList from '../assets/portfolio/history/2026-12-13-project-list.webp'
+import pfNewSky from '../assets/portfolio/history/2026-12-22-new-sky.webp'
 // Images © Philharmonie de Paris : captures du replay YouTube (interview, musicians, stage) et photo
 // d'Aurélien Kalasz (host-kalasz). Créditées dans les mentions légales (legal.body).
 import lbInterview from '../assets/la-balise/interview.jpg'
@@ -648,6 +649,15 @@ export const projects: ProjectData[] = [
 							fr: "<p>Les projets reviennent sur l'accueil, et la star map a <strong>sa propre page</strong>.</p><p><em>La star map était intéressante à mettre en place, mais un ami m'a fait remarquer qu'il fallait trop de clics pour voir un de mes projets. J'ai donc tout mis sur la page d'accueil et donné à la star map sa propre page : c'était bien mieux comme ça !</em></p>",
 						},
 						photo: { image: pfProjectList, alt: { en: "The project list on the home page, with Scop and HumanGL in front", fr: "La liste des projets sur l'accueil, avec Scop et HumanGL en avant" } },
+					},
+					{
+						date: { en: "22 Dec 2026", fr: "22 déc. 2026" },
+						title: { en: "A new sky", fr: "Un nouveau ciel" },
+						text: {
+							en: "<p>A <strong>painted Milky Way</strong> replaces the plain background, the planets are redrawn in flat colours, and the pages lose their frames and small labels. The layout stays the same.</p>",
+							fr: "<p>Une <strong>Voie lactée peinte</strong> remplace le fond uni, les planètes sont redessinées en aplats de couleur, et les pages perdent leurs cadres et leurs petites étiquettes. La présentation, elle, reste la même.</p>",
+						},
+						photo: { image: pfNewSky, alt: { en: "The new home page: the Hero over a painted Milky Way, with a band of key facts at the bottom", fr: "La nouvelle page d'accueil : le Hero devant une Voie lactée peinte, avec un bandeau d'infos en bas" } },
 					},
 				],
 			},
