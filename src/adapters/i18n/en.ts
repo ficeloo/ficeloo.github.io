@@ -51,7 +51,6 @@ export const en = {
 	'work.label': '{n} projects, {s} systems',
 	'work.title': 'Discover my Work',
 	'work.jumpsAria': 'Systems',
-	'work.view': 'View project',
 
 	// Bulle de la star map (accueil)
 	'bubble.label': 'Explore the star map',
@@ -65,7 +64,6 @@ export const en = {
 	'system.Game': 'Game',
 	'system.Web': 'Web',
 	'system.IRL': 'IRL',
-	'map.selected': 'Selected',
 	'map.entering': 'Entering system',
 	'map.project': '{n} project',
 	'map.projects': '{n} projects',

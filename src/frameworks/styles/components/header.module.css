@@ -3,7 +3,10 @@
 	align-items: center;
 	justify-content: space-between;
 	font-family: var(--font-display);
+	box-sizing: border-box;
 	min-height: var(--band-height);
+	border-bottom: 1px solid rgba(var(--rgb-secondary), 0.5);
+	background: rgba(var(--rgb-bg-deep), 0.45);
 	padding: 0 var(--side);
 	line-height: 1;
 	font-size: clamp(1rem, 1.1vw, 1.15rem);

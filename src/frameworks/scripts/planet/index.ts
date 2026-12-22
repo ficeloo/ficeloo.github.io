@@ -24,11 +24,10 @@ import { neon } from './neon';
 /** Système de la star map (category de projects.ts) → rendu de sa planète. */
 const SYSTEMS: Record<string, PlanetSystem> = { Game: rocky, Graphics: facets, Web: plated, IRL: neon };
 
-function setup(box: HTMLElement): Scene {
-	const ds = box.dataset;
-	const cv = box.querySelector('canvas')!;
+/** L'astre d'un projet d'après ses data-* : couleurs, relief, anneaux, ceinture (sans satellites ni drone). */
+export function newScene(ds: DOMStringMap, cv: HTMLCanvasElement): Scene {
 	const s: Scene = {
-		box, cv, ctx: cv.getContext('2d')!,
+		cv, ctx: cv.getContext('2d')!,
 		sys: SYSTEMS[ds.system ?? ''] ?? rocky,
 		color: tokenOr(`--planet-${ds.slug}`, C.secondary), // projet sans token : vert-gris du site
 		ringColor: tokenOr(`--planet-${ds.slug}-ring`, C.accent), // anneaux Web : orange par défaut
@@ -43,18 +42,24 @@ function setup(box: HTMLElement): Scene {
 		sigDir: 'retrograde' in ds ? -1 : 1,
 		sigR: 'belt' in ds ? 0.63 : 0.55,
 	};
-	s.sats = [...box.querySelectorAll<HTMLElement>('[data-sat]')].map((el, i) => ({ el, r: s.orbitStart + i * 0.12, a0: i * 2.1 + 0.6 }));
 	s.sys.init?.(s, ds);
 	if ('belt' in ds) s.belt = Array.from({ length: 170 }, () => ({ r: 0.57 + s.rnd() * 0.12, a0: s.rnd() * TAU, size: 0.6 + s.rnd() ** 3 * 1.8 }));
+	return s;
+}
+
+/** La scène complète d'une page projet : l'astre, sa stack en satellites, son drone de chantier. */
+function setup(box: HTMLElement): Scene {
+	const s = newScene(box.dataset, box.querySelector('canvas')!);
+	s.sats = [...box.querySelectorAll<HTMLElement>('[data-sat]')].map((el, i) => ({ el, r: s.orbitStart + i * 0.12, a0: i * 2.1 + 0.6 }));
 	if (s.wip && s.sys.builder) s.builder = { pos: [0, -1.4, 0], target: [0, 0, 1], firing: false, alpha: () => 1 };
 	else if (s.wip) s.drone = newDrone();
 	box.toggleAttribute('data-live', true);
 	return s;
 }
 
-function resize(s: Scene) {
+function resize(s: Scene, box: HTMLElement) {
 	const dpr = devicePixelRatio || 1;
-	s.W = s.box.clientWidth; s.H = s.box.clientHeight;
+	s.W = box.clientWidth; s.H = box.clientHeight;
 	s.cv.width = Math.round(s.W * dpr); s.cv.height = Math.round(s.H * dpr);
 	s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 	s.R = Math.min(s.W, s.H) * 0.3;
@@ -122,8 +127,8 @@ export interface Planet {
 
 export function createPlanet(box: HTMLElement): Planet {
 	const s = setup(box);
-	resize(s);
-	return { box, resize: () => resize(s), frame: (ms) => frame(s, ms) };
+	resize(s, box);
+	return { box, resize: () => resize(s, box), frame: (ms) => frame(s, ms) };
 }
 
 /** Pages projet : anime les planètes visibles (pause hors écran, 30 images/s en tactile ou fenêtre inactive, figées en mouvement réduit). */

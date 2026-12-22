@@ -89,7 +89,6 @@ export interface NeonCity {
 export interface Builder { pos: Vec3; target: Vec3; firing: boolean; alpha: (k: number) => number }
 
 export interface Scene {
-	box: HTMLElement;
 	cv: HTMLCanvasElement;
 	ctx: CanvasRenderingContext2D;
 	sys: PlanetSystem;

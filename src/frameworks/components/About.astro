@@ -1,6 +1,7 @@
 ---
 import { getMapOrder } from '../../adapters/catalog';
 import { getLang, useTranslations } from '../../adapters/i18n';
+import { planetDna } from '../../adapters/planet-dna';
 import { moonSlots } from '../scripts/home-planet';
 import HomePlanet from './HomePlanet.astro';
 import styles from '../styles/components/about.module.css'
@@ -10,22 +11,27 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 const moons = JSON.stringify(moonSlots(projects.map((p) => p.category)));
-const colors = projects.map((p) => `--planet-${p.slug}`).join(' '); // la lune d'un projet a la couleur de sa planète
+const dna = JSON.stringify(projects.map((p) => Object.fromEntries(Object.entries(planetDna(p)).filter(([, v]) => v !== undefined).map(([k, v]) => [k.slice(5), v])))); // la lune d'un projet est sa planète en petit
 ---
 
-<section id="about" class={styles.about} data-orbits data-moons={moons} data-colors={colors}>
+<section id="about" class={styles.about} data-orbits data-moons={moons} data-dna={dna}>
 	<canvas class={styles['orbits-back']} aria-hidden="true" data-orbits-back></canvas>
 	<canvas class={styles['orbits-front']} aria-hidden="true" data-orbits-front></canvas>
 	<h2 class={styles.title} >{t('about.title')}</h2>
 	<div class={styles.planet}>
 		<HomePlanet />
 	</div>
-	<div class={styles.body} set:html={t('about.body')} />
+	<div class={styles.body} data-orbits-text set:html={t('about.body')} />
 </section>
 
 <script>
 	import { initOrbits } from '../scripts/home-planet';
+	import { createMini, MINI_EXT, turnMinis } from '../scripts/planet/mini';
 
 	const section = document.querySelector<HTMLElement>('[data-orbits]');
-	if (section) initOrbits(section);
+	if (section) {
+		const minis = (JSON.parse(section.dataset.dna ?? '[]') as DOMStringMap[]).map((dna) => createMini(dna, 0));
+		minis.forEach((m) => m.draw(0));
+		initOrbits(section, { images: minis.map((m) => m.cv), ext: MINI_EXT, turn: turnMinis(() => minis) });
+	}
 </script>

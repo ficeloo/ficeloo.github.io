@@ -52,7 +52,6 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'work.label': '{n} projets, {s} systèmes',
 	'work.title': 'Découvrez mon travail',
 	'work.jumpsAria': 'Systèmes',
-	'work.view': 'Voir le projet',
 
 	// Bulle de la star map (accueil)
 	'bubble.label': 'Parcourir les étoiles',
@@ -66,7 +65,6 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'system.Game': 'Jeu',
 	'system.Web': 'Web',
 	'system.IRL': 'IRL',
-	'map.selected': 'Sélection',
 	'map.entering': 'Entrée dans le système',
 	'map.project': '{n} projet',
 	'map.projects': '{n} projets',

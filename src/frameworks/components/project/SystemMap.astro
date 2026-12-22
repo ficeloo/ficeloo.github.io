@@ -2,6 +2,7 @@
 import { getMapOrder, systems } from '../../../adapters/catalog';
 import type { Project } from '../../../domain/project';
 import { getLang, localizePath, systemName, useTranslations } from '../../../adapters/i18n';
+import MiniPlanet from '../MiniPlanet.astro';
 import styles from '../../styles/components/project/system-map.module.css';
 
 interface Props {
@@ -30,8 +31,8 @@ const nextBody = nextSystem && mapOrder.find((p) => p.category === nextSystem);
 		{bodies.map((b) => {
 			const current = b.slug === project.slug;
 			return (
-				<a class:list={[styles.body, current && styles.current]} href={localizePath(`/projects/${b.slug}`, lang)} aria-current={current ? 'page' : undefined} style={`--c: var(--planet-${b.slug})`}>
-					<span class={styles.dot}></span>
+				<a class:list={[styles.body, current && styles.current]} href={localizePath(`/projects/${b.slug}`, lang)} aria-current={current ? 'page' : undefined} >
+					<MiniPlanet project={b} class={styles.dot} />
 					<span>{b.title}</span>
 				</a>
 			);

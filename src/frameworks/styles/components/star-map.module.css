@@ -165,7 +165,7 @@
 	left: 0;
 	top: 0;
 	font-family: var(--font-display);
-	font-size: 12px;
+	font-size: 15px;
 	white-space: nowrap;
 	pointer-events: none;
 }
@@ -174,10 +174,18 @@
 	position: absolute;
 	left: 0;
 	top: 0;
-	width: 16px;
-	height: 16px;
+	width: 32px; /* mis à l'échelle par render.ts */
+	height: 32px;
 	border-radius: 50%;
 	cursor: pointer;
+}
+
+/* La planète du projet (planet/mini.ts) : l'image déborde pour ses anneaux (MINI_EXT) */
+.node canvas {
+	position: absolute;
+	inset: -22.5%;
+	width: 145%;
+	height: 145%;
 }
 
 .node-label {
@@ -266,13 +274,20 @@
 .fallback {
 	list-style: none;
 	margin: 0 auto;
-	padding: 4rem 6%;
+	padding: 2rem 6% 4rem;
 	max-width: 80rem;
 	display: flex;
 	flex-direction: column;
 }
-.stage[data-ready] .fallback,
-:global(html[data-motion]) .fallback {
+.fallback-title {
+	margin: 0 auto;
+	padding: 3rem 6% 0;
+	max-width: 80rem;
+	font-size: clamp(2rem, 3.4vw, 3.2rem);
+}
+
+.stage[data-ready] :is(.fallback, .fallback-title),
+:global(html[data-motion]) :is(.fallback, .fallback-title) {
 	display: none;
 }
 
@@ -286,9 +301,9 @@
 .fallback a {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.4rem 1rem;
-	align-items: baseline;
-	padding: 1.2rem 0;
+	gap: 0.4rem 1.2rem;
+	align-items: center;
+	padding: 1.1rem 0;
 	text-decoration: none;
 	color: var(--color-text);
 	font-family: var(--font-display);
@@ -297,7 +312,12 @@
 .fallback a:hover {
 	color: var(--color-accent);
 }
+.fallback .f-planet {
+	--size: 2.2rem;
+	margin-inline: 0.5rem; /* place de ses anneaux */
+}
 .fallback .f-tag {
+	font-family: var(--font-body);
 	opacity: 0.6;
 	font-size: 0.9rem;
 }

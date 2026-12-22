@@ -73,7 +73,7 @@
 /* ===== Un système ===== */
 /* Grille : 3 colonnes ; « Featured » sur toute la largeur (2 cartes côte à côte), puis un système par
    colonne. Chaque système partage les lignes de la section (subgrid, --rows posé par le composant),
-   chaque carte les 5 lignes de son système : images, titres, textes et pieds alignés partout. */
+   chaque carte les 2 lignes de son système : images, titres, textes et pieds alignés partout. */
 .group {
 	scroll-margin-top: 1rem; /* une ancre (#system-…) laisse un peu d'air au-dessus */
 }
@@ -99,14 +99,14 @@
 	color: var(--c);
 }
 
-
-
 /* ===== Une carte ===== */
 .card {
-	grid-row: span 5;
+	--size: 4.6rem; /* sa planète */
+	grid-row: span 2;
 	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
 	grid-template-rows: subgrid;
-	row-gap: 0;
+	gap: 0 1.5rem;
 	align-content: start;
 	color: var(--color-text);
 	text-decoration: none;
@@ -125,6 +125,7 @@
 
 /* Écran du média. Les noirs des captures prennent la nuit du site (lighten) : elles font partie du décor. */
 .shot {
+	grid-column: 1 / -1;
 	position: relative;
 	isolation: isolate;
 	aspect-ratio: 16 / 9;
@@ -161,8 +162,29 @@
 	opacity: 1;
 }
 
+/* La planète du projet, devant le bord de l'image : les textes s'alignent à sa droite */
+.planet {
+	grid-column: 1;
+	grid-row: 2;
+	margin: calc(var(--size) * -0.42) 0 0 1.3rem;
+	filter: drop-shadow(0 0 0.5rem rgba(var(--rgb-bg-deep), 0.9));
+	transition: transform 0.3s ease;
+}
+
+.card:hover .planet {
+	transform: scale(1.08);
+}
+
+.text {
+	grid-column: 2;
+}
+
+.featured .card {
+	--size: 6rem;
+}
+
 .card-title {
-	margin: 1rem 0 0;
+	margin: 0.9rem 0 0;
 	font-size: 1.5rem;
 	line-height: 1.2;
 	transition: color 0.15s;
@@ -183,31 +205,24 @@
 	color: var(--color-accent);
 }
 
-.pitch {
-	margin: 0.5rem 0 0;
-	line-height: 1.5;
-	color: rgba(var(--rgb-text), 0.85);
-}
-
-.featured .pitch {
-	font-size: 1.1rem;
-	max-width: 36em;
-}
-
 .stack,
-.meta {
-	margin: 0.7rem 0 0;
-	font-size: 0.95rem;
-	line-height: 1.45;
+.date {
+	margin: 0.4rem 0 0;
+	line-height: 1.4;
 }
 
 .stack {
 	color: var(--c);
 }
 
-.meta {
-	margin-top: 0.15rem;
-	color: var(--color-label);
+.date {
+	margin-top: 0.1rem;
+	color: rgba(var(--rgb-text), 0.68);
+}
+
+.featured .stack,
+.featured .date {
+	font-size: 1.1rem;
 }
 
 /* ===== Écrans moyens : un système par ligne, ses cartes côte à côte ===== */
@@ -246,4 +261,13 @@
 		margin-top: 2.5rem;
 	}
 
+	.featured .card {
+		--size: 4.6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.planet {
+		transition: none;
+	}
 }

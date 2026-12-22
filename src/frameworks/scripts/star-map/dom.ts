@@ -4,6 +4,7 @@
 // les déplacer (render.ts).
 import { hash } from '../../../domain/math';
 import { nebulaRgb, systemRgb } from '../../../adapters/system-colors';
+import { createMini } from '../planet/mini';
 import { ACCENT } from './colors';
 import type { Proj, Text } from './types';
 
@@ -53,6 +54,9 @@ export function buildMap(root: HTMLElement, mapLayer: HTMLElement, styles: Recor
 	const nodeEls = projects.map((pr, idx) => {
 		const dot = document.createElement('div');
 		dot.className = styles.node;
+		const planet = createMini(pr.planet, 0); // la planète du projet, dessinée une fois
+		planet.draw(0);
+		dot.append(planet.cv);
 		const label = document.createElement('div');
 		label.className = styles['node-label'];
 		label.textContent = pr.title;

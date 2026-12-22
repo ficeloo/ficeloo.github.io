@@ -4,12 +4,14 @@ import { getMapOrder, systems } from '../../adapters/catalog';
 import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
 import { webSrcset } from '../../adapters/images';
 import { systemColor, systemKey } from '../../adapters/system-colors';
+import MiniPlanet from './MiniPlanet.astro';
 import styles from '../styles/components/work.module.css';
 
 // Liste des projets de l'accueil : l'accès direct aux projets (la star map est une page à part).
 // Même ordre que la carte (projects.ts) : les projets du premier système sont mis en avant, en grand,
-// puis un système par colonne. Chaque carte = 5 lignes (image, titre, pitch, stack, contexte) partagées
+// puis un système par colonne. Chaque carte = 2 lignes (image, textes) partagées
 // avec ses voisines (subgrid) : tout s'aligne d'une colonne à l'autre ; --rows = lignes d'un système.
+// Le reste (pitch, contexte, durée) est sur la page du projet. Sa planète, posée devant l'image, est la même que là-bas.
 // Un projet animé (Clip) joue sa vidéo par-dessus son image : src/frameworks/scripts/card-videos.ts.
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -21,17 +23,14 @@ const projects = getMapOrder(lang);
 const SIZES_FEATURED = '(max-width: 700px) 88vw, (max-width: 1455px) calc(44vw - 20px), 620px';
 const SIZES_SYSTEM = '(max-width: 700px) 88vw, (max-width: 1100px) calc(44vw - 20px), (max-width: 1455px) calc(29.3vw - 27px), 400px';
 
-// En français, une durée ou une date au milieu d'une phrase perd sa majuscule (« depuis mai 2026 »).
-const inside = (s?: string) => (lang === 'fr' && s ? s[0].toLowerCase() + s.slice(1) : s);
-
 const cards = await Promise.all(projects.map(async (p) => {
 	const featured = p.category === systems[0];
 	return {
 		id: `project-${p.slug}`, // cible du « ← Back » d'une page projet
 		title: p.title,
-		pitch: p.pitch,
+		project: p,
 		stack: p.stack.join(', '),
-		meta: [p.context, inside(p.duration), inside(p.year)].filter(Boolean).join(', '),
+		year: p.year,
 		wip: p.inProgress,
 		img: await webSrcset(stillOf(p.image), featured ? [400, 640, 960, 1280] : [400, 640, 960]),
 		sizes: featured ? SIZES_FEATURED : SIZES_SYSTEM,
@@ -65,7 +64,7 @@ const groups = systems.map((cat) => ({
 	</div>
 
 	{groups.map((g, gi) => (
-		<div id={g.id} class:list={[styles.group, gi === 0 ? styles.featured : styles.system]} style={`--c: ${g.color}; --rows: ${1 + 5 * g.cards.length}`}>
+		<div id={g.id} class:list={[styles.group, gi === 0 ? styles.featured : styles.system]} style={`--c: ${g.color}; --rows: ${1 + 2 * g.cards.length}`}>
 			<h3 class={styles['group-head']}>{g.label}</h3>
 			{g.cards.map((c) => (
 				<a id={c.id} class={styles.card} href={c.link}>
@@ -73,10 +72,12 @@ const groups = systems.map((cat) => ({
 						<img src={c.img.src} srcset={c.img.srcset} sizes={c.sizes} alt={c.alt} loading="lazy" decoding="async" />
 						{c.video && <video data-card-video={c.video} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
 					</div>
-					<h4 class={styles['card-title']}>{c.title}{c.wip && <small> ({t('badge.inProgress').toLowerCase()})</small>}</h4>
-					<p class={styles.pitch}>{c.pitch}</p>
-					<p class={styles.stack}>{c.stack}</p>
-					<p class={styles.meta}>{c.meta}</p>
+					<MiniPlanet project={c.project} class={styles.planet} />
+					<div class={styles.text}>
+						<h4 class={styles['card-title']}>{c.title}{c.wip && <small> ({t('badge.inProgress').toLowerCase()})</small>}</h4>
+						<p class={styles.stack}>{c.stack}</p>
+						<p class={styles.date}>{c.year}</p>
+					</div>
 				</a>
 			))}
 		</div>

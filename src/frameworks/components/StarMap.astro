@@ -2,9 +2,11 @@
 import { systemColor } from '../../adapters/system-colors';
 import { getMapOrder, systems as cats } from '../../adapters/catalog';
 import { getLang, localizePath, systemName, useTranslations } from '../../adapters/i18n';
+import { planetDna } from '../../adapters/planet-dna';
 import { webSrc } from '../../adapters/images';
 import { stillOf } from '../../domain/project';
 import InProgressBadge from './InProgressBadge.astro';
+import MiniPlanet from './MiniPlanet.astro';
 import MapZoom from './MapZoom.astro';
 import styles from '../styles/components/star-map.module.css';
 import chromeStyles from '../styles/components/star-map-chrome.module.css';
@@ -16,7 +18,7 @@ const t = useTranslations(lang);
 const projects = getMapOrder(lang);
 
 // Projets dans l'ordre de parcours de la carte (système par système, voir projects.ts) :
-// c'est celui des numéros 01, 02…
+// c'est celui du compteur.
 
 const data = await Promise.all(projects.map(async (p) => ({
 	slug: p.slug,
@@ -29,13 +31,13 @@ const data = await Promise.all(projects.map(async (p) => ({
 	img: await webSrc(stillOf(p.image), 720), // vignette (HUD, aperçu « View all ») : jamais affichée à plus de 640px ; image fixe d'une vidéo (page légère)
 	alt: p.alt,
 	link: localizePath(`/projects/${p.slug}`, lang),
+	planet: Object.fromEntries(Object.entries(planetDna(p)).filter(([, v]) => v !== undefined).map(([k, v]) => [k.slice(5), v])),
 })));
 
 // Textes écrits par le moteur de la carte (src/frameworks/scripts/star-map/) : {name} et {n} y sont remplacés.
 const text = {
 	entering: t('map.entering'),
 	system: t('map.system'),
-	selected: t('map.selected'),
 	project: t('map.project'),
 	projects: t('map.projects'),
 	targeting: t('map.targeting'),
@@ -77,7 +79,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length
 			</div>
 
 			<div class={chromeStyles.hud} data-hud>
-				<div class={chromeStyles['hud-label']} data-hud-cat>{t('map.selected')}</div>
+				<div class={chromeStyles['hud-label']} data-hud-cat></div>
 				<div class={chromeStyles['hud-img']}><img data-hud-img src={data[0].img} alt={data[0].alt} loading="lazy" draggable="false" /></div>
 				<h3 class={chromeStyles['hud-title']}><span class={chromeStyles['title-text']} data-hud-title></span><InProgressBadge data-hud-wip hidden /></h3>
 				<div class={chromeStyles['hud-meta']}>
@@ -137,6 +139,7 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length
 				<div class={listStyles['overlay-rows']}>
 					{projects.map((p, i) => (
 						<button type="button" class={listStyles.row} data-row-idx={i} data-cat={p.category}>
+							<MiniPlanet project={p} class={listStyles['row-planet']} />
 							<span class={listStyles['row-main']}>
 								<span class={listStyles['row-title']}>{p.title}{p.inProgress && <InProgressBadge />}</span>
 								<span class={listStyles['row-tag']}>{p.tag}</span>
@@ -154,10 +157,12 @@ const filters = [{ key: 'All', label: t('map.filterAll'), count: projects.length
 	</div>
 
 	<!-- Repli sémantique : visible sans JS / reduced-motion, masqué quand la carte est active. -->
+	<h1 class={styles['fallback-title']}>{t('crumb.map')}</h1>
 	<ul class={styles.fallback}>
 		{projects.map((p) => (
 			<li>
 				<a href={localizePath(`/projects/${p.slug}`, lang)}>
+					<MiniPlanet project={p} class={styles['f-planet']} />
 					<span>{p.title} {p.inProgress && <InProgressBadge />}</span>
 					<span class={styles['f-tag']}>{p.tag}</span>
 				</a>

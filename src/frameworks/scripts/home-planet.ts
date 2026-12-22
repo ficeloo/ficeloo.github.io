@@ -88,7 +88,7 @@ const HALF_HEIGHT = Math.hypot(Math.sin((TILT * Math.PI) / 180), FLAT * Math.cos
 
 type Moon = {
 	slot: number;
-	color: string; // celle de la planète du projet
+	img: HTMLCanvasElement; // la planète du projet, en petit (planet/mini.ts)
 	theta: number; // position sur l'orbite (rad)
 	r: number; // rayon de l'orbite (px)
 	omega: number; // vitesse angulaire (rad/s)
@@ -97,14 +97,18 @@ type Moon = {
 	alpha: number;
 };
 
+/** Les lunes : une image par projet (ext = demi-côté de l'image, en rayons de lune), turn les fait tourner. */
+export type MoonImages = { images: HTMLCanvasElement[]; ext: number; turn(ms: number): void };
+
 /**
  * Anime les satellites de la section About sur deux canvas : un derrière tout (orbites,
  * satellites, traînées), un posé sur la planète pour ce qui passe devant elle.
  */
-export function initOrbits(section: HTMLElement) {
+export function initOrbits(section: HTMLElement, { images, ext, turn }: MoonImages) {
 	const back = section.querySelector<HTMLCanvasElement>('[data-orbits-back]');
 	const front = section.querySelector<HTMLCanvasElement>('[data-orbits-front]');
 	const planet = section.querySelector<SVGSVGElement>('[data-planet]');
+	const words = section.querySelector<HTMLElement>('[data-orbits-text]');
 	const bctx = back?.getContext('2d');
 	const fctx = front?.getContext('2d');
 	if (!back || !front || !planet || !bctx || !fctx) return;
@@ -112,23 +116,22 @@ export function initOrbits(section: HTMLElement) {
 	// Le canvas ne lit pas les variables CSS : on récupère les couleurs une fois.
 	const css = getComputedStyle(document.documentElement);
 	const accent = css.getPropertyValue('--rgb-accent').trim();
-	const night = css.getPropertyValue('--color-bg-deep').trim();
 	const secondary = css.getPropertyValue('--rgb-secondary').trim();
 
 	const rot = (TILT * Math.PI) / 180;
 	const cos = Math.cos(rot);
 	const sin = Math.sin(rot);
 
-	const colors = (section.dataset.colors ?? '').split(' ').map((n) => css.getPropertyValue(n).trim() || `rgb(${accent})`);
 	const slots: number[] = JSON.parse(section.dataset.moons ?? '[]');
 	// Départs répartis à l'angle d'or, pour que les satellites ne partent pas groupés.
 	const moons: Moon[] = slots.map((slot, i) => ({
-		slot, color: colors[i] ?? `rgb(${accent})`, theta: (i * 2.399) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
+		slot, img: images[i], theta: (i * 2.399) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
 	}));
 	const lastSlot = slots[slots.length - 1] ?? 0;
 
 	let W = 0, H = 0, dpr = 1;
 	let cx = 0, cy = 0, R = 0; // centre et rayon de la planète dans la section (px)
+	let text = { l: 0, t: 0, r: 0, b: 0 }; // le texte de la section : les lunes s'effacent derrière lui
 	let fx = 0, fy = 0; // coin du canvas de devant dans la section
 
 	function layout() {
@@ -137,6 +140,8 @@ export function initOrbits(section: HTMLElement) {
 		const p = planet!.getBoundingClientRect();
 		W = s.width;
 		H = s.height;
+		const w = words?.getBoundingClientRect();
+		if (w) text = { l: w.left - s.left, t: w.top - s.top, r: w.right - s.left, b: w.bottom - s.top };
 		const scale = p.width / VIEWBOX.width;
 		cx = p.left - s.left - VIEWBOX.x * scale;
 		cy = p.top - s.top - VIEWBOX.y * scale;
@@ -164,8 +169,8 @@ export function initOrbits(section: HTMLElement) {
 			m.r = rMin * (rMax / rMin) ** (lastSlot ? m.slot / lastSlot : 0);
 			m.omega = INNER_SPEED * (m.r / rMin) ** -1.5; // 3e loi de Kepler : T² ∝ r³
 			m.trail = Math.max(36, m.omega * m.r * 1.2) / m.r; // traînée ∝ vitesse linéaire
-			m.size = 6.4 - 2.6 * rank; // plus loin = plus petit et plus pâle (lisibilité du texte)
-			m.alpha = 1 - 0.45 * rank;
+			m.size = Math.max(8, R * 0.17) * (1 - 0.3 * rank); // plus loin = plus petit et plus pâle
+			m.alpha = 1 - 0.25 * rank;
 		});
 	}
 
@@ -174,6 +179,12 @@ export function initOrbits(section: HTMLElement) {
 		const x = r * Math.cos(th);
 		const y = r * FLAT * Math.sin(th);
 		return [cx + x * cos - y * sin, cy + x * sin + y * cos];
+	}
+
+	/** 1 loin du texte, 0.12 derrière lui (fondu sur 50 px) : on lit toujours sur un fond calme. */
+	function clear(x: number, y: number) {
+		const d = Math.hypot(Math.max(text.l - x, 0, x - text.r), Math.max(text.t - y, 0, y - text.b));
+		return 0.12 + 0.88 * Math.min(1, d / 50);
 	}
 
 	// frontOnly : seulement la moitié avant des orbites (sin > 0, côté spectateur).
@@ -190,7 +201,7 @@ export function initOrbits(section: HTMLElement) {
 
 			// Traînée : petits segments de plus en plus opaques vers le satellite.
 			ctx.lineCap = 'round';
-			ctx.lineWidth = m.size * 0.4;
+			ctx.lineWidth = m.size * 0.22;
 			for (let i = 0; i < SEGMENTS; i++) {
 				const a0 = m.theta - m.trail * (1 - i / SEGMENTS);
 				const a1 = m.theta - m.trail * (1 - (i + 1) / SEGMENTS);
@@ -200,21 +211,17 @@ export function initOrbits(section: HTMLElement) {
 				ctx.beginPath();
 				ctx.moveTo(x0, y0);
 				ctx.lineTo(x1, y1);
-				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.7 * ((i + 1) / SEGMENTS) ** 1.6})`;
+				ctx.strokeStyle = `rgba(${accent}, ${m.alpha * 0.5 * clear(x1, y1) * ((i + 1) / SEGMENTS) ** 1.6})`;
 				ctx.stroke();
 			}
 
 			if (frontOnly && Math.sin(m.theta) <= 0) continue;
 			const [x, y] = point(m.r, m.theta);
-			// La lune, éclairée du même côté que la planète (en haut à gauche)
-			const light = ctx.createRadialGradient(x - m.size * 0.4, y - m.size * 0.45, 0, x, y, m.size * 1.15);
-			light.addColorStop(0, m.color);
-			light.addColorStop(0.45, m.color);
-			light.addColorStop(1, night);
-			ctx.fillStyle = light;
-			ctx.beginPath();
-			ctx.arc(x, y, m.size, 0, Math.PI * 2);
-			ctx.fill();
+			const half = m.size * ext;
+			ctx.globalAlpha = m.alpha * clear(x, y);
+			ctx.imageSmoothingQuality = 'high';
+			ctx.drawImage(m.img, x - half, y - half, half * 2, half * 2);
+			ctx.globalAlpha = 1;
 		}
 	}
 
@@ -251,6 +258,7 @@ export function initOrbits(section: HTMLElement) {
 		}
 		const dt = Math.min(0.05, (now - last) / 1000); // pas de bond après une pause
 		last = now;
+		turn(now);
 		for (const m of moons) m.theta += m.omega * dt;
 		draw();
 		requestAnimationFrame(frame);
