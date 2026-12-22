@@ -13,6 +13,7 @@ import styles from '../styles/components/sky.module.css';
 
 <script>
 	import { afterLoad } from '../scripts/after-load';
+	import { softwareRendering } from '../scripts/render-mode';
 
 	const sky = document.querySelector<HTMLElement>('[data-sky]');
 	const canvas = sky?.querySelector('canvas');
@@ -48,15 +49,29 @@ import styles from '../styles/components/sky.module.css';
 			let s = 11;
 			const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
 			const n = Math.round((w * h) / 5200);
+			// Étoiles qui scintillent : plus nombreuses sur un grand écran. Firefox redessine la zone autour de chacune
+			// à chaque image : hors de l'accueil (planète animée), il y en a moins, et par éclats brefs (data-brief).
+			const home = !!document.querySelector('[data-hero]');
+			sky.toggleAttribute('data-brief', !home);
+			const most = softwareRendering() ? 9 : Math.min(home ? 110 : 40, Math.round((w * h) / 21000));
+			const big = Math.min(1.5, Math.max(1, Math.sqrt((w * h) / 1.8e6))); // étoiles un peu plus grosses sur un grand écran
 			let twinkling = 0;
 			for (let i = 0; i < n; i++) {
 				const x = r() * w, y = h * r() ** 1.35, m = r() ** 5, q = r();
 				const fade = Math.min(1, Math.max(0, (h * 0.92 - y) / (h * 0.35)));
 				if (texts.some(([l, t, rr, b]) => x > l && x < rr && y > t && y < b)) continue;
-				const size = 0.45 + m * 1.35;
+				const size = (0.45 + m * 1.35) * big;
 				const alpha = (0.3 + 0.65 * r()) * fade;
 				const rgb = tints[q < 0.62 ? 0 : q < 0.86 ? 1 : 2];
-				// Les plus brillantes ont un petit halo, et quelques-unes scintillent (des éléments à part, en CSS)
+				// Celles qui scintillent sont des éléments à part, animés en CSS
+				if (m > 0.12 && twinkling < most && fade > 0.3) {
+					const star = document.createElement('i');
+					star.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--size:${Math.max(1.8, size * 2).toFixed(1)}px;--rgb:${rgb};animation-duration:${(3 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 8).toFixed(1)}s`;
+					sky.append(star);
+					twinkling++;
+					continue;
+				}
+				// Les plus brillantes ont un petit halo
 				if (m > 0.45) {
 					const halo = ctx.createRadialGradient(x, y, 0, x, y, size * 4.5);
 					halo.addColorStop(0, `rgba(${rgb}, ${0.2 * fade})`);
@@ -64,13 +79,6 @@ import styles from '../styles/components/sky.module.css';
 					halo.addColorStop(1, `rgba(${rgb}, 0)`);
 					ctx.fillStyle = halo;
 					ctx.fillRect(x - size * 5, y - size * 5, size * 10, size * 10);
-					if (twinkling < 9 && fade > 0.6) {
-						const star = document.createElement('i');
-						star.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--size:${(size * 2).toFixed(1)}px;--rgb:${rgb};animation-duration:${(3.5 + r() * 4).toFixed(1)}s;animation-delay:${(-r() * 6).toFixed(1)}s`;
-						sky.append(star);
-						twinkling++;
-						continue;
-					}
 				}
 				ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
 				ctx.beginPath();
