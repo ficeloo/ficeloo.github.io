@@ -1,8 +1,14 @@
 ---
+import Sky from './Sky.astro';
 import styles from '../styles/components/background.module.css'
+
+interface Props {
+	/** Le ciel en haut de page ; non sur la star map, qui dessine le sien. */
+	sky?: boolean;
+}
+
+const { sky = true } = Astro.props;
 ---
 
-<div class={styles.backdrop} aria-hidden="true">
-	<div class={styles.mesh}></div>
-	<div class={styles.grain}></div>
-</div>
+<div class={styles.backdrop} aria-hidden="true"></div>
+{sky && <Sky />}

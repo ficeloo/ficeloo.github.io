@@ -28,7 +28,6 @@ const span = (i: number) => {
 	<ul class={styles.grid}>
 		{highlights.map((h, i) => (
 			<li class={styles.card} style={`--span: ${span(i)}`}>
-				<span class={styles.label}>{h.label}</span>
 				<h3 class={styles.title}>{h.title}</h3>
 				<p class={styles.text}>{h.text}</p>
 			</li>

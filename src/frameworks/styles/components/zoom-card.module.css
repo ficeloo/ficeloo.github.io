@@ -55,21 +55,8 @@
 /* Cadre HUD à coins orange, comme le média de la page projet */
 .media {
 	position: relative;
-	padding: 8px;
 	margin-bottom: 0.3rem;
 }
-
-.corner {
-	position: absolute;
-	width: 14px;
-	height: 14px;
-	border: 0 solid var(--color-accent);
-	pointer-events: none;
-}
-.corner:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
-.corner:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
-.corner:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-.corner:nth-child(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
 
 /* Mini diaporama : images (ou vidéos) empilées, celle qui porte data-on est visible (fondu enchaîné). */
 .screen {
@@ -99,9 +86,7 @@
 
 .meta {
 	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.95rem;
 	color: var(--color-text-dim);
 }
 
@@ -115,7 +100,6 @@
 	font-weight: 400;
 	font-size: clamp(1.5rem, 2.6vw, 2.3rem);
 	line-height: 1.1;
-	letter-spacing: 0.08em;
 }
 
 .title-text {
@@ -150,9 +134,7 @@
 	border: 1px solid var(--color-accent);
 	border-radius: 4px;
 	font-family: var(--font-display);
-	font-size: 0.9rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-size: 1rem;
 	color: var(--color-accent);
 	text-decoration: none;
 	transition: background 0.2s ease, color 0.2s ease;
@@ -200,9 +182,7 @@
 
 .back {
 	font-family: var(--font-display);
-	font-size: 0.8rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.95rem;
 }
 
 .btn:focus-visible,

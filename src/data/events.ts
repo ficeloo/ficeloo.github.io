@@ -25,7 +25,7 @@ export const events: EventData[] = [
 			en: "XLAN, or XavLan, is GetNextLan’s flagship event.",
 			fr: "La XLAN, ou XavLan, est l'événement phare de GetNextLan.",
 		},
-		tag: { en: "IRL  ·  Event  ·  Multigaming LAN", fr: "IRL  ·  Événement  ·  LAN multigaming" },
+		tag: { en: "IRL, Event, Multigaming LAN", fr: "IRL, Événement, LAN multigaming" },
 		date: { en: "18–19 Oct 2026", fr: "18–19 oct. 2026" },
 		pitch: {
 			en: "The biggest multigaming LAN party at École 42 Paris!",
@@ -35,8 +35,8 @@ export const events: EventData[] = [
 			en: `<p>XLAN, or XavLan, is GetNextLan’s <strong>flagship event</strong>. It is a video game competition in which students from 42 Paris compete in various games.</p><p>This year, it brought together <strong>8 teams of 2 players</strong> who faced off in <strong>8 different games</strong> selected by us. The entire event was <strong>streamed live on Twitch</strong> during the two days of competition.</p>`,
 			fr: `<p>La XLAN, ou XavLan, est <strong>l'événement phare</strong> de GetNextLan. Il s'agit d'un tournoi de jeux vidéo qui met en compétition les étudiants de 42 Paris sur divers jeux.</p><p>Cette année, elle a regroupé <strong>8 équipes de 2 joueurs</strong> qui se sont affrontées sur <strong>8 jeux différents</strong> choisis par nos soins. Tout l'événement a été <strong>retransmis en direct sur Twitch</strong> pendant les deux jours de compétition.</p>`,
 		},
-		place: { en: "42 Paris · final in the Xavier Niel amphitheater", fr: "42 Paris · finale dans l'amphithéâtre Xavier Niel" },
-		players: { en: "16 players · 8 teams", fr: "16 joueurs · 8 équipes" },
+		place: { en: "42 Paris, final in the Xavier Niel amphitheater", fr: "42 Paris, finale dans l'amphithéâtre Xavier Niel" },
+		players: { en: "16 players, 8 teams", fr: "16 joueurs, 8 équipes" },
 		games: [
 			{ name: "MicroWorks" },
 			{ name: "Brawlhalla" },
@@ -51,8 +51,8 @@ export const events: EventData[] = [
 				mystery: true,
 			},
 		],
-		role: { en: "Main caster · Host · Scene switching", fr: "Caster principal · Présentateur · Changement de scènes" },
-		prep: { en: "Partnerships · Website front-end · Twitch scenes", fr: "Partenariats · Front du site web · Scènes Twitch" },
+		role: { en: "Main caster, Host, Scene switching", fr: "Caster principal, Présentateur, Changement de scènes" },
+		prep: { en: "Partnerships, Website front-end, Twitch scenes", fr: "Partenariats, Front du site web, Scènes Twitch" },
 		cover: { image: xlanCover, alt: { en: "The XAVLAN end screen on the control rack monitor", fr: "L'écran de fin de la XAVLAN sur le moniteur de la baie de régie" } },
 		days: [
 			{

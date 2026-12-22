@@ -16,30 +16,25 @@
 	margin-bottom: 0;
 }
 
-/* Infos clés dans la teinte du système en gras */
+/* Infos clés dans la teinte du système */
 .brief :global(strong) {
-	font-weight: 700;
+	font-weight: 400;
 	color: var(--sys, var(--color-text));
 }
 
-/* Pastille « Part of GetNextLan » sous le pitch : retour à l'association */
+/* « Fait partie de GetNextLan » sous le pitch : retour à l'association */
 .parent {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.7rem;
 	margin-top: 1.4rem;
-	padding: 0.45rem 0.8rem 0.45rem 0.5rem;
-	border: 1px solid rgba(var(--rgb-secondary), 0.6);
-	border-radius: 999px;
-	font-family: var(--font-display);
-	font-size: 0.8rem;
+	padding-block: 0.3rem;
 	color: var(--color-text);
 	text-decoration: none;
-	transition: border-color 0.2s, color 0.2s;
+	transition: color 0.2s;
 }
 
 .parent:hover {
-	border-color: var(--color-accent);
 	color: var(--color-accent);
 }
 
@@ -55,5 +50,4 @@
 	height: 1.4rem;
 	border-radius: 50%;
 	background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 85%, white), color-mix(in srgb, var(--c) 30%, var(--color-bg-deep)) 75%);
-	box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
 }

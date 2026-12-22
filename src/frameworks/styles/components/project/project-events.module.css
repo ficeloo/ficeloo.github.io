@@ -19,6 +19,8 @@
 	border: 1px solid rgba(var(--rgb-secondary), 0.35);
 	color: var(--color-text);
 	text-decoration: none;
+	border-radius: 6px;
+	overflow: hidden;
 	transition: border-color 0.25s;
 }
 
@@ -46,32 +48,15 @@
 }
 
 /* Date dans la teinte du système (--sys, posée sur la page) */
-.date,
-.tag {
-	font-family: var(--font-display);
-	font-size: 0.75rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-}
-
 .date {
 	color: var(--sys, var(--color-secondary));
 }
 
 .tag {
 	color: var(--color-label);
-	white-space: pre; /* garde les espaces autour des « · » du tag */
 }
 
 .title {
 	font-family: var(--font-display);
 	font-size: 1.5rem;
-	letter-spacing: 0.06em;
-}
-
-.open {
-	margin-top: 0.4rem;
-	font-family: var(--font-display);
-	font-size: 0.85rem;
-	color: var(--color-accent);
 }

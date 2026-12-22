@@ -1,7 +1,7 @@
 ---
 import { getMapOrder } from '../../../adapters/catalog';
 import type { Project } from '../../../domain/project';
-import { getLang, localizePath, systemName, useTranslations } from '../../../adapters/i18n';
+import { getLang, localizePath, useTranslations } from '../../../adapters/i18n';
 import styles from '../../styles/components/project/project-pager.module.css';
 
 interface Props {
@@ -23,13 +23,13 @@ const next = mapOrder[i + 1];
 		{prev && (
 			<a class={styles.prev} href={localizePath(`/projects/${prev.slug}`, lang)} data-pager-prev aria-keyshortcuts="ArrowLeft" style={`--c: var(--planet-${prev.slug})`}>
 				<span class={styles.planet}></span>
-				<span><span class={styles.label}>← {t('pager.prev')} · {t('map.system', { name: systemName(lang, prev.category) })}</span><br /><span class={styles.title}>{prev.title}</span></span>
+				<span><span class={styles.label}>{t('pager.prev')}</span><br /><span class={styles.title}>{prev.title}</span></span>
 			</a>
 		)}
 		{next && (
 			<a class={styles.next} href={localizePath(`/projects/${next.slug}`, lang)} data-pager-next aria-keyshortcuts="ArrowRight" style={`--c: var(--planet-${next.slug})`}>
 				<span class={styles.planet}></span>
-				<span><span class={styles.label}>{t('pager.next')} · {t('map.system', { name: systemName(lang, next.category) })} →</span><br /><span class={styles.title}>{next.title}</span></span>
+				<span><span class={styles.label}>{t('pager.next')}</span><br /><span class={styles.title}>{next.title}</span></span>
 			</a>
 		)}
 	</nav>

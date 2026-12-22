@@ -88,6 +88,7 @@ const HALF_HEIGHT = Math.hypot(Math.sin((TILT * Math.PI) / 180), FLAT * Math.cos
 
 type Moon = {
 	slot: number;
+	color: string; // celle de la planète du projet
 	theta: number; // position sur l'orbite (rad)
 	r: number; // rayon de l'orbite (px)
 	omega: number; // vitesse angulaire (rad/s)
@@ -111,16 +112,18 @@ export function initOrbits(section: HTMLElement) {
 	// Le canvas ne lit pas les variables CSS : on récupère les couleurs une fois.
 	const css = getComputedStyle(document.documentElement);
 	const accent = css.getPropertyValue('--rgb-accent').trim();
+	const night = css.getPropertyValue('--color-bg-deep').trim();
 	const secondary = css.getPropertyValue('--rgb-secondary').trim();
 
 	const rot = (TILT * Math.PI) / 180;
 	const cos = Math.cos(rot);
 	const sin = Math.sin(rot);
 
+	const colors = (section.dataset.colors ?? '').split(' ').map((n) => css.getPropertyValue(n).trim() || `rgb(${accent})`);
 	const slots: number[] = JSON.parse(section.dataset.moons ?? '[]');
 	// Départs répartis à l'angle d'or, pour que les satellites ne partent pas groupés.
 	const moons: Moon[] = slots.map((slot, i) => ({
-		slot, theta: (i * 2.399) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
+		slot, color: colors[i] ?? `rgb(${accent})`, theta: (i * 2.399) % (Math.PI * 2), r: 0, omega: 0, trail: 0, size: 0, alpha: 0,
 	}));
 	const lastSlot = slots[slots.length - 1] ?? 0;
 
@@ -161,8 +164,8 @@ export function initOrbits(section: HTMLElement) {
 			m.r = rMin * (rMax / rMin) ** (lastSlot ? m.slot / lastSlot : 0);
 			m.omega = INNER_SPEED * (m.r / rMin) ** -1.5; // 3e loi de Kepler : T² ∝ r³
 			m.trail = Math.max(36, m.omega * m.r * 1.2) / m.r; // traînée ∝ vitesse linéaire
-			m.size = 3.8 - 1.8 * rank; // plus loin = plus petit et plus pâle (lisibilité du texte)
-			m.alpha = 1 - 0.62 * rank;
+			m.size = 6.4 - 2.6 * rank; // plus loin = plus petit et plus pâle (lisibilité du texte)
+			m.alpha = 1 - 0.45 * rank;
 		});
 	}
 
@@ -187,7 +190,7 @@ export function initOrbits(section: HTMLElement) {
 
 			// Traînée : petits segments de plus en plus opaques vers le satellite.
 			ctx.lineCap = 'round';
-			ctx.lineWidth = m.size * 0.75;
+			ctx.lineWidth = m.size * 0.4;
 			for (let i = 0; i < SEGMENTS; i++) {
 				const a0 = m.theta - m.trail * (1 - i / SEGMENTS);
 				const a1 = m.theta - m.trail * (1 - (i + 1) / SEGMENTS);
@@ -203,11 +206,12 @@ export function initOrbits(section: HTMLElement) {
 
 			if (frontOnly && Math.sin(m.theta) <= 0) continue;
 			const [x, y] = point(m.r, m.theta);
-			ctx.fillStyle = `rgba(${accent}, ${m.alpha * 0.22})`; // halo
-			ctx.beginPath();
-			ctx.arc(x, y, m.size * 2.6, 0, Math.PI * 2);
-			ctx.fill();
-			ctx.fillStyle = `rgba(${accent}, ${m.alpha})`;
+			// La lune, éclairée du même côté que la planète (en haut à gauche)
+			const light = ctx.createRadialGradient(x - m.size * 0.4, y - m.size * 0.45, 0, x, y, m.size * 1.15);
+			light.addColorStop(0, m.color);
+			light.addColorStop(0.45, m.color);
+			light.addColorStop(1, night);
+			ctx.fillStyle = light;
 			ctx.beginPath();
 			ctx.arc(x, y, m.size, 0, Math.PI * 2);
 			ctx.fill();

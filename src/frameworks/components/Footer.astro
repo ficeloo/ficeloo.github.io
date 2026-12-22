@@ -8,19 +8,18 @@ const currYear = new Date().getFullYear();
 ---
 
 <footer id="contact" class={styles.footer}>
-	<h2 set:html={t('footer.title')} />
+	<h2>{t('footer.title')}</h2>
 	<a class={styles.email} href="mailto:contact@ficelo.dev">contact@ficelo.dev</a>
 	<p class={styles.cv}>{t('footer.cv')}</p>
 	<div class={styles["external-link"]}>
 		<a href="https://www.linkedin.com/in/th%C3%A9ophile-cros-61a292336/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-		<span>·</span>
 		<a href="https://github.com/ficeloo" target="_blank" rel="noopener noreferrer">GitHub</a>
-		<span>·</span>
 		<a href="https://ficelo.itch.io/" target="_blank" rel="noopener noreferrer">Itch.io</a>
-		<span>·</span>
 		<a href="https://bsky.app/profile/ficelo.bsky.social" target="_blank" rel="noopener noreferrer">BlueSky</a>
 	</div>
 	<div class={styles["foot-line"]}>
-		<span>© {currYear} · {t('footer.made')} · <a href={localizePath('/legal', lang)}>{t('footer.legal')}</a></span>
+		<span>© {currYear} ficelo</span>
+		<span>{t('footer.made')}</span>
+		<a href={localizePath('/legal', lang)}>{t('footer.legal')}</a>
 	</div>
 </footer>

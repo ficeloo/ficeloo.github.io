@@ -14,6 +14,8 @@
 	list-style: none;
 	background: rgba(var(--rgb-secondary), 0.35);
 	border: 1px solid rgba(var(--rgb-secondary), 0.35);
+	border-radius: 6px;
+	overflow: hidden;
 }
 
 .game {
@@ -29,41 +31,21 @@
 	background: var(--color-panel);
 }
 
-/* Repère de « piste » en haut de chaque case, dans la teinte du système (--sys / --sys-rgb, posées sur la page) */
-.game::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 50%;
-	width: 1.4rem;
-	height: 2px;
-	transform: translateX(-50%);
-	background: rgba(var(--sys-rgb, var(--rgb-secondary)), 0.55);
-}
-
 .name {
 	font-size: 0.95rem;
-	font-weight: 600;
 	line-height: 1.25;
 	overflow-wrap: break-word;
 }
 
 .note {
-	font-size: 0.75rem;
+	font-size: 0.85rem;
 	line-height: 1.3;
 	color: var(--color-text-dim);
 }
 
-/* Jeu mystère : case teintée, repère sur toute la largeur, « ? » lumineux */
+/* Jeu mystère : case teintée */
 .mystery {
 	background: linear-gradient(rgba(var(--sys-rgb, var(--rgb-secondary)), 0.08), rgba(var(--sys-rgb, var(--rgb-secondary)), 0.08)), var(--color-panel);
-}
-
-.mystery::before {
-	left: 0;
-	width: 100%;
-	transform: none;
-	background: var(--sys, var(--color-secondary));
 }
 
 .mystery .name {
@@ -73,7 +55,6 @@
 .mark {
 	margin-right: 0.35rem;
 	font-family: var(--font-display);
-	text-shadow: 0 0 10px rgba(var(--sys-rgb, var(--rgb-secondary)), 0.8);
 }
 
 @media (max-width: 1100px) {

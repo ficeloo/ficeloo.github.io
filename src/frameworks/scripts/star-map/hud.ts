@@ -1,7 +1,6 @@
 // Chrome de la star map : compteur, boutons précédent / suivant, HUD du projet courant, nav des
 // systèmes, barre de touches.
 import { clamp } from '../../../domain/math';
-import { pad } from '../../../domain/format';
 import { changed, css, txt } from './dom-writes';
 import { ACCENT, TEXT, TEXT_DIM } from './colors';
 import type { Frame } from './frame';
@@ -16,7 +15,7 @@ export function createHud(st: MapState, els: MapEls, text: Text) {
 	 *  seulement quand le projet change). */
 	function render({ m, u, curG }: Frame) {
 		const { P, ord, U, N, kN } = m;
-		txt(counterEl, pad(kN + 1) + ' / ' + pad(N));
+		txt(counterEl, `${kN + 1} / ${N}`);
 		if (goPrev && changed(goPrev, '#disabled', String(kN === 0))) goPrev.disabled = kN === 0;
 		if (goNext && changed(goNext, '#disabled', String(kN === N - 1))) goNext.disabled = kN === N - 1;
 		// Barre de touches : ← ou → grisée au premier / dernier projet (carte et vue rapprochée)
@@ -25,7 +24,7 @@ export function createHud(st: MapState, els: MapEls, text: Text) {
 		const hudOp = st.zoomOn ? 0 : clamp(1 - Math.abs(u - U[kN]) * 3, 0, 1);
 		if (hudEl) css(hudEl, 'opacity', hudOp.toFixed(3));
 		const cur = P[ord[kN]];
-		txt(hud.cat, text.selected + ' · ' + cur.num + ' · ' + (text.names[cur.cat] ?? cur.cat));
+		txt(hud.cat, text.names[cur.cat] ?? cur.cat);
 		if (hud.img && hud.img.getAttribute('src') !== cur.img) { hud.img.src = cur.img; hud.img.alt = cur.alt; }
 		txt(hud.title, cur.title);
 		txt(hud.tag, cur.tag);

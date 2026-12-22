@@ -4,39 +4,38 @@
 	overflow: hidden;
 
 	color: var(--color-text);
-	background-color: var(--color-panel);
 	font-family: var(--font-body);
 
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 2rem;
-	padding: 4rem 5% 2rem;
-	border-top: 1px solid rgba(var(--rgb-secondary), 0.4);
+	padding: 7rem 5% 2.5rem;
 }
 
-/* Lueur d'ambiance discrète derrière le contenu. */
+/* Le ciel revient en bas de page : le même, retourné, qui se lève vers la gauche */
 .footer::before {
 	content: "";
 	position: absolute;
-	left: 50%;
-	bottom: -90%;
-	width: 150%;
-	height: 260%;
-	transform: translateX(-50%);
-	background: radial-gradient(50% 50% at 50% 50%, rgba(var(--rgb-accent), 0.05), transparent 80%);
+	inset: 0;
+	background: url('../../../assets/sky.webp') 100% 0 / cover no-repeat;
+	transform: rotate(180deg);
+	opacity: 0.75;
+	-webkit-mask-image: linear-gradient(black 30%, transparent 95%);
+	mask-image: linear-gradient(black 30%, transparent 95%);
 	pointer-events: none;
 	z-index: -1;
 }
 
 .footer h2 {
-	font-size: clamp(2rem, 3vw, 4rem);
+	margin: 0;
+	font-size: clamp(2rem, 3.4vw, 3.2rem);
 }
 
 /* E-mail : le moyen de contact principal, entre le titre et les liens en taille. */
 .email {
 	font-family: var(--font-display);
-	font-size: clamp(1.4rem, 1.9vw, 2.2rem);
+	font-size: clamp(1.5rem, 2.4vw, 2.6rem);
 	color: var(--color-accent);
 }
 
@@ -44,9 +43,7 @@
 .cv {
 	margin: -1.2rem 0 0;
 	font-family: var(--font-display);
-	font-size: 0.8rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.95rem;
 	color: var(--color-label);
 }
 
@@ -56,7 +53,7 @@
 	flex-wrap: wrap; /* 4 liens : passage à la ligne sur petit écran */
 	justify-content: center;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.4rem 2rem;
 	font-size: clamp(1rem, 1.25vw, 1.5rem);
 }
 
@@ -111,15 +108,16 @@
 	outline-offset: 4px;
 }
 
-.external-link span {
-	color: var(--color-label);
-	opacity: 0.6;
-}
 
 .foot-line {
-	font-size: clamp(0.75rem, 0.75vw, 1rem);
-	letter-spacing: 0.1em;
-	opacity: 0.85;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0 1.6rem;
+	margin-top: 2rem;
+	color: var(--color-label);
+	font-size: 0.95rem;
 }
 
 .foot-line a {

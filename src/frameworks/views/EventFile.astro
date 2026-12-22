@@ -32,14 +32,10 @@ const sysStyle = systemStyle(project.category);
 
 <Layout title={t('meta.event.title', { title: event.title, project: project.title })} description={event.description} image={event.cover.image} crumb={t('crumb.event', { project: project.title, title: event.title })} back={projectPath}>
 	<main class={page.page} style={sysStyle}>
-		<div class={page.topline}>
-			<span>{t('event.file')} · <span class={page.system}>{t('map.system', { name: systemName(lang, project.category) })}</span></span>
-		</div>
-
 		<header class={page.head}>
 			<div class={page.intro}>
 				<div>
-					<span class={page.tag}>{event.tag}</span>
+					<p class={page.system}>{t('map.system', { name: systemName(lang, project.category) })}</p>
 					<h1 class={page.title}>{event.title}</h1>
 					<p class={page.pitch}>{event.pitch}</p>
 					{event.overview && <div class={styles.brief} set:html={event.overview} />}
@@ -48,7 +44,7 @@ const sysStyle = systemStyle(project.category);
 					</a>
 				</div>
 			</div>
-			<PhotoFrame image={event.cover.image} alt={event.cover.alt} badge={t('event.live')} eager />
+			<PhotoFrame image={event.cover.image} alt={event.cover.alt} eager />
 		</header>
 
 		<!-- La fiche en bandeau sous l'en-tête, puis les jeux, le déroulé jour par jour avec ses photos -->

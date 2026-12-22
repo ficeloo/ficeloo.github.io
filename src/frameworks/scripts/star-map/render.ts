@@ -2,7 +2,7 @@
 // éléments du saut hyperspace à partir de l'image calculée (frame.ts) ; au redimensionnement, refait
 // ce qui ne dépend que de la taille d'écran (relayout). Le chrome (HUD…) est dans hud.ts.
 import { clamp, hash } from '../../../domain/math';
-import { f1, pad } from '../../../domain/format';
+import { f1 } from '../../../domain/format';
 import { systemColor, systemRgb } from '../../../adapters/system-colors';
 import { attr, css, txt } from './dom-writes';
 import { ACCENT, TEXT, TEXT_DIM, mixRgb } from './colors';
@@ -29,7 +29,7 @@ type Deps = {
 
 export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text, white, pastels }: Deps) {
 	const { svg, pathsG, sysPath, legPath, sysTPath, legTPath, groupEls, nodeEls, dustEls, labelEm } = els;
-	const { probeEl, pulseEl, arrivalEl, arrTitle, arrNum, arrName, arrCount } = els;
+	const { probeEl, pulseEl, arrivalEl, arrTitle, arrName, arrCount } = els;
 	const sysName = (c: string) => text.system.replace('{name}', text.names[c] ?? c);
 	const nodePos: Pt[] = []; // position écran des nœuds au dernier rendu (ordre de la carte)
 	// Tracé SVG d'une suite de points ; point du trajet entre le projet q et le suivant.
@@ -69,7 +69,7 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			du.wy = g0.gy + Math.sin(a) * rr * (st.vertical ? 1.1 : 0.8);
 		});
 
-		G.forEach((g0, gi) => txt(groupEls[gi].label, pad(g0.g + 1) + ' · ' + sysName(g0.c)));
+		G.forEach((g0, gi) => txt(groupEls[gi].label, sysName(g0.c)));
 	}
 
 	function render() {
@@ -212,10 +212,9 @@ export function createRenderer({ st, els, stars, nebulas, hud, starsLayer, text,
 			css(pulseEl, 'height', f1(pr * 2) + 'px');
 			css(pulseEl, 'transform', at(ds.x - pr, ds.y - pr));
 			css(pulseEl, 'opacity', (qp > 0 ? (1 - qp) * 0.8 : 0).toFixed(3));
-			txt(arrNum, pad(dg.g + 1));
-			txt(arrName, ' ' + sysName(dg.c));
+			txt(arrName, sysName(dg.c));
 			css(arrTitle, 'color', systemColor(dg.c));
-			txt(arrCount, (dg.mem.length > 1 ? text.projects : text.project).replace('{n}', pad(dg.mem.length)));
+			txt(arrCount, (dg.mem.length > 1 ? text.projects : text.project).replace('{n}', String(dg.mem.length)));
 			css(arrivalEl, 'opacity', arrOp.toFixed(3));
 		} else {
 			css(pulseEl, 'opacity', '0');

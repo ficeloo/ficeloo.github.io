@@ -23,11 +23,11 @@
 	/* Fond — dégradé (du plus clair en haut au plus profond en bas) */
 	--color-bg-hi: #171566;
 	--color-bg-deep: #0c0b38;
-	--glow-depth: rgba(19, 18, 84, 0.90);
 
-	/* Lueurs de fond — très légères, ambiance seulement */
-	--glow-accent: rgba(253, 96, 53, 0.07);
-	--glow-secondary: rgba(83, 121, 112, 0.08);
+	/* Étoiles : blanches, quelques-unes plus froides ou plus chaudes, comme les vraies */
+	--rgb-star: 243, 246, 246;
+	--rgb-star-cold: 190, 206, 255;
+	--rgb-star-warm: 255, 214, 190;
 
 	/* Planète f. (section About) — bandes de la géante gazeuse */
 	--planet-band-dark: #141261;
@@ -77,13 +77,12 @@
 	--flag-uk-blue: #012169;
 	--flag-uk-red: #C8102E;
 
-	/* Grain */
-	--grain-opacity: 0.05;
-
 	/* Typo */
 	--font-display: 'Syne Mono', monospace;
 	--font-body: 'Syne', sans-serif;
 
-	/* Mise en page — hauteur de l'en-tête du site (le Hero et les ancres du téléphone s'y calent). */
+	/* Mise en page — marge des côtés : 6 %, et sur grand écran le contenu ne dépasse pas 80rem (en-tête, Hero, liste, À propos alignés). */
+	--side: max(6%, calc((100% - 80rem) / 2));
+	/* Hauteur de l'en-tête du site (le Hero et les ancres du téléphone s'y calent). */
 	--band-height: calc(2rem + clamp(1.6rem, 2.2vw, 2.4rem));
 }

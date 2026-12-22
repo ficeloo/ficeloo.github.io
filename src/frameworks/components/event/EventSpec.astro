@@ -26,8 +26,7 @@ const rows = [
 <aside class={styles.band} aria-label={t('spec.title')}>
 	<div class={styles.head}>
 		<div class={styles.status}>
-			<span class={sheet.label}>{t('spec.title')}</span>
-			<span class={sheet.status}>{t('spec.done')}</span>
+			<h2 class={sheet.title}>{t('spec.title')}</h2>
 		</div>
 		{(links.replay || links.site) && (
 			<div class:list={[sheet.links, styles.links]}>

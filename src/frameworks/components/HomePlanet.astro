@@ -1,5 +1,4 @@
 ---
-import { pad } from '../../domain/format';
 import { slugs } from '../../adapters/catalog';
 import { getLang, useTranslations } from '../../adapters/i18n';
 import { TILT, FLAT, VIEWBOX, PLANET_R, RING_BANDS, projectSphere, latitudePath } from '../scripts/home-planet';
@@ -7,9 +6,9 @@ import styles from '../styles/components/home-planet.module.css';
 
 const viewBox = `${VIEWBOX.x} ${VIEWBOX.y} ${VIEWBOX.width} ${VIEWBOX.height}`;
 
-// Légende HUD : une lune par projet, et les coordonnées de Paris.
+// Légende : une lune par projet.
 const t = useTranslations(getLang(Astro.currentLocale));
-const count = pad(slugs.length);
+const count = slugs.length;
 const many = slugs.length > 1;
 
 // Bandes de la géante gazeuse : des parallèles de la sphère, donc courbées comme elle.
@@ -58,13 +57,11 @@ const [stormX, stormY] = projectSphere((-22 * Math.PI) / 180, (60 * Math.PI) / 1
 				))}
 				<ellipse cx={stormX} cy={stormY} rx="9" ry="4" class={styles.storm} />
 				<ellipse cx={stormX} cy={stormY} rx="5" ry="2" class={styles['storm-eye']} />
+				<ellipse cy="-9" rx="112" ry={112 * FLAT} class={styles['ring-shadow']} />
 				<circle r={PLANET_R} fill="url(#home-planet-shade)" />
 			</g>
 			<use href="#home-planet-ring" clip-path="url(#home-planet-front)" class={styles['ring-front']} />
 		</g>
 	</svg>
-	<div class={styles.hud}>
-		<span><b>{count}</b> {t(many ? 'about.moons' : 'about.moon')} · <b>{count}</b> {t(many ? 'about.projectsWord' : 'about.projectWord')}</span>
-		<span><b>48.85° N</b> · <b>2.35° E</b></span>
-	</div>
+	<p class={styles.caption}>{count} {t(many ? 'about.moons' : 'about.moon')}, {count} {t(many ? 'about.projectsWord' : 'about.projectWord')}</p>
 </div>

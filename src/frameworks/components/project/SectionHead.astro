@@ -5,11 +5,8 @@ interface Props {
 	title: string;
 }
 
-// Titre de section façon HUD : « // OVERVIEW » suivi d'un filet.
+// Titre d'une section des pages projet et événement.
 const { title } = Astro.props;
 ---
 
-<div class={styles.head}>
-	<span class={styles.mark} aria-hidden="true">//</span>
-	<h2 class={styles.title}>{title}</h2>
-</div>
+<h2 class={styles.title}>{title}</h2>

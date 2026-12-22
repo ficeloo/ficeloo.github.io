@@ -4,13 +4,9 @@
 	justify-content: space-between;
 	font-family: var(--font-display);
 	min-height: var(--band-height);
-	padding: 0 3%;
-	border-bottom: 1px solid rgba(var(--rgb-secondary), 0.34);
+	padding: 0 var(--side);
 	line-height: 1;
-	background: rgba(var(--rgb-bg), 0.72);
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-	font-size: clamp(0.8rem, 1.05vw, 1rem);
+	font-size: clamp(1rem, 1.1vw, 1.15rem);
 }
 
 /* Côté droit : fil d'Ariane (ou « Portfolio / année ») + sélecteur de langue. */
@@ -25,9 +21,7 @@
 
 .indicator {
 	text-align: right;
-	letter-spacing: 0.18em;
 	color: var(--color-text-dim);
-	text-transform: uppercase;
 	/* Fil d'Ariane des sous-pages : un nom de projet trop long est coupé. */
 	min-width: 0;
 	white-space: nowrap;
@@ -40,20 +34,14 @@
 	flex: 1;
 	justify-content: center;
 	align-items: center;
-	gap: 1.1em;
+	gap: 2em;
 }
 
-/* Séparateur entre deux liens (sinon « STAR MAP » se lit comme deux liens) */
-.sep {
-	color: var(--color-secondary);
-}
 
 .header nav a {
 	position: relative;
 	padding-block: 0.8em; /* zone cliquable plus haute que le texte */
 	color: var(--color-text);
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap; /* « ← Back » sur une ligne en mobile */
 	transition: color 0.2s ease;
@@ -80,15 +68,6 @@
 	transform: scaleX(1);
 }
 
-/* Flèche « ← Back » : glisse vers la gauche au survol (comme celles du Hero). */
-.arrow {
-	display: inline-block;
-	transition: transform 0.3s ease;
-}
-.header nav a:hover .arrow {
-	transform: translateX(-0.35em);
-}
-
 .header nav a:focus-visible {
 	outline: 2px solid var(--color-accent);
 	outline-offset: 0;
@@ -96,7 +75,6 @@
 
 .wordmark {
 	font-size: 1.5em;
-	letter-spacing: 0.1em;
 	flex: 1;
 	text-decoration: none;
 	color: var(--color-text);
@@ -127,10 +105,8 @@
 	min-height: 24px; /* zone cliquable d'au moins 24 px */
 	padding: 0.35em 0.6em;
 	font-size: max(0.7em, 0.75rem);
-	letter-spacing: 0.18em;
 	color: var(--color-text-dim);
 	text-decoration: none;
-	border: 1px solid rgba(var(--rgb-text), 0.25);
 	transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -148,6 +124,9 @@
 	/* Téléphone : l'en-tête reste en haut au scroll, Contact toujours à portée
 	   (les ancres s'arrêtent dessous : scroll-padding-top dans global.css). */
 	.pinned {
+		background: rgba(var(--rgb-bg-deep), 0.86);
+		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(10px);
 		position: sticky;
 		top: 0;
 		z-index: 60;
@@ -160,26 +139,18 @@
 		flex: 0;
 		gap: 0.7em;
 	}
-	.wide + .sep { display: none; }
 	/* Sélecteur de langue présent : il prend sa place, les liens se resserrent pour lui en laisser. */
 	.end:has(.lang) {
 		flex: none;
 		margin-left: 0.6em;
 	}
-	.header:has(.lang) nav { gap: 0.5em; }
-	.header:has(.lang) nav a { letter-spacing: 0.12em; }
+	.header:has(.lang) nav { gap: 1.3em; }
 	/* Téléphone : le drapeau seul (le lien garde le nom de la langue pour les lecteurs d'écran). */
 	.lang-code { display: none; }
 }
 
 @media(max-width: 400px) {
 	.header:has(.lang) { font-size: 0.75rem; } /* 12 px, le minimum du site */
-	.header:has(.lang) nav a { letter-spacing: 0.1em; }
 	.end:has(.lang) { margin-left: 0.5em; }
 	.lang a { padding-inline: 0.4em; }
-}
-
-/* Très petits écrans (320 px) : sans les « / » entre les liens, tout tient sur la ligne. */
-@media(max-width: 340px) {
-	.header:has(.lang) .sep { display: none; }
 }

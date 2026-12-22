@@ -1,5 +1,4 @@
 ---
-import { pad } from '../../../domain/format';
 import { getMapOrder, systems } from '../../../adapters/catalog';
 import type { Project } from '../../../domain/project';
 import { getLang, localizePath, systemName, useTranslations } from '../../../adapters/i18n';
@@ -25,9 +24,8 @@ const nextBody = nextSystem && mapOrder.find((p) => p.category === nextSystem);
 ---
 
 <nav class={styles.sysmap} aria-label={t('map.system', { name: systemName(lang, project.category) })}>
-	<span class={styles.label}><span class={styles.system}>{t('map.system', { name: systemName(lang, project.category) })}</span> · {pad(bodies.length)} {t(bodies.length > 1 ? 'project.bodies' : 'project.body')}</span>
 	<div class={styles.track}>
-		{prevBody && <a class:list={[styles.jump, styles.prev]} href={localizePath(`/projects/${prevBody.slug}`, lang)}>← {t('map.system', { name: systemName(lang, prevSystem) })}</a>}
+		{prevBody && <a class:list={[styles.jump, styles.prev]} href={localizePath(`/projects/${prevBody.slug}`, lang)}>{t('map.system', { name: systemName(lang, prevSystem) })}</a>}
 		<div class={styles.bodies}>
 		{bodies.map((b) => {
 			const current = b.slug === project.slug;
@@ -35,11 +33,10 @@ const nextBody = nextSystem && mapOrder.find((p) => p.category === nextSystem);
 				<a class:list={[styles.body, current && styles.current]} href={localizePath(`/projects/${b.slug}`, lang)} aria-current={current ? 'page' : undefined} style={`--c: var(--planet-${b.slug})`}>
 					<span class={styles.dot}></span>
 					<span>{b.title}</span>
-					{current && <small>{t('project.here')}</small>}
 				</a>
 			);
 		})}
 		</div>
-		{nextBody && <a class:list={[styles.jump, styles.next]} href={localizePath(`/projects/${nextBody.slug}`, lang)}>{t('map.system', { name: systemName(lang, nextSystem) })} →</a>}
+		{nextBody && <a class:list={[styles.jump, styles.next]} href={localizePath(`/projects/${nextBody.slug}`, lang)}>{t('map.system', { name: systemName(lang, nextSystem) })}</a>}
 	</div>
 </nav>

@@ -56,14 +56,17 @@
 }
 
 body {
+	position: relative; /* repère du ciel (Sky.astro) */
 	margin: 0;
 	background: var(--color-bg-deep);
 	color: var(--color-text);
 	font-family: var(--font-body);
 }
 
-h1, h2, h3 {
+/* Syne Mono n'existe qu'en une graisse : la demander en gras la ferait baver (faux gras du navigateur). */
+h1, h2, h3, h4 {
 	font-family: var(--font-display);
+	font-weight: 400;
 }
 
 h1 {

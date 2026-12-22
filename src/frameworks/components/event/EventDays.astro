@@ -9,10 +9,10 @@ interface Props {
 	days: ProjectEvent['days'];
 }
 
-// Le déroulé de l'événement en « journal de bord » : une étape de la frise par jour (« Day 1 · 18 Oct »).
+// Le déroulé de l'événement en « journal de bord » : une étape de la frise par jour (« Jour 1, 18 oct. »).
 const { days } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
-const entries = days.map((d, i) => ({ ...d, date: `${t('event.day', { n: i + 1 })} · ${d.date}` }));
+const entries = days.map((d, i) => ({ ...d, date: `${t('event.day', { n: i + 1 })}, ${d.date}` }));
 ---
 
 <section class={styles.section}>
