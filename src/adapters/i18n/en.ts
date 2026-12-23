@@ -45,13 +45,9 @@ export const en = {
 	'hero.lookingForValue': 'Internship or work-study, available now',
 	'hero.ctaWork': 'See my work',
 	'hero.ctaHi': 'Say hi!',
-	// On a project's birthday: "This star shower celebrates 2 years of Scop and the birth of Endgame."
-	'shower.intro': 'This star shower celebrates',
-	'shower.birth': 'the birth',
-	'shower.year': '1 year',
-	'shower.years': '{n} years',
-	'shower.of': 'of',
-	'shower.ofVowel': 'of', // French elides before a vowel (d'Endgame), English doesn't
+	// Star shower days: "Happy birthday, Stellar Drift" ("Welcome," the first year)
+	'shower.birthday': 'Happy birthday,',
+	'shower.welcome': 'Welcome,',
 	'shower.and': 'and',
 
 	// Star map

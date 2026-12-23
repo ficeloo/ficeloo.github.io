@@ -13,15 +13,13 @@ const facts = [
 	['hero.skilled', 'hero.skilledValue'],
 	['hero.learning', 'hero.learningValue'],
 ] as const;
-// Anniversaires des projets : pluie d'étoiles filantes, et une ligne sous les boutons (scripts/shower-note.ts)
+// Anniversaires des projets : pluie d'étoiles filantes, et une phrase au-dessus du bandeau (scripts/shower-note.ts)
 const showers = getShowers(lang).map((s) => ({ ...s, path: localizePath(s.path, lang) }));
-const words = {
-	intro: t('shower.intro'), birth: t('shower.birth'), year: t('shower.year'), years: t('shower.years'),
-	of: t('shower.of'), ofVowel: t('shower.ofVowel'), and: t('shower.and'),
-};
+const words = { birthday: t('shower.birthday'), welcome: t('shower.welcome'), and: t('shower.and') };
 ---
 
 <section class={styles.hero} data-hero data-showers={JSON.stringify(showers)}>
+	<canvas class={styles.dawn} data-dawn aria-hidden="true" hidden></canvas>
 	<canvas class={styles['hero-stars']} data-hero-stars aria-hidden="true"></canvas>
 
 	<h1>{t('hero.greeting')} <span class={styles.name}>ficelo</span>, <br /> {t('hero.role')}</h1>
@@ -30,10 +28,12 @@ const words = {
 		<a href="#work" class={styles.primary}>{t('hero.ctaWork')}</a>
 		<a href="#contact" class={styles.secondary}>{t('hero.ctaHi')}</a>
 	</div>
-	<p class={styles.anniversary} data-anniversary={JSON.stringify(words)} hidden></p>
-	<dl class={styles.facts}>
-		{facts.map(([k, v]) => <div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}
-	</dl>
+	<div class={styles.foot}>
+		<p class={styles.anniversary} data-anniversary={JSON.stringify(words)} hidden></p>
+		<dl class={styles.facts}>
+			{facts.map(([k, v]) => <div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}
+		</dl>
+	</div>
 </section>
 
 <script>
@@ -53,6 +53,7 @@ const words = {
 		const showers = showersOn<Shower>(JSON.parse(hero.dataset.showers!), today);
 		initShootingStars(hero, canvas, showers);
 		const note = hero.querySelector<HTMLElement>('[data-anniversary]');
-		if (note) showNote(note, showers, JSON.parse(note.dataset.anniversary!));
+		const sky = hero.querySelector<HTMLCanvasElement>('[data-dawn]');
+		if (note && sky) showNote(note, sky, showers, JSON.parse(note.dataset.anniversary!));
 	});
 </script>

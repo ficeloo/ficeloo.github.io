@@ -8,7 +8,8 @@
 //   partout dans le ciel du Hero et à intervalles irréguliers ;
 // - très rarement, un bolide : il traverse tout le ciel, son éclat palpite, des étincelles s'en
 //   détachent et son sillage met plusieurs secondes à s'effacer ;
-// - autour de la sortie d'un projet, une pluie : bien plus nombreuses, et aux teintes de sa planète.
+// - autour de la sortie d'un projet, une pluie aux teintes de sa planète : une salve et un bolide pour
+//   commencer, puis un ciel qui ne s'arrête plus, avec des vagues et un bolide de temps en temps.
 
 import { hexToRgb } from '../../domain/math';
 import { frameGap } from './frame-pace';
@@ -40,6 +41,13 @@ const BRAKE = 1.18;
 const PEAK = 0.74;
 /** Un passage sur FIREBALL_ODDS est un bolide : environ un toutes les cinq minutes. */
 const FIREBALL_ODDS = 60;
+/** Sous une pluie, bien plus dense : un toutes les 30 à 60 secondes. */
+const RAIN_FIREBALL_ODDS = 220;
+/** Pluie : un passage sur WAVE_ODDS en entraîne d'autres, presque en même temps. */
+const WAVE_ODDS = 20;
+/** Pluie : taille de la salve d'arrivée, et rang du bolide dedans. */
+const OPENING = 26;
+const OPENING_FIREBALL = 9;
 
 type RGB = number[];
 
@@ -81,7 +89,10 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, 
 	const planets = showers.map((s) => css.getPropertyValue(`--planet-${s.slug}`).trim()).filter(Boolean);
 	const tints = planets.length ? planets.flatMap((hex) => shades(hex, hot)) : [rgb('--rgb-accent')];
 	// Attente moyenne entre deux étoiles (s) : une pluie culmine le jour même de la sortie
-	const [least, mean] = !planets.length ? [1.4, 4] : showers.some((s) => s.peak) ? [0.2, 0.8] : [0.4, 1.6];
+	const [least, mean] = !planets.length ? [1.4, 4] : showers.some((s) => s.peak) ? [0.04, 0.15] : [0.08, 0.35];
+	const rain = planets.length > 0;
+	let burst = rain ? OPENING : 0; // étoiles encore à lancer dans la vague en cours
+	let opening = burst;
 	const tone = (tint: RGB, heat: number, alpha: number) =>
 		`rgba(${tint.map((c, i) => Math.round(c + (hot[i] - c) * heat)).join(', ')}, ${alpha.toFixed(3)})`;
 
@@ -104,12 +115,12 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, 
 
 	/** Vrai si c'est un bolide. */
 	function spawn() {
-		if (Math.random() * FIREBALL_ODDS < 1) {
+		if (opening > 0 ? OPENING - opening-- === OPENING_FIREBALL : Math.random() * (rain ? RAIN_FIREBALL_ODDS : FIREBALL_ODDS) < 1) {
 			spawnFireball();
 			return true;
 		}
 		// Taille de 0 (étincelle) à 1 (grande traversée) ; la première est grande, pour être vue
-		const size = first ? between(0.75, 0.95) : Math.random() ** 1.7;
+		const size = first ? between(0.75, 0.95) : rain ? 0.12 + 0.88 * Math.random() ** 1.2 : Math.random() ** 1.7;
 		first = false;
 		// Milieu du trajet : la suite R2 couvre le ciel sans se répéter ni laisser de trou, un tirage
 		// au hasard ferait des paquets
@@ -124,11 +135,12 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, 
 		const scale = dpr * Math.min(1.5, Math.max(1, W / dpr / 1440)); // plus épaisse sur grand écran
 		meteors.push({
 			x: mx - (dx * path) / 2, y: my - (dy * path) / 2, dx, dy, path,
-			time: path / (diagonal * SPEED * between(0.88, 1.12)),
+			time: path / (diagonal * SPEED * (rain ? 0.72 : 1) * between(0.88, 1.12)),
 			w: (0.7 + 2.1 * size) * scale,
-			power: 0.45 + 0.55 * Math.sqrt(size),
-			wake: 0.24 * size,
-			cool: 0.2, fade: 0.75, samples: 26, sparks: null, tint: anyTint(), age: 0,
+			power: rain ? 0.75 + 0.25 * size : 0.45 + 0.55 * Math.sqrt(size),
+			// Sous une pluie, les traînées s'attardent : le ciel en garde plusieurs à la fois
+			wake: (rain ? 0.42 : 0.24) * size,
+			cool: rain ? 0.34 : 0.2, fade: rain ? 0.7 : 0.75, samples: Math.round(14 + 26 * size), sparks: null, tint: anyTint(), age: 0,
 		});
 		return false;
 	}
@@ -160,41 +172,61 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, 
 		const hx = x + dx * path * head, hy = y + dy * path * head;
 
 		// Traînée : chaque point garde l'éclat qu'avait la tête à son passage, puis refroidit
-		const trail = ctx!.createLinearGradient(x, y, hx, hy);
-		const aura = ctx!.createLinearGradient(x, y, hx, hy); // lueur autour du corps d'un bolide
 		const [white, slim, thin] = sparks ? [0.75, 0.6, 0.12] : [0.3, 1.5, 0.25]; // un bolide reste blanc plus longtemps, et s'effile
-		const half: number[] = [];
+		const at = (i: number) => 1 - (1 - i / samples) ** 1.7; // points plus serrés vers la tête, là où la couleur change vite
+		const points: { lit: number; since: number; alpha: number; half: number }[] = [];
 		let left = 0;
 		for (let i = 0; i <= samples; i++) {
-			const passed = 1 - (1 - (head * i) / samples) ** (1 / BRAKE);
+			const passed = 1 - (1 - head * at(i)) ** (1 / BRAKE);
 			const since = age - passed * time;
 			const lit = power * shape(passed);
-			const glow = lit * Math.exp(-since / cool);
-			const alpha = Math.min(1, glow + wake * lit * Math.exp(-since / fade));
-			trail.addColorStop(i / samples, color(Math.exp(-since / (cool * white)), alpha));
-			if (sparks) aura.addColorStop(i / samples, color(0, 0.22 * lit * Math.exp(-since / (cool * 0.8))));
-			half.push(w * (thin + (1 - thin) * Math.exp(-since / (cool * slim))) * Math.min(1, lit * 3));
+			const alpha = Math.min(1, lit * Math.exp(-since / cool) + wake * lit * Math.exp(-since / fade));
+			const half = w * (thin + (1 - thin) * Math.exp(-since / (cool * slim))) * Math.min(1, lit * 3);
+			points.push({ lit, since, alpha, half });
 			left = Math.max(left, alpha);
 		}
-		if (t === 1 && left < 0.012) return false;
+		if (t === 1 && left < (rain ? 0.04 : 0.012)) return false; // sous une pluie, un sillage si pâle ne se voit plus
 
-		const front = Math.atan2(dy, dx);
-		const ribbon = (fill: CanvasGradient, wide: number) => {
-			ctx!.fillStyle = fill;
-			ctx!.beginPath();
-			for (const side of [wide, -wide]) {
-				for (let k = 0; k <= samples; k++) {
-					const i = side > 0 ? k : samples - k;
-					const d = (path * head * i) / samples;
-					ctx!.lineTo(x + dx * d - dy * half[i] * side, y + dy * d + dx * half[i] * side);
+		const along = (i: number) => path * head * at(i);
+		if (sparks) {
+			// Bolide : en dégradé, avec un bout arrondi et sa lueur autour, en deux épaisseurs (le bord paraît flou)
+			const trail = ctx!.createLinearGradient(x, y, hx, hy);
+			const aura = ctx!.createLinearGradient(x, y, hx, hy);
+			let glowing = false; // la lueur s'éteint bien avant la trace
+			points.forEach(({ lit, since, alpha }, i) => {
+				trail.addColorStop(at(i), color(Math.exp(-since / (cool * white)), alpha));
+				const glow = 0.22 * lit * Math.exp(-since / (cool * 0.8));
+				glowing ||= glow > 0.012;
+				aura.addColorStop(at(i), color(0, glow));
+			});
+			const front = Math.atan2(dy, dx);
+			for (const [fill, wide] of [[aura, 3.2], [aura, 1.9], [trail, 1]] as const) {
+				if (fill === aura && !glowing) continue;
+				ctx!.fillStyle = fill;
+				ctx!.beginPath();
+				for (const side of [wide, -wide]) {
+					for (let k = 0; k <= samples; k++) {
+						const i = side > 0 ? k : samples - k;
+						ctx!.lineTo(x + dx * along(i) - dy * points[i].half * side, y + dy * along(i) + dx * points[i].half * side);
+					}
+					if (side > 0) ctx!.arc(hx, hy, points[samples].half * wide, front + Math.PI / 2, front - Math.PI / 2, true);
 				}
-				// Bout arrondi autour de la tête
-				if (side > 0) ctx!.arc(hx, hy, half[samples] * wide, front + Math.PI / 2, front - Math.PI / 2, true);
+				ctx!.fill();
 			}
-			ctx!.fill();
-		};
-		if (sparks) for (const wide of [3.2, 1.9]) ribbon(aura, wide); // deux épaisseurs : le bord paraît flou
-		ribbon(trail, 1);
+		} else {
+			// Les autres : des segments de couleur unie, assez courts pour paraître fondus. Un dégradé par étoile
+			// coûte trois fois plus à Firefox (1 ms chacun).
+			for (let i = 1; i <= samples; i++) {
+				const { since, alpha, half } = points[i];
+				if (alpha < 0.012) continue;
+				ctx!.strokeStyle = color(Math.exp(-since / (cool * white)), alpha);
+				ctx!.lineWidth = half * 2;
+				ctx!.beginPath();
+				ctx!.moveTo(x + dx * along(i - 1), y + dy * along(i - 1));
+				ctx!.lineTo(x + dx * along(i), y + dy * along(i));
+				ctx!.stroke();
+			}
+		}
 
 		// Étincelles : lancées avec le bolide, vite freinées, elles s'éteignent derrière lui
 		for (const s of sparks ?? []) {
@@ -247,7 +279,9 @@ export function initShootingStars(area: HTMLElement, canvas: HTMLCanvasElement, 
 		if (wait <= 0) {
 			const fireball = spawn();
 			// Après un bolide, le ciel lui est laissé un moment
-			wait = (fireball ? 6 : least) + Math.min(11, -Math.log(1 - Math.random()) * mean); // hasard sans mémoire : parfois deux de suite
+			wait = (fireball && !rain ? 6 : least) + Math.min(11, -Math.log(1 - Math.random()) * mean);
+			if (rain && burst <= 0 && Math.random() * WAVE_ODDS < 1) burst = Math.round(between(6, 12));
+			if (burst-- > 0) wait = between(0.02, 0.14); // hasard sans mémoire : parfois deux de suite
 		}
 		// Effacer un canvas plein écran coûte : seulement s'il y a quelque chose dessus.
 		if (dirty) ctx!.clearRect(0, 0, W, H);
