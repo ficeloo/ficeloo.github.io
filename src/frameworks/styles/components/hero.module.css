@@ -21,6 +21,26 @@
 	pointer-events: none;
 }
 
+/* Pluie : le ciel prend un peu de la couleur du projet, du côté d'où viennent les étoiles (toile peinte
+   une fois par scripts/shower-note.ts) */
+.dawn {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	animation: dawn 3s ease-out;
+}
+
+.dawn[hidden] {
+	display: none;
+}
+
+@keyframes dawn {
+	from { opacity: 0; }
+}
+
 .hero h1 {
 	margin: auto var(--side) 0;
 	font-size: clamp(2.1rem, 4.1vw, 4rem);
@@ -91,13 +111,79 @@
 	color: var(--color-accent);
 }
 
+/* Bas du Hero : le bandeau, et la phrase d'anniversaire posée juste au-dessus */
+.foot {
+	position: relative;
+	align-self: stretch;
+	margin-top: auto;
+}
+
+/* Anniversaire d'un projet (scripts/shower-note.ts) : la phrase au milieu d'une traînée d'étoile filante,
+   à la couleur de la pluie. Hors du flux : en apparaissant, elle ne déplace rien. */
+.anniversary {
+	position: absolute;
+	inset: auto 0 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(1rem, 1.6vw, 1.8rem);
+	margin: 0;
+	padding: 0 5% clamp(1.2rem, 3svh, 2.2rem);
+	font-family: var(--font-display);
+	font-size: clamp(1.15rem, 1.55vw, 1.6rem);
+	line-height: 1.5;
+	text-align: center;
+	text-wrap: balance;
+	/* Après la salve et le bolide de l'arrivée (shooting-stars.ts), la phrase se découvre de gauche à droite */
+	mask: linear-gradient(90deg, var(--color-screen) 40%, transparent 60%) 100% 0 / 260% 100% no-repeat;
+	animation: uncover 2.4s 2.2s ease-in-out both;
+}
+
+.anniversary[hidden] {
+	display: none;
+}
+
+/* Les traits : effilés vers l'extérieur, clairs près des mots */
+.anniversary::before,
+.anniversary::after {
+	content: '';
+	flex: 0 9 clamp(3rem, 15vw, 18rem); /* ils raccourcissent avant que la phrase ne se coupe */
+	height: 2px;
+	background: linear-gradient(90deg, transparent, var(--tint) 85%, var(--color-text));
+	clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.anniversary::after {
+	--tint: var(--tint-end);
+	transform: scaleX(-1);
+}
+
+/* Le nom : même reflet que « ficelo », à la couleur du projet */
+.anniversary a {
+	display: inline-block;
+	color: var(--tint);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.3em;
+	background: linear-gradient(100deg, var(--tint) 0%, var(--color-text) 50%, var(--tint) 100%);
+	background-size: 220% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: shimmer 5s linear infinite;
+}
+
+@keyframes uncover {
+	from { mask-position: 100% 0; }
+	to { mask-position: 0 0; }
+}
+
 /* Les faits, dans un bandeau sur toute la largeur en bas du Hero (même matière que l'en-tête) */
 .facts {
-	align-self: stretch;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem clamp(1.5rem, 3.6vw, 4.5rem); /* calé à gauche : la bulle de la star map occupe la droite */
-	margin: auto 0 0;
+	margin: 0;
 	padding: 1.3rem var(--side) 1.4rem;
 	border-block: 1px solid rgba(var(--rgb-secondary), 0.5);
 	background: rgba(var(--rgb-bg-deep), 0.6);
@@ -113,6 +199,13 @@
 	margin: 0;
 }
 
+/* Pas assez de vide au-dessus du bandeau : la phrase y prend sa place */
+@media (max-width: 1000px), (max-height: 640px) {
+	.anniversary {
+		position: static;
+	}
+}
+
 /* Tablette : deux rangées pleines */
 @media (min-width: 641px) and (max-width: 1000px) {
 	.facts {
@@ -126,6 +219,20 @@
 }
 
 @media (max-width: 640px) {
+	/* La phrase prend la largeur : une seule traînée, dessous */
+	.anniversary {
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+	.anniversary::before {
+		display: none;
+	}
+	.anniversary::after {
+		flex: none;
+		width: 60%;
+		background: linear-gradient(90deg, transparent, var(--tint) 35%, var(--color-text) 50%, var(--tint) 65%, transparent);
+		clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+	}
 	/* Le bandeau remonte : ses faits restent au-dessus de la bulle de la star map */
 	.hero {
 		padding-top: 8svh;

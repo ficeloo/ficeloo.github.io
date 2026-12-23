@@ -45,6 +45,10 @@ export const en = {
 	'hero.lookingForValue': 'Internship or work-study, available now',
 	'hero.ctaWork': 'See my work',
 	'hero.ctaHi': 'Say hi!',
+	// Star shower days: "Happy birthday, Stellar Drift" ("Welcome," the first year)
+	'shower.birthday': 'Happy birthday,',
+	'shower.welcome': 'Welcome,',
+	'shower.and': 'and',
 
 	// Star map
 	// Liste des projets (accueil)

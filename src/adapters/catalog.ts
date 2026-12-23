@@ -15,13 +15,13 @@ export const systems = systemsOf(projects);
 /** Slugs des projets (une page chacun). */
 export const slugs = projects.map((p) => p.slug);
 
-/** Pluies d'étoiles filantes de l'année : autour de chaque sortie dont le jour est connu. */
-export const showers = showersOf(projects, events);
-
 /** Les projets dans une langue (dans l'ordre du tableau). */
 export function getProjects(lang: Lang): Project[] {
 	return projects.map((p) => localizeProject(p, lang));
 }
+
+/** Pluies d'étoiles filantes de l'année : une par projet ou événement dont le jour est connu. */
+export const getShowers = (lang: Lang) => showersOf(getProjects(lang), getEvents(lang));
 
 /** Les projets dans l'ordre de la carte (système par système) : numéros 01, 02…, mini-carte, précédent / suivant. */
 export function getMapOrder(lang: Lang): Project[] {

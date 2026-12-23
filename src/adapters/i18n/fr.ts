@@ -47,6 +47,10 @@ export const fr: Partial<Record<UiKey, string>> = {
 	'hero.lookingForValue': 'Stage ou alternance, disponible dès maintenant',
 	'hero.ctaWork': 'Voir mes projets',
 	'hero.ctaHi': 'Dites bonjour !',
+	// Jours de pluie d'étoiles filantes : « Joyeux anniversaire, Stellar Drift » (« Bienvenue, » la première année)
+	'shower.birthday': 'Joyeux anniversaire,',
+	'shower.welcome': 'Bienvenue,',
+	'shower.and': 'et',
 
 	// Liste des projets (accueil)
 	'work.label': '{n} projets, {s} systèmes',

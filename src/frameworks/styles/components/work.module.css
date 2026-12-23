@@ -159,6 +159,12 @@
 	opacity: 1;
 }
 
+/* … et l'image s'efface aussitôt après : fondue en « lighten », elle se verrait à travers la vidéo */
+.shot img:has(+ video[data-on]) {
+	opacity: 0;
+	transition: opacity 0s 0.3s;
+}
+
 .text {
 	padding-inline: 1.4rem;
 }
